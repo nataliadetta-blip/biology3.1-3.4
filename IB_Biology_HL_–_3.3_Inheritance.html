@@ -1,0 +1,3924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>IB Biology HL – 3.3 Inheritance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Requested Brand Palette & Accessible Surfaces */
+      --navy: #142B4A;                  /* Primary Navy: navigation, main headings */
+      --deep-blue: #1E4E79;             /* Deep Blue: secondary headings, primary buttons */
+      --teal: #20A89E;                  /* Scientific Teal: highlights, icons, accent bars */
+      --teal-text: #0E6962;             /* Accessible dark teal for text & small badges (>=4.5:1) */
+      --light-blue: #EAF4FA;            /* Light Blue: learning cards, subtle washes */
+      --lavender: #F0EDFA;              /* Soft Lavender: special information sections */
+      --lavender-text: #3A2E6E;         /* Deep indigo-plum for text on lavender */
+      --background: #F8FAFC;            /* Main website background */
+      --surface: #FFFFFF;               /* White content cards and panels */
+      --on-surface: #263445;            /* Main Body Text */
+
+      /* Vitals Design Tokens Harmonized with Brand Palette */
+      --surface-container-low: #F1F7FB;
+      --surface-container: #EAF4FA;
+      --surface-container-high: #DCECF6;
+      --on-surface-variant: #4B5D70;
+      --outline: #7A90A4;
+      --outline-variant: #D5E2EC;
+
+      --primary: #1E4E79;
+      --on-primary: #FFFFFF;
+      --primary-container: #EAF4FA;
+      --on-primary-container: #142B4A;
+      --secondary: #155E4B;
+      --tertiary: #20A89E;
+      --error: #B3261E;
+      --error-bg: #FDECEA;
+      --on-error: #FFFFFF;
+
+      /* Semantic Tokens */
+      --positive: #197A4B;
+      --positive-bg: #E6F5ED;
+      --warning: #9C5A00;
+      --warning-bg: #FFF4E2;
+      --focus: #1E4E79;
+
+      /* Data Series */
+      --data-1: #1E4E79;
+      --data-2: #20A89E;
+      --data-3: #6C5CE7;
+      --data-4: #C77700;
+      --data-context: #BDD0DF;
+
+      /* Typography */
+      --font-headline: 'Figtree', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      --display-size: clamp(2.25rem, 1.5rem + 2.8vw, 3.5rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: 0.78125rem;
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Shape & Vitals Effects */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+      --top-bar: 6px solid var(--teal);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 2px 6px rgba(20, 43, 74, 0.05), 0 8px 24px rgba(20, 43, 74, 0.04);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      border-top: var(--top-bar);
+    }
+    header { position: static !important; }
+
+    /* Focus Accessibility */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography Helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--navy);
+      margin: 0;
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+    }
+    h1 { font-size: var(--display-size); font-weight: 800; }
+    h2 { font-size: var(--headline-size); font-weight: 800; }
+    h3 { font-size: var(--subhead-size); font-weight: 700; color: var(--deep-blue); }
+    h4 { font-size: 1.0625rem; font-weight: 700; color: var(--navy); }
+    p { margin: 0 0 var(--space-md) 0; max-width: 68ch; }
+    p:last-child { margin-bottom: 0; }
+    ul, ol { margin: 0 0 var(--space-md) 0; padding-left: 1.25rem; }
+    li { margin-bottom: var(--space-xs); }
+    strong { color: var(--navy); }
+    code, .mono {
+      font-family: var(--font-mono);
+      font-size: 0.92em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal-text);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Top Header & Navigation */
+    .site-header {
+      background: var(--surface);
+      border-bottom: var(--card-border);
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      color: var(--navy);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--rounded);
+      background: var(--navy);
+      color: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.05rem;
+      line-height: 1.15;
+      color: var(--navy);
+    }
+    .brand-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .nav-link {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      text-decoration: none;
+      padding: var(--space-sm) 0.75rem;
+      border-radius: var(--rounded);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      background-color: var(--light-blue);
+      color: var(--navy);
+    }
+    .nav-link.active {
+      background-color: var(--navy);
+      color: var(--surface);
+    }
+    .header-progress-pill {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background: var(--light-blue);
+      color: var(--navy);
+      padding: var(--space-xs) 0.85rem;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      white-space: nowrap;
+    }
+
+    /* Hero / Homepage Section */
+    .hero-band {
+      background: linear-gradient(180deg, var(--surface) 0%, var(--light-blue) 100%);
+      border-bottom: var(--card-border);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+    }
+    .hero-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .hero-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: center;
+      margin-bottom: var(--space-xl);
+    }
+    .hero-lede {
+      font-size: 1.15rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-md) 0 var(--space-lg);
+      max-width: 58ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .hero-stats-card {
+      background: var(--surface);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--teal);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+      gap: var(--space-md);
+    }
+    .stat-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .stat-val {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 5 Module Overview Cards */
+    .module-overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .module-card {
+      background: var(--surface);
+      border: var(--card-border);
+      border-top: 4px solid var(--deep-blue);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      box-shadow: var(--card-lift);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), border-top-color var(--dur-short) var(--ease-out);
+    }
+    .module-card:hover {
+      transform: translateY(-2px);
+      border-top-color: var(--teal);
+    }
+    .module-card-num {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--teal-text);
+      letter-spacing: 0.06em;
+    }
+    .module-card h3 {
+      font-size: 1.1rem;
+      color: var(--navy);
+      margin-top: var(--space-xs);
+    }
+    .module-card p {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.45;
+    }
+    .module-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.65rem 1.25rem;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--deep-blue);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { background-color: var(--navy); }
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--deep-blue);
+      border-color: var(--deep-blue);
+    }
+    .btn-secondary:hover { background-color: var(--light-blue); }
+    .btn-teal {
+      background-color: var(--teal-text);
+      color: var(--surface);
+    }
+    .btn-teal:hover { background-color: var(--navy); }
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--deep-blue);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover { background-color: var(--light-blue); }
+    .btn-sm {
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.85rem;
+    }
+
+    /* Chips */
+    .chip {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--rounded-full);
+      background: var(--light-blue);
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      white-space: nowrap;
+    }
+    .chip[data-status="ok"] { background: var(--positive-bg); color: var(--positive); }
+    .chip[data-status="teal"] { background: var(--light-blue); color: var(--teal-text); }
+    .chip[data-status="lavender"] { background: var(--lavender); color: var(--lavender-text); }
+    .chip[data-status="alert"] { background: var(--error-bg); color: var(--error); }
+    .chip[data-status="warn"] { background: var(--warning-bg); color: var(--warning); }
+
+    /* Workspace Layout: Sidebar + Main Narrative Column */
+    .workspace-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg);
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .workspace-grid * { min-width: 0; }
+
+    /* Sidebar Navigation Panel */
+    .module-sidebar {
+      position: sticky;
+      top: var(--space-lg);
+      background: var(--surface);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .sidebar-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+    .sidebar-progress-bar {
+      height: 8px;
+      background: var(--light-blue);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin: var(--space-sm) 0 var(--space-md);
+    }
+    .sidebar-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--teal);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .sidebar-nav-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 var(--space-md) 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: 0.55rem 0.75rem;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-left: 3px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .sidebar-link:hover {
+      background: var(--light-blue);
+      color: var(--navy);
+    }
+    .sidebar-link.is-active {
+      background: var(--light-blue);
+      border-left-color: var(--teal);
+      color: var(--navy);
+    }
+    .sidebar-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      flex-shrink: 0;
+    }
+    .sidebar-dot.done {
+      background: var(--teal);
+      border-color: var(--teal);
+    }
+    .sidebar-divider {
+      border: 0;
+      border-top: 1px solid var(--outline-variant);
+      margin: var(--space-md) 0;
+    }
+
+    /* Main Modules Column */
+    .modules-stack {
+      display: grid;
+      gap: var(--space-2xl);
+    }
+    .module-section {
+      background: var(--surface);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--card-lift);
+    }
+    .module-header {
+      border-bottom: 2px solid var(--light-blue);
+      padding-bottom: var(--space-lg);
+      margin-bottom: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .module-header-left { max-width: 66ch; }
+    .module-lede {
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+      font-size: 1.05rem;
+    }
+    .sub-section {
+      margin-bottom: var(--space-xl);
+    }
+    .sub-section:last-child { margin-bottom: 0; }
+    .sub-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Grid Helpers inside Modules */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Vitals Status Cards & Callouts */
+    .status-card {
+      background: var(--surface);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--teal);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .status-card[data-variant="navy"] { border-left-color: var(--navy); }
+    .status-card[data-variant="ok"] { border-left-color: var(--positive); }
+    .status-card[data-variant="alert"] { border-left-color: var(--error); }
+    .status-card[data-variant="blue"] {
+      background: var(--light-blue);
+      border-left-color: var(--deep-blue);
+    }
+    .callout-lavender {
+      background: var(--lavender);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--status-bar-width) solid var(--lavender-text);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      color: var(--on-surface);
+    }
+    .callout-lavender h4 { color: var(--lavender-text); margin-bottom: var(--space-xs); }
+
+    .diagram-frame {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .diagram-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+    }
+
+    /* Interactive Tool Panels */
+    .interactive-lab {
+      background: var(--light-blue);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .interactive-lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: flex-end;
+      margin-bottom: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 150px;
+      flex: 1 1 180px;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    select, input[type="number"], input[type="text"] {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      background: var(--surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.55rem 0.75rem;
+      min-height: 44px;
+      width: 100%;
+    }
+    select { padding-right: 2rem; }
+    select:focus, input:focus {
+      border-color: var(--deep-blue);
+    }
+
+    /* Segmented Toggle Buttons */
+    .seg-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface);
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+    }
+    .seg-btn {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.45rem 0.85rem;
+      min-height: 44px;
+      border-radius: 0.45rem;
+      border: none;
+      background: transparent;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn:hover { background: var(--light-blue); }
+    .seg-btn.active {
+      background: var(--deep-blue);
+      color: var(--surface);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    th {
+      background: var(--light-blue);
+      color: var(--navy);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    .num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    /* Punnett Grid Table */
+    .punnett-box {
+      background: var(--surface);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .punnett-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 6px;
+      text-align: center;
+      table-layout: fixed;
+    }
+    .punnett-table th {
+      background: transparent;
+      border: none;
+      text-align: center;
+      padding: var(--space-xs);
+    }
+    .gamete-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--deep-blue);
+      background: var(--light-blue);
+      color: var(--navy);
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .punnett-cell {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.85rem 0.5rem;
+      vertical-align: middle;
+    }
+    .punnett-cell.dom { background: var(--light-blue); border-color: var(--deep-blue); }
+    .punnett-cell.het { background: var(--lavender); border-color: var(--lavender-text); }
+    .punnett-cell.rec { background: var(--surface); border-color: var(--teal); }
+    .punnett-geno {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: block;
+    }
+    .punnett-pheno {
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Ratio Bar */
+    .ratio-bar {
+      display: flex;
+      height: 16px;
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      background: var(--outline-variant);
+      margin: var(--space-sm) 0;
+    }
+    .ratio-seg { height: 100%; transition: width var(--dur-short) var(--ease-out); }
+    .ratio-seg.c1 { background: var(--deep-blue); }
+    .ratio-seg.c2 { background: var(--teal); }
+    .ratio-seg.c3 { background: var(--lavender-text); }
+
+    /* Chart Container */
+    .chart-box {
+      position: relative;
+      min-height: 260px;
+      height: 270px;
+      width: 100%;
+      background: var(--surface);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    /* Pedigree Interactive Styling */
+    .pedigree-node { cursor: pointer; transition: transform var(--dur-micro) var(--ease-out); }
+    .pedigree-node:hover { opacity: 0.88; }
+    .pedigree-selected-ring {
+      fill: none;
+      stroke: var(--teal);
+      stroke-width: 3px;
+      stroke-dasharray: 4 3;
+    }
+
+    /* Knowledge Check Quizzes */
+    .quiz-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 4px solid var(--navy);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .quiz-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-question {
+      background: var(--surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-q-text {
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: var(--space-sm);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .quiz-opt-btn {
+      text-align: left;
+      width: 100%;
+      min-height: 44px;
+      padding: 0.6rem 0.9rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover { background: var(--light-blue); border-color: var(--deep-blue); }
+    .quiz-opt-btn.correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .quiz-opt-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok { background: var(--positive-bg); color: var(--positive); }
+    .quiz-feedback.err { background: var(--error-bg); color: var(--error); }
+
+    /* Module Footer Navigation */
+    .module-footer-nav {
+      margin-top: var(--space-xl);
+      padding-top: var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Flashcards */
+    .flashcard-stage {
+      background: var(--light-blue);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .flashcard-card {
+      background: var(--surface);
+      border: 2px solid var(--deep-blue);
+      border-left: 6px solid var(--teal);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--card-lift);
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .flashcard-card:hover { transform: translateY(-2px); }
+    .flashcard-term {
+      font-family: var(--font-headline);
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin: var(--space-sm) 0;
+    }
+    .flashcard-def {
+      font-size: 1.05rem;
+      color: var(--on-surface);
+      line-height: 1.55;
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+
+    /* DNA Codon Strip */
+    .codon-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .codon-box {
+      background: var(--surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.55rem 0.85rem;
+      text-align: center;
+      min-width: 96px;
+    }
+    .codon-box.mutated {
+      background: var(--warning-bg);
+      border-color: var(--warning);
+    }
+    .codon-box.harmful {
+      background: var(--error-bg);
+      border-color: var(--error);
+    }
+    .codon-box.beneficial {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+    }
+    .codon-dna { font-family: var(--font-mono); font-weight: 700; color: var(--navy); font-size: 0.95rem; }
+    .codon-aa { font-family: var(--font-label); font-size: 0.8rem; color: var(--on-surface-variant); margin-top: 2px; }
+
+    /* SVG Palette Classes (No inline hex outside :root) */
+    .svg-bg-light { fill: var(--light-blue); }
+    .svg-bg-white { fill: var(--surface); }
+    .svg-bg-lav { fill: var(--lavender); }
+    .svg-fill-navy { fill: var(--navy); }
+    .svg-fill-blue { fill: var(--deep-blue); }
+    .svg-fill-teal { fill: var(--teal); }
+    .svg-fill-teal-dark { fill: var(--teal-text); }
+    .svg-fill-pos { fill: var(--positive); }
+    .svg-fill-warn { fill: var(--warning); }
+    .svg-fill-err { fill: var(--error); }
+    .svg-fill-muted { fill: var(--on-surface-variant); }
+    .svg-stroke-navy { stroke: var(--navy); fill: none; }
+    .svg-stroke-blue { stroke: var(--deep-blue); fill: none; }
+    .svg-stroke-teal { stroke: var(--teal); fill: none; }
+    .svg-stroke-outline { stroke: var(--outline); fill: none; }
+    .svg-stroke-err { stroke: var(--error); fill: none; }
+    .svg-text-navy { fill: var(--navy); font-family: var(--font-headline); font-weight: 700; }
+    .svg-text-body { fill: var(--on-surface); font-family: var(--font-body); }
+    .svg-text-mono { fill: var(--navy); font-family: var(--font-mono); font-weight: 600; }
+    .svg-text-white { fill: var(--surface); font-family: var(--font-headline); font-weight: 700; }
+
+    /* Footer */
+    .site-footer {
+      background: var(--navy);
+      color: var(--surface);
+      padding: var(--space-xl) var(--space-lg);
+      margin-top: var(--space-2xl);
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .footer-inner p { color: var(--light-blue); font-size: 0.9rem; margin: 0; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+      .module-sidebar { position: static; }
+      .hero-top { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .header-inner { padding: var(--space-sm) var(--space-md); }
+      .hero-band { padding: var(--space-lg) var(--space-md); }
+      .workspace-grid { padding: var(--space-lg) var(--space-md); }
+      .module-section { padding: var(--space-lg) var(--space-md); }
+      aside.module-sidebar { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header & Top Navigation -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#overview" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <i data-lucide="dna" width="20" height="20"></i>
+        </span>
+        <div>
+          <div class="brand-title">IB Biology HL – 3.3 Inheritance</div>
+          <div class="brand-sub">Understanding Genetics, Alleles and Inheritance</div>
+        </div>
+      </a>
+
+      <nav class="top-nav" aria-label="Primary module navigation">
+        <a href="#overview" class="nav-link active">Overview</a>
+        <a href="#module-1" class="nav-link">01 Inheritance</a>
+        <a href="#module-2" class="nav-link">02 Alleles</a>
+        <a href="#module-3" class="nav-link">03 Skills</a>
+        <a href="#module-4" class="nav-link">04 Diseases</a>
+        <a href="#module-5" class="nav-link">05 Mutations</a>
+        <a href="#revision" class="nav-link">Revision</a>
+      </nav>
+
+      <div class="header-progress-pill" id="header-progress-pill">0 / 5 Modules Complete</div>
+    </div>
+  </header>
+
+  <!-- Homepage / Hero Section -->
+  <section id="overview" class="hero-band">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div>
+          <span class="kicker">
+            <i data-lucide="microscope" width="16" height="16" aria-hidden="true"></i>
+            IB Diploma Programme · Biology HL · Topic 3.3
+          </span>
+          <h1>3.3 Inheritance</h1>
+          <p class="hero-lede">
+            Explore how genetic characteristics pass from parents to offspring through meiosis, allele segregation, Punnett probability, pedigree patterns, genetic diseases, and DNA mutations.
+          </p>
+          <div class="hero-actions">
+            <a href="#module-1" class="btn btn-primary">
+              <span>Start Learning: Module 01</span>
+              <i data-lucide="arrow-right" width="18" height="18" aria-hidden="true"></i>
+            </a>
+            <a href="#punnett-tool" class="btn btn-secondary">
+              <i data-lucide="grid-2x2" width="18" height="18" aria-hidden="true"></i>
+              <span>Punnett &amp; Ratio Calculator</span>
+            </a>
+            <a href="#revision" class="btn btn-ghost">
+              <i data-lucide="layers" width="18" height="18" aria-hidden="true"></i>
+              <span>Flashcards &amp; Notes</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-stats-card" aria-label="Course progress summary">
+          <div class="stat-row">
+            <span class="stat-label">Learning Modules</span>
+            <span class="stat-val">5 Core Units</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Interactive Labs</span>
+            <span class="stat-val">Punnett · ABO · &chi;&sup2; · Pedigree · DNA</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Knowledge Checks</span>
+            <span class="stat-val" id="hero-quiz-score">0 / 16 Answered</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Flashcard Mastery</span>
+            <span class="stat-val" id="hero-card-score">0 / 16 Terms</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Learning Module Cards -->
+      <div class="module-overview-grid" aria-label="Learning modules">
+        <a href="#module-1" class="module-card">
+          <div>
+            <span class="module-card-num">MODULE 01 · 3.3.1</span>
+            <h3>Inheritance</h3>
+            <p>Mendel&rsquo;s pea plant experiments, F1 &amp; F2 3:1 ratios, quantitative replicates, and human gametes.</p>
+          </div>
+          <div class="module-card-footer">
+            <span class="chip" id="card-status-1" data-status="teal">Not started</span>
+            <i data-lucide="arrow-up-right" width="16" height="16" aria-hidden="true"></i>
+          </div>
+        </a>
+
+        <a href="#module-2" class="module-card">
+          <div>
+            <span class="module-card-num">MODULE 02 · 3.3.2</span>
+            <h3>Inheriting Alleles</h3>
+            <p>Meiosis segregation, diploid zygotes, dominant/recessive alleles, and ABO blood group co-dominance.</p>
+          </div>
+          <div class="module-card-footer">
+            <span class="chip" id="card-status-2" data-status="teal">Not started</span>
+            <i data-lucide="arrow-up-right" width="16" height="16" aria-hidden="true"></i>
+          </div>
+        </a>
+
+        <a href="#module-3" class="module-card">
+          <div>
+            <span class="module-card-num">MODULE 03 · 3.3.3</span>
+            <h3>Skills: Inheritance</h3>
+            <p>Monohybrid Punnett grids, expected vs observed outcomes, chi-squared (&chi;&sup2;) tests, and pedigree charts.</p>
+          </div>
+          <div class="module-card-footer">
+            <span class="chip" id="card-status-3" data-status="teal">Not started</span>
+            <i data-lucide="arrow-up-right" width="16" height="16" aria-hidden="true"></i>
+          </div>
+        </a>
+
+        <a href="#module-4" class="module-card">
+          <div>
+            <span class="module-card-num">MODULE 04 · 3.3.4</span>
+            <h3>Genetic Diseases</h3>
+            <p>Cystic fibrosis, Huntington&rsquo;s, sickle cell, haemophilia, sex linkage in Drosophila, and the Human Genome Project.</p>
+          </div>
+          <div class="module-card-footer">
+            <span class="chip" id="card-status-4" data-status="teal">Not started</span>
+            <i data-lucide="arrow-up-right" width="16" height="16" aria-hidden="true"></i>
+          </div>
+        </a>
+
+        <a href="#module-5" class="module-card">
+          <div>
+            <span class="module-card-num">MODULE 05 · 3.3.5</span>
+            <h3>Mutations &amp; Disease</h3>
+            <p>DNA base changes, protein effects, mutagenic agents, and radiation case studies from Chernobyl and Japan.</p>
+          </div>
+          <div class="module-card-footer">
+            <span class="chip" id="card-status-5" data-status="teal">Not started</span>
+            <i data-lucide="arrow-up-right" width="16" height="16" aria-hidden="true"></i>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace: Sidebar Navigation + 5 Learning Modules -->
+  <div class="workspace-grid">
+    <!-- Sidebar Module Navigation Panel -->
+    <aside class="module-sidebar" aria-label="Module progress and navigation">
+      <div class="sidebar-title">Study Progress</div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;">
+        <span style="font-size:0.9rem;font-weight:700;color:var(--navy);" id="sidebar-progress-text">0% Complete</span>
+        <span class="mono" style="font-size:0.8rem;color:var(--on-surface-variant);" id="sidebar-modules-count">0/5</span>
+      </div>
+      <div class="sidebar-progress-bar">
+        <div class="sidebar-progress-fill" id="sidebar-progress-fill"></div>
+      </div>
+
+      <div class="sidebar-title">Modules</div>
+      <ul class="sidebar-nav-list">
+        <li>
+          <a href="#module-1" class="sidebar-link" data-nav="module-1">
+            <span>01 · 3.3.1 Inheritance</span>
+            <span class="sidebar-dot" id="dot-1"></span>
+          </a>
+        </li>
+        <li>
+          <a href="#module-2" class="sidebar-link" data-nav="module-2">
+            <span>02 · 3.3.2 Inheriting Alleles</span>
+            <span class="sidebar-dot" id="dot-2"></span>
+          </a>
+        </li>
+        <li>
+          <a href="#module-3" class="sidebar-link" data-nav="module-3">
+            <span>03 · 3.3.3 Skills: Inheritance</span>
+            <span class="sidebar-dot" id="dot-3"></span>
+          </a>
+        </li>
+        <li>
+          <a href="#module-4" class="sidebar-link" data-nav="module-4">
+            <span>04 · 3.3.4 Genetic Diseases</span>
+            <span class="sidebar-dot" id="dot-4"></span>
+          </a>
+        </li>
+        <li>
+          <a href="#module-5" class="sidebar-link" data-nav="module-5">
+            <span>05 · 3.3.5 Mutations &amp; Disease</span>
+            <span class="sidebar-dot" id="dot-5"></span>
+          </a>
+        </li>
+      </ul>
+
+      <hr class="sidebar-divider">
+      <div class="sidebar-title">Interactive Tools</div>
+      <ul class="sidebar-nav-list">
+        <li><a href="#mendel-sim" class="sidebar-link"><span>Pea Ratio Simulator</span></a></li>
+        <li><a href="#abo-lab" class="sidebar-link"><span>ABO Blood Group Lab</span></a></li>
+        <li><a href="#punnett-tool" class="sidebar-link"><span>Punnett Calculator</span></a></li>
+        <li><a href="#chi-tool" class="sidebar-link"><span>Chi-Squared (&chi;&sup2;) Test</span></a></li>
+        <li><a href="#pedigree-tool" class="sidebar-link"><span>Pedigree Explorer</span></a></li>
+        <li><a href="#mutation-lab" class="sidebar-link"><span>DNA Mutation Lab</span></a></li>
+        <li><a href="#revision" class="sidebar-link"><span>Flashcards &amp; Summary</span></a></li>
+      </ul>
+
+      <hr class="sidebar-divider">
+      <button type="button" class="btn btn-ghost btn-sm" style="width:100%;" id="reset-progress-btn" onclick="handleResetProgress(this)">
+        <i data-lucide="rotate-ccw" width="15" height="15" aria-hidden="true"></i>
+        <span>Reset Saved Progress</span>
+      </button>
+    </aside>
+
+    <!-- Main Content Column -->
+    <main class="modules-stack">
+
+      <!-- =========================================================
+           MODULE 01: 3.3.1 INHERITANCE
+           ========================================================= -->
+      <section id="module-1" class="module-section" aria-labelledby="mod1-title">
+        <div class="module-header">
+          <div class="module-header-left">
+            <span class="kicker">Module 01 · Topic 3.3.1</span>
+            <h2 id="mod1-title">3.3.1 Inheritance &amp; Mendel&rsquo;s Experiments</h2>
+            <p class="module-lede">
+              How Gregor Mendel transformed inheritance from qualitative observation into quantitative science using controlled pea plant crosses, large sample replicates, and haploid gametes.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="complete-btn-1" onclick="toggleModuleComplete(1)">
+            <i data-lucide="check-circle" width="16" height="16" aria-hidden="true"></i>
+            <span>Mark Module Complete</span>
+          </button>
+        </div>
+
+        <!-- 1.1 Mendel & Experimental Technique -->
+        <div class="sub-section">
+          <div class="sub-section-head">
+            <h3>Gregor Mendel &amp; Quantitative Replicates (NOS)</h3>
+            <span class="chip" data-status="teal">Father of Genetics</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p>
+                <strong>Gregor Mendel</strong> was an Austrian monk trained in mathematics and natural history at the University of Vienna. In the mid-19th century, he conducted breeding experiments on thousands of pea plants in the monastery gardens to uncover how traits pass across generations.
+              </p>
+              <div class="status-card" data-variant="navy" style="margin-bottom:var(--space-md);">
+                <h4>Controlled Pollination &amp; Traits Studied</h4>
+                <ul>
+                  <li><strong>Eliminating uncertainty:</strong> Mendel manually transferred pollen from one pea plant to the reproductive parts of another, knowing the exact parentage of every seed.</li>
+                  <li><strong>Traits investigated:</strong> Plant <strong>height</strong>, <strong>flower colour</strong>, and <strong>smoothness of the seed coat</strong> (plus pod colour in classic sweet pea crosses).</li>
+                  <li><strong>Cross-breeding F1 offspring:</strong> He grew collected seeds in favourable conditions and crossed offspring to track hidden characteristics reappearing in F2.</li>
+                </ul>
+              </div>
+              <div class="callout-lavender">
+                <h4>Nature of Science (NOS): Quantitative Measurements &amp; Replicates</h4>
+                <p>
+                  Unlike earlier observers who recorded only <em>qualitative</em> descriptions, Mendel collected <strong>quantitative numerical data</strong> — recording over <strong>7,000 pea seeds</strong> in one investigation. Many replicates ensure reliability, reveal anomalous points, and enable statistical analysis to establish significant differences.
+                </p>
+              </div>
+            </div>
+
+            <!-- Custom SVG: Mendel's Pea Plant F1 & F2 3:1 Cross -->
+            <div class="diagram-frame">
+              <svg viewBox="0 0 520 390" width="100%" role="img" aria-label="Mendel pea plant monohybrid cross producing 100% dominant F1 and 3:1 ratio in F2">
+                <rect x="0" y="0" width="520" height="390" rx="10" class="svg-bg-white"/>
+                <text x="20" y="30" font-size="14" class="svg-text-navy">Mendel&rsquo;s Monohybrid Cross: F1 Uniformity &amp; F2 3:1 Ratio</text>
+
+                <!-- Parental Generation -->
+                <text x="20" y="60" font-size="11" class="svg-text-mono">P1 (PURE-BREEDING)</text>
+                <rect x="20" y="72" width="190" height="72" rx="8" class="svg-bg-light"/>
+                <circle cx="56" cy="108" r="20" class="svg-fill-pos"/>
+                <text x="56" y="113" font-size="13" text-anchor="middle" class="svg-text-white">GG</text>
+                <text x="88" y="102" font-size="12" class="svg-text-navy">Tall / Green Pod</text>
+                <text x="88" y="120" font-size="11" class="svg-text-body">Homozygous dominant</text>
+
+                <text x="235" y="114" font-size="18" text-anchor="middle" class="svg-text-navy">&times;</text>
+
+                <rect x="260" y="72" width="190" height="72" rx="8" class="svg-bg-lav"/>
+                <circle cx="296" cy="108" r="20" class="svg-fill-warn"/>
+                <text x="296" y="113" font-size="13" text-anchor="middle" class="svg-text-white">gg</text>
+                <text x="328" y="102" font-size="12" class="svg-text-navy">Dwarf / Yellow Pod</text>
+                <text x="328" y="120" font-size="11" class="svg-text-body">Homozygous recessive</text>
+
+                <!-- Arrow to F1 -->
+                <line x1="235" y1="148" x2="235" y2="178" stroke-width="2.5" class="svg-stroke-teal"/>
+                <polygon points="235,184 229,174 241,174" class="svg-fill-teal"/>
+
+                <!-- F1 Generation -->
+                <text x="20" y="196" font-size="11" class="svg-text-mono">F1 (FIRST FILIAL)</text>
+                <rect x="115" y="204" width="240" height="58" rx="8" class="svg-bg-light"/>
+                <circle cx="152" cy="233" r="18" class="svg-fill-blue"/>
+                <text x="152" y="238" font-size="13" text-anchor="middle" class="svg-text-white">Gg</text>
+                <text x="182" y="229" font-size="12" class="svg-text-navy">100% Dominant Phenotype</text>
+                <text x="182" y="246" font-size="11" class="svg-text-body">Heterozygous carriers (Gg &times; Gg)</text>
+
+                <!-- Arrow to F2 -->
+                <line x1="235" y1="264" x2="235" y2="290" stroke-width="2.5" class="svg-stroke-teal"/>
+                <polygon points="235,296 229,286 241,286" class="svg-fill-teal"/>
+
+                <!-- F2 Generation -->
+                <text x="20" y="308" font-size="11" class="svg-text-mono">F2 (SECOND FILIAL) — 3 : 1 PHENOTYPE RATIO</text>
+                <rect x="20" y="318" width="110" height="56" rx="8" class="svg-bg-light"/>
+                <text x="75" y="343" font-size="14" text-anchor="middle" class="svg-text-mono">GG (25%)</text>
+                <text x="75" y="362" font-size="11" text-anchor="middle" class="svg-text-body">Dominant</text>
+
+                <rect x="140" y="318" width="110" height="56" rx="8" class="svg-bg-light"/>
+                <text x="195" y="343" font-size="14" text-anchor="middle" class="svg-text-mono">Gg (25%)</text>
+                <text x="195" y="362" font-size="11" text-anchor="middle" class="svg-text-body">Dominant</text>
+
+                <rect x="260" y="318" width="110" height="56" rx="8" class="svg-bg-light"/>
+                <text x="315" y="343" font-size="14" text-anchor="middle" class="svg-text-mono">Gg (25%)</text>
+                <text x="315" y="362" font-size="11" text-anchor="middle" class="svg-text-body">Dominant</text>
+
+                <rect x="380" y="318" width="120" height="56" rx="8" class="svg-bg-lav"/>
+                <text x="440" y="343" font-size="14" text-anchor="middle" class="svg-text-mono">gg (25%)</text>
+                <text x="440" y="362" font-size="11" text-anchor="middle" class="svg-text-body">Recessive</text>
+              </svg>
+              <div class="diagram-caption">
+                Examiner Tip: Always explain why a 3:1 ratio appears in F2 — both F1 parents are heterozygous (Gg), so each produces 50% G and 50% g gametes, yielding 1 GG : 2 Gg : 1 gg.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.2 Interactive Mendel Pea Simulator -->
+        <div class="sub-section" id="mendel-sim">
+          <div class="interactive-lab">
+            <div class="interactive-lab-header">
+              <div>
+                <span class="kicker">Interactive Simulation</span>
+                <h3>Why Replicates Matter: F2 3:1 Ratio Simulator</h3>
+              </div>
+              <span class="chip" data-status="ok" id="mendel-ratio-badge">Expected: 3 : 1 (75% : 25%)</span>
+            </div>
+            <p>
+              Test how sample size affects observed inheritance ratios. Small samples show random fluctuation; large replicates converge on Mendel&rsquo;s expected 3:1 ratio.
+            </p>
+            <div class="controls-row">
+              <div class="field-group">
+                <label class="field-label" for="mendel-trait-select">Pea Trait (F1 Heterozygous Cross)</label>
+                <select id="mendel-trait-select" onchange="runMendelSim()">
+                  <option value="pod">Pod Colour: Green (G) vs Yellow (g)</option>
+                  <option value="seed">Seed Coat: Round/Smooth (R) vs Wrinkled (r)</option>
+                  <option value="height">Plant Height: Tall (T) vs Dwarf (t)</option>
+                  <option value="flower">Flower Colour: Purple (P) vs White (p)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="mendel-n-select">Number of Offspring (Replicates)</label>
+                <select id="mendel-n-select" onchange="runMendelSim()">
+                  <option value="12">n = 12 (Small garden plot)</option>
+                  <option value="100">n = 100 (Classroom cross)</option>
+                  <option value="1000">n = 1,000 (Large trial)</option>
+                  <option value="7324" selected>n = 7,324 (Mendel&rsquo;s replicate scale)</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="runMendelSim()">
+                <i data-lucide="shuffle" width="16" height="16" aria-hidden="true"></i>
+                <span>Simulate F2 Cross</span>
+              </button>
+            </div>
+
+            <div class="two-col">
+              <div class="chart-box">
+                <canvas id="mendel-chart" aria-label="Observed vs expected F2 pea offspring counts"></canvas>
+              </div>
+              <div style="display:grid;gap:var(--space-sm);">
+                <div class="status-card" data-variant="navy">
+                  <span class="stat-label">Observed Dominant vs Recessive</span>
+                  <div class="stat-val" id="mendel-obs-text">—</div>
+                  <p style="font-size:0.9rem;color:var(--on-surface-variant);margin-top:var(--space-xs);" id="mendel-obs-ratio">—</p>
+                </div>
+                <div class="status-card" data-variant="ok">
+                  <span class="stat-label">Statistical Reliability Insight</span>
+                  <p style="font-size:0.92rem;margin-top:var(--space-xs);" id="mendel-insight">—</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.3 Gametes: Sperm and Egg -->
+        <div class="sub-section">
+          <div class="sub-section-head">
+            <h3>Human Gametes: Sperm &amp; Egg (Ovum)</h3>
+            <span class="chip" data-status="teal">Haploid (n = 23)</span>
+          </div>
+          <div class="two-col">
+            <div class="diagram-frame">
+              <svg viewBox="0 0 520 260" width="100%" role="img" aria-label="Structure of human egg cell and sperm cell showing haploid nuclei and specializations">
+                <rect x="0" y="0" width="520" height="260" rx="10" class="svg-bg-white"/>
+                <!-- Egg (Ovum) -->
+                <text x="130" y="28" font-size="13" text-anchor="middle" class="svg-text-navy">Human Egg (Ovum) — Large</text>
+                <circle cx="130" cy="130" r="78" class="svg-bg-lav" stroke-width="2.5" stroke="var(--deep-blue)"/>
+                <circle cx="130" cy="130" r="64" class="svg-bg-light" stroke-width="1.5" stroke-dasharray="4 3" stroke="var(--teal)"/>
+                <circle cx="130" cy="130" r="24" class="svg-fill-navy"/>
+                <text x="130" y="134" font-size="11" text-anchor="middle" class="svg-text-white">n = 23</text>
+                <text x="130" y="228" font-size="11" text-anchor="middle" class="svg-text-body">Cytoplasm stores food reserves</text>
+                <text x="130" y="244" font-size="11" text-anchor="middle" class="svg-text-body">to nourish growing embryo</text>
+
+                <!-- Divider -->
+                <line x1="258" y1="30" x2="258" y2="240" stroke-width="1" class="svg-stroke-outline"/>
+
+                <!-- Sperm Cell -->
+                <text x="390" y="28" font-size="13" text-anchor="middle" class="svg-text-navy">Human Sperm — Motile</text>
+                <!-- Flagellum tail -->
+                <path d="M 358 130 Q 385 110 412 130 T 468 130 T 502 124" stroke-width="3.5" class="svg-stroke-blue" stroke-linecap="round"/>
+                <!-- Midpiece with mitochondria -->
+                <rect x="318" y="118" width="42" height="24" rx="8" class="svg-bg-light" stroke-width="2" stroke="var(--teal)"/>
+                <ellipse cx="330" cy="126" rx="5" ry="3" class="svg-fill-teal-dark"/>
+                <ellipse cx="345" cy="126" rx="5" ry="3" class="svg-fill-teal-dark"/>
+                <ellipse cx="330" cy="134" rx="5" ry="3" class="svg-fill-teal-dark"/>
+                <ellipse cx="345" cy="134" rx="5" ry="3" class="svg-fill-teal-dark"/>
+                <!-- Head + Haploid nucleus -->
+                <ellipse cx="296" cy="130" rx="26" ry="18" class="svg-fill-navy"/>
+                <text x="296" y="134" font-size="10" text-anchor="middle" class="svg-text-white">n=23</text>
+                <!-- Labels -->
+                <text x="296" y="96" font-size="10.5" text-anchor="middle" class="svg-text-navy">Head (Haploid)</text>
+                <text x="342" y="168" font-size="10.5" text-anchor="middle" class="svg-text-navy">Midpiece</text>
+                <text x="342" y="182" font-size="10" text-anchor="middle" class="svg-text-body">Many mitochondria</text>
+                <text x="445" y="168" font-size="10.5" text-anchor="middle" class="svg-text-navy">Tail (Motion)</text>
+              </svg>
+              <div class="diagram-caption">
+                Both gametes are haploid cells produced by meiosis: each contains 23 single chromosomes (one allele per gene).
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Feature</th>
+                    <th>Egg (Ovum)</th>
+                    <th>Sperm Cell</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Relative Size</strong></td>
+                    <td>Much larger than sperm</td>
+                    <td>Very small, streamlined</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Specialization</strong></td>
+                    <td>Rich cytoplasm containing food to nourish the growing embryo</td>
+                    <td>Many mitochondria in midpiece to release energy for motion</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Chromosome Number</strong></td>
+                    <td>Haploid: 23 single chromosomes (1 allele per gene)</td>
+                    <td>Haploid: 23 single chromosomes (1 allele per gene)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Fertilization</strong></td>
+                    <td colspan="2">Gamete nuclei fuse to form a <strong>diploid zygote</strong> (46 chromosomes; 2 alleles per gene)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Module 01 Knowledge Check -->
+        <div class="quiz-panel" id="quiz-mod-1">
+          <div class="quiz-head">
+            <div>
+              <span class="kicker">Knowledge Check · Module 01</span>
+              <h3>Test Your Understanding of 3.3.1</h3>
+            </div>
+            <span class="chip" id="quiz-score-1" data-status="teal">0 / 3 Correct</span>
+          </div>
+          <div id="quiz-container-1"></div>
+        </div>
+
+        <div class="module-footer-nav">
+          <a href="#overview" class="btn btn-ghost">Back to Overview</a>
+          <a href="#module-2" class="btn btn-primary">
+            <span>Next: Module 02 – Inheriting Alleles</span>
+            <i data-lucide="arrow-right" width="18" height="18" aria-hidden="true"></i>
+          </a>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           MODULE 02: 3.3.2 INHERITING ALLELES
+           ========================================================= -->
+      <section id="module-2" class="module-section" aria-labelledby="mod2-title">
+        <div class="module-header">
+          <div class="module-header-left">
+            <span class="kicker">Module 02 · Topic 3.3.2</span>
+            <h2 id="mod2-title">3.3.2 Inheriting Alleles &amp; Co-Dominance</h2>
+            <p class="module-lede">
+              Meiosis separates alleles into haploid gametes through segregation, fertilization restores the diploid zygote, and multiple alleles govern ABO blood groups.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="complete-btn-2" onclick="toggleModuleComplete(2)">
+            <i data-lucide="check-circle" width="16" height="16" aria-hidden="true"></i>
+            <span>Mark Module Complete</span>
+          </button>
+        </div>
+
+        <!-- 2.1 Meiosis Segregation Stepper & Chromosome Schematic -->
+        <div class="sub-section">
+          <div class="sub-section-head">
+            <h3>Meiosis, Segregation &amp; Diploid Zygotes</h3>
+            <span class="chip" data-status="teal">Diploid (2n) &rarr; Haploid (n)</span>
+          </div>
+
+          <div class="two-col">
+            <div class="interactive-lab">
+              <div class="interactive-lab-header">
+                <h4>Step-Through: Segregation &amp; Fertilization</h4>
+                <span class="mono" style="font-size:0.85rem;color:var(--deep-blue);" id="meiosis-step-badge">Step 1 of 4</span>
+              </div>
+              <div class="seg-group" style="margin-bottom:var(--space-md);">
+                <button type="button" class="seg-btn active" onclick="setMeiosisStep(1, this)">1. Diploid Cell</button>
+                <button type="button" class="seg-btn" onclick="setMeiosisStep(2, this)">2. Meiosis</button>
+                <button type="button" class="seg-btn" onclick="setMeiosisStep(3, this)">3. Gametes</button>
+                <button type="button" class="seg-btn" onclick="setMeiosisStep(4, this)">4. Zygote</button>
+              </div>
+              <div class="diagram-frame" style="background:var(--surface);">
+                <svg viewBox="0 0 460 220" width="100%" id="meiosis-svg" role="img" aria-label="Interactive diagram of meiosis segregation and diploid zygote formation"></svg>
+              </div>
+              <p style="margin-top:var(--space-md);font-size:0.95rem;" id="meiosis-step-desc"></p>
+            </div>
+
+            <!-- Chromosome & Allele Definitions -->
+            <div style="display:grid;gap:var(--space-md);">
+              <div class="diagram-frame">
+                <svg viewBox="0 0 440 165" width="100%" role="img" aria-label="Homologous chromosome pair showing gene locus and dominant versus recessive alleles">
+                  <rect x="0" y="0" width="440" height="165" rx="8" class="svg-bg-white"/>
+                  <text x="16" y="24" font-size="13" class="svg-text-navy">Homologous Chromosomes &amp; Gene Locus</text>
+                  <!-- Left Chromosome (Maternal) -->
+                  <rect x="75" y="45" width="26" height="100" rx="13" class="svg-bg-light" stroke-width="2" stroke="var(--deep-blue)"/>
+                  <rect x="75" y="84" width="26" height="18" class="svg-fill-navy"/>
+                  <text x="88" y="97" font-size="11" text-anchor="middle" class="svg-text-white">B</text>
+                  <text x="88" y="158" font-size="10.5" text-anchor="middle" class="svg-text-body">From Mother</text>
+                  <!-- Right Chromosome (Paternal) -->
+                  <rect x="145" y="45" width="26" height="100" rx="13" class="svg-bg-lav" stroke-width="2" stroke="var(--teal-text)"/>
+                  <rect x="145" y="84" width="26" height="18" class="svg-fill-teal-dark"/>
+                  <text x="158" y="97" font-size="11" text-anchor="middle" class="svg-text-white">b</text>
+                  <text x="158" y="158" font-size="10.5" text-anchor="middle" class="svg-text-body">From Father</text>
+                  <!-- Annotations -->
+                  <line x1="176" y1="93" x2="215" y2="66" stroke-width="1.5" class="svg-stroke-navy"/>
+                  <text x="220" y="64" font-size="11.5" class="svg-text-navy">Gene Locus (DNA length)</text>
+                  <text x="220" y="80" font-size="10.5" class="svg-text-body">Codes for a specific protein</text>
+
+                  <line x1="176" y1="93" x2="215" y2="112" stroke-width="1.5" class="svg-stroke-teal"/>
+                  <text x="220" y="114" font-size="11.5" class="svg-text-navy">Alleles: B (Brown) &amp; b (Blue)</text>
+                  <text x="220" y="130" font-size="10.5" class="svg-text-body">Heterozygous genotype (Bb)</text>
+                  <text x="220" y="146" font-size="10.5" class="svg-text-body">Phenotype: Brown eyes</text>
+                </svg>
+              </div>
+
+              <div class="three-col">
+                <div class="status-card" data-variant="navy">
+                  <h4>Genotype vs Phenotype</h4>
+                  <p style="font-size:0.9rem;"><strong>Genotype:</strong> Combination of alleles (e.g., <code>BB</code>, <code>Bb</code>, <code>bb</code>).<br><strong>Phenotype:</strong> Observable trait (e.g., eye colour, blood group).</p>
+                </div>
+                <div class="status-card" data-variant="blue">
+                  <h4>Homozygous vs Heterozygous</h4>
+                  <p style="font-size:0.9rem;"><strong>Homozygous:</strong> Same alleles (<code>BB</code> dominant or <code>bb</code> recessive).<br><strong>Heterozygous:</strong> Different alleles (<code>Bb</code>).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.2 ABO Blood Groups & Co-dominance Lab -->
+        <div class="sub-section" id="abo-lab">
+          <div class="sub-section-head">
+            <h3>Inheritance of ABO Blood Groups (Co-Dominance &amp; Multiple Alleles)</h3>
+            <span class="chip" data-status="lavender">3 Alleles: I<sup>A</sup>, I<sup>B</sup>, I<sup>O</sup></span>
+          </div>
+
+          <p>
+            Human ABO blood group is controlled by <strong>one gene (I) with three alleles</strong>: <strong>I<sup>A</sup></strong> (produces antigen A), <strong>I<sup>B</sup></strong> (produces antigen B), and <strong>I<sup>O</sup></strong> (produces no antigens). Alleles <strong>I<sup>A</sup> and I<sup>B</sup> are co-dominant</strong> (both expressed equally in <code>I<sup>A</sup>I<sup>B</sup></code>), while <strong>I<sup>O</sup> is recessive</strong>. Matching blood groups is vital during transfusions because wrong antigens trigger an immune response that coagulates blood, causing dangerous clots.
+          </p>
+
+          <div class="interactive-lab">
+            <div class="interactive-lab-header">
+              <h4>Interactive ABO Blood Group Cross &amp; Antigen Visualizer</h4>
+              <span class="chip" data-status="teal" id="abo-summary-chip">4 Possible Phenotypes</span>
+            </div>
+
+            <div class="controls-row">
+              <div class="field-group">
+                <label class="field-label" for="abo-p1">Parent 1 Genotype</label>
+                <select id="abo-p1" onchange="updateAboLab()">
+                  <option value="IAIA">IᴬIᴬ (Group A — Homozygous)</option>
+                  <option value="IAIO" selected>IᴬIᴼ (Group A — Heterozygous)</option>
+                  <option value="IBIB">IᴮIᴮ (Group B — Homozygous)</option>
+                  <option value="IBIO">IᴮIᴼ (Group B — Heterozygous)</option>
+                  <option value="IAIB">IᴬIᴮ (Group AB — Co-dominant)</option>
+                  <option value="IOIO">IᴼIᴼ (Group O — Recessive)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="abo-p2">Parent 2 Genotype</label>
+                <select id="abo-p2" onchange="updateAboLab()">
+                  <option value="IAIA">IᴬIᴬ (Group A — Homozygous)</option>
+                  <option value="IAIO">IᴬIᴼ (Group A — Heterozygous)</option>
+                  <option value="IBIB">IᴮIᴮ (Group B — Homozygous)</option>
+                  <option value="IBIO" selected>IᴮIᴼ (Group B — Heterozygous)</option>
+                  <option value="IAIB">IᴬIᴮ (Group AB — Co-dominant)</option>
+                  <option value="IOIO">IᴼIᴼ (Group O — Recessive)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div class="punnett-box" id="abo-punnett-output"></div>
+              <div style="display:grid;gap:var(--space-md);">
+                <div class="diagram-frame" style="background:var(--surface);">
+                  <svg viewBox="0 0 440 165" width="100%" role="img" aria-label="Red blood cell surface antigens for blood groups A, B, AB, and O">
+                    <rect x="0" y="0" width="440" height="165" rx="8" class="svg-bg-white"/>
+                    <text x="14" y="22" font-size="12.5" class="svg-text-navy">Red Blood Cell Surface Antigens by Blood Group</text>
+                    <!-- Group A -->
+                    <circle cx="58" cy="86" r="28" class="svg-fill-err" opacity="0.18"/>
+                    <circle cx="58" cy="86" r="24" stroke-width="2" class="svg-stroke-err"/>
+                    <polygon points="58,52 53,62 63,62" class="svg-fill-navy"/>
+                    <polygon points="88,86 78,81 78,91" class="svg-fill-navy"/>
+                    <text x="58" y="90" font-size="13" text-anchor="middle" class="svg-text-navy">A</text>
+                    <text x="58" y="132" font-size="10.5" text-anchor="middle" class="svg-text-mono">IᴬIᴬ / IᴬIᴼ</text>
+                    <text x="58" y="148" font-size="10" text-anchor="middle" class="svg-text-body">Antigen A</text>
+
+                    <!-- Group B -->
+                    <circle cx="164" cy="86" r="28" class="svg-fill-err" opacity="0.18"/>
+                    <circle cx="164" cy="86" r="24" stroke-width="2" class="svg-stroke-err"/>
+                    <circle cx="164" cy="58" r="5" class="svg-fill-teal-dark"/>
+                    <circle cx="192" cy="86" r="5" class="svg-fill-teal-dark"/>
+                    <text x="164" y="90" font-size="13" text-anchor="middle" class="svg-text-navy">B</text>
+                    <text x="164" y="132" font-size="10.5" text-anchor="middle" class="svg-text-mono">IᴮIᴮ / IᴮIᴼ</text>
+                    <text x="164" y="148" font-size="10" text-anchor="middle" class="svg-text-body">Antigen B</text>
+
+                    <!-- Group AB -->
+                    <circle cx="272" cy="86" r="28" class="svg-fill-err" opacity="0.18"/>
+                    <circle cx="272" cy="86" r="24" stroke-width="2" class="svg-stroke-err"/>
+                    <polygon points="272,52 267,62 277,62" class="svg-fill-navy"/>
+                    <circle cx="300" cy="86" r="5" class="svg-fill-teal-dark"/>
+                    <text x="272" y="90" font-size="13" text-anchor="middle" class="svg-text-navy">AB</text>
+                    <text x="272" y="132" font-size="10.5" text-anchor="middle" class="svg-text-mono">IᴬIᴮ</text>
+                    <text x="272" y="148" font-size="10" text-anchor="middle" class="svg-text-body">Both A &amp; B</text>
+
+                    <!-- Group O -->
+                    <circle cx="380" cy="86" r="28" class="svg-fill-err" opacity="0.18"/>
+                    <circle cx="380" cy="86" r="24" stroke-width="2" class="svg-stroke-err"/>
+                    <text x="380" y="90" font-size="13" text-anchor="middle" class="svg-text-navy">O</text>
+                    <text x="380" y="132" font-size="10.5" text-anchor="middle" class="svg-text-mono">IᴼIᴼ</text>
+                    <text x="380" y="148" font-size="10" text-anchor="middle" class="svg-text-body">No antigens</text>
+                  </svg>
+                </div>
+                <div class="status-card" data-variant="ok" id="abo-results-card"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Module 02 Knowledge Check -->
+        <div class="quiz-panel" id="quiz-mod-2">
+          <div class="quiz-head">
+            <div>
+              <span class="kicker">Knowledge Check · Module 02</span>
+              <h3>Test Your Understanding of 3.3.2</h3>
+            </div>
+            <span class="chip" id="quiz-score-2" data-status="teal">0 / 3 Correct</span>
+          </div>
+          <div id="quiz-container-2"></div>
+        </div>
+
+        <div class="module-footer-nav">
+          <a href="#module-1" class="btn btn-ghost">Previous: Module 01</a>
+          <a href="#module-3" class="btn btn-primary">
+            <span>Next: Module 03 – Skills &amp; Calculators</span>
+            <i data-lucide="arrow-right" width="18" height="18" aria-hidden="true"></i>
+          </a>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           MODULE 03: 3.3.3 SKILLS: INHERITANCE
+           ========================================================= -->
+      <section id="module-3" class="module-section" aria-labelledby="mod3-title">
+        <div class="module-header">
+          <div class="module-header-left">
+            <span class="kicker">Module 03 · Topic 3.3.3</span>
+            <h2 id="mod3-title">3.3.3 Skills: Punnett Grids, Chi-Squared &amp; Pedigrees</h2>
+            <p class="module-lede">
+              Master the five-step IB genetic diagram convention, calculate exact genotype and phenotype ratios, test observed crosses with chi-squared (&chi;&sup2;), and deduce inheritance from pedigree charts.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="complete-btn-3" onclick="toggleModuleComplete(3)">
+            <i data-lucide="check-circle" width="16" height="16" aria-hidden="true"></i>
+            <span>Mark Module Complete</span>
+          </button>
+        </div>
+
+        <!-- 3.1 5-Step IB Convention + Worked Example -->
+        <div class="sub-section">
+          <div class="sub-section-head">
+            <h3>Constructing a Monohybrid Punnett Grid (IB 5-Step Method)</h3>
+            <span class="chip" data-status="teal">Exam Technique</span>
+          </div>
+          <div class="two-col">
+            <div class="status-card" data-variant="navy">
+              <h4>5 Essential Steps for Full Marks</h4>
+              <ol style="margin-top:var(--space-sm);">
+                <li>Write down the <strong>parental phenotypes and genotypes</strong> (e.g., Green <code>GG</code> &times; Yellow <code>gg</code>).</li>
+                <li>Write down all <strong>possible gamete genotypes inside circles</strong> to show haploid cells.</li>
+                <li>Place each parent&rsquo;s gametes along one axis of the <strong>2 &times; 2 Punnett grid</strong>.</li>
+                <li>Combine gametes inside the boxes to find possible <strong>offspring genotypes</strong>.</li>
+                <li>State the <strong>genotype and phenotype ratios</strong> clearly.</li>
+              </ol>
+            </div>
+            <div class="callout-lavender">
+              <h4>Worked Example: Sweet Pea Pod Colour (F1 &amp; F2)</h4>
+              <p style="font-size:0.94rem;">
+                Green pod allele <strong>G</strong> is dominant to yellow pod allele <strong>g</strong>.
+              </p>
+              <ul style="font-size:0.92rem;margin-bottom:0;">
+                <li><strong>P Cross:</strong> Pure-bred Green (<code>GG</code>) &times; Yellow (<code>gg</code>) &rarr; Gametes: <code>(G)</code> and <code>(g)</code>.</li>
+                <li><strong>F1 Result:</strong> 100% <code>Gg</code> (all green pods).</li>
+                <li><strong>F2 Cross (F1 &times; F1):</strong> <code>Gg &times; Gg</code> &rarr; Gametes <code>(G), (g)</code> &times; <code>(G), (g)</code>.</li>
+                <li><strong>F2 Ratios:</strong> Genotype <code>1 GG : 2 Gg : 1 gg</code>; Phenotype <code>3 Green : 1 Yellow</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.2 Interactive Punnett Square & Genetics Calculator -->
+        <div class="sub-section" id="punnett-tool">
+          <div class="interactive-lab">
+            <div class="interactive-lab-header">
+              <div>
+                <span class="kicker">Interactive Genetics Calculator</span>
+                <h3>Punnett Square &amp; Offspring Ratio Explorer</h3>
+              </div>
+              <button type="button" class="btn btn-teal btn-sm" onclick="setF1CrossPreset()">
+                <i data-lucide="sparkles" width="15" height="15" aria-hidden="true"></i>
+                <span>Load Heterozygous F2 Cross</span>
+              </button>
+            </div>
+
+            <div class="controls-row">
+              <div class="field-group">
+                <label class="field-label" for="punnett-preset">Genetic Trait / Mode</label>
+                <select id="punnett-preset" onchange="onPunnettPresetChange()">
+                  <option value="pea">Sweet Pea Pods (Dominant G / Recessive g)</option>
+                  <option value="cf">Cystic Fibrosis (Autosomal Recessive F / f)</option>
+                  <option value="huntington">Huntington&rsquo;s Disease (Autosomal Dominant H / h)</option>
+                  <option value="sickle">Sickle Cell Anaemia (Codominant HbA / HbS)</option>
+                  <option value="haemophilia">Haemophilia (X-linked Recessive XH / Xh)</option>
+                  <option value="drosophila">Drosophila Eye Colour (X-linked XR / Xr)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="punnett-p1">Parent 1 (Mother / Female)</label>
+                <select id="punnett-p1" onchange="renderPunnettCalculator()"></select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="punnett-p2">Parent 2 (Father / Male)</label>
+                <select id="punnett-p2" onchange="renderPunnettCalculator()"></select>
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div class="punnett-box" id="punnett-grid-mount"></div>
+              <div style="display:grid;gap:var(--space-md);">
+                <div class="status-card" data-variant="navy" id="punnett-ratios-mount"></div>
+                <div class="status-card" data-variant="blue" id="punnett-working-mount"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.3 Chi-Squared Statistical Testing -->
+        <div class="sub-section" id="chi-tool">
+          <div class="sub-section-head">
+            <h3>Analysis of Genetic Crosses: Chi-Squared (&chi;&sup2;) Test</h3>
+            <span class="chip" data-status="teal">p = 0.05 Critical Value</span>
+          </div>
+          <p>
+            Real genetic crosses rarely match exact Punnett ratios because fertilization involves <strong>chance</strong>. The <strong>chi-squared (&chi;&sup2;) test</strong> evaluates whether differences between observed (<em>O</em>) and expected (<em>E</em>) counts are due to random chance or are statistically significant.
+          </p>
+
+          <div class="interactive-lab">
+            <div class="interactive-lab-header">
+              <div>
+                <span class="kicker">Interactive Statistics Lab</span>
+                <h3>Chi-Squared (&chi;&sup2;) Goodness-of-Fit Calculator</h3>
+              </div>
+              <span class="mono" style="font-weight:700;color:var(--navy);">&chi;&sup2; = &Sigma; (O &minus; E)&sup2; / E</span>
+            </div>
+
+            <div class="controls-row">
+              <div class="field-group">
+                <label class="field-label" for="chi-preset">Cross Dataset Preset</label>
+                <select id="chi-preset" onchange="loadChiPreset()">
+                  <option value="mendel_3_1">Mendel F2 Seed Coat (3:1 expected — 5,474 : 1,850)</option>
+                  <option value="significant_dev">Deviated Monohybrid Cross (3:1 expected — 310 : 190)</option>
+                  <option value="test_cross_1_1">Test Cross 1:1 Expected (108 : 92)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="chi-obs-1">Observed Category 1 (O<sub>1</sub>)</label>
+                <input type="number" id="chi-obs-1" min="1" value="5474" oninput="computeChiSquared()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="chi-obs-2">Observed Category 2 (O<sub>2</sub>)</label>
+                <input type="number" id="chi-obs-2" min="1" value="1850" oninput="computeChiSquared()">
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div class="table-wrap" id="chi-table-mount"></div>
+              <div style="display:grid;gap:var(--space-md);">
+                <div class="status-card" id="chi-result-card"></div>
+                <div class="chart-box" style="min-height:220px;height:220px;">
+                  <canvas id="chi-chart" aria-label="Observed vs Expected counts for Chi-squared test"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.4 Pedigree Explorer -->
+        <div class="sub-section" id="pedigree-tool">
+          <div class="sub-section-head">
+            <h3>Pedigree Charts &amp; Family Inheritance Explorer</h3>
+            <span class="chip" data-status="lavender">Interactive Pedigree</span>
+          </div>
+          <p>
+            Select an inheritance pattern below and <strong>click any family member</strong> in the pedigree to inspect how their genotype is deduced from parents and offspring.
+          </p>
+
+          <div class="interactive-lab">
+            <div class="controls-row" style="justify-content:space-between;align-items:center;">
+              <div class="seg-group" role="group" aria-label="Pedigree case study selector">
+                <button type="button" class="seg-btn active" onclick="selectPedigreeCase('ar', this)">Autosomal Recessive (CF)</button>
+                <button type="button" class="seg-btn" onclick="selectPedigreeCase('ad', this)">Autosomal Dominant (Huntington&rsquo;s)</button>
+                <button type="button" class="seg-btn" onclick="selectPedigreeCase('xl', this)">X-Linked Recessive (Haemophilia)</button>
+              </div>
+              <span class="chip" data-status="teal" id="pedigree-clue-chip">Clue: Unaffected parents &rarr; Affected child</span>
+            </div>
+
+            <div class="two-col">
+              <div class="diagram-frame" style="background:var(--surface);">
+                <svg viewBox="0 0 480 280" width="100%" id="pedigree-svg" role="img" aria-label="Three-generation human pedigree chart"></svg>
+                <div class="diagram-caption">
+                  Symbols: Square = Male · Circle = Female · Filled = Affected · Half-shaded = Known Carrier · Click any person to inspect.
+                </div>
+              </div>
+
+              <div style="display:grid;gap:var(--space-md);">
+                <div class="status-card" data-variant="navy" id="pedigree-inspector"></div>
+                <div class="callout-lavender" id="pedigree-pattern-rules"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Module 03 Knowledge Check -->
+        <div class="quiz-panel" id="quiz-mod-3">
+          <div class="quiz-head">
+            <div>
+              <span class="kicker">Knowledge Check · Module 03</span>
+              <h3>Test Your Understanding of 3.3.3</h3>
+            </div>
+            <span class="chip" id="quiz-score-3" data-status="teal">0 / 4 Correct</span>
+          </div>
+          <div id="quiz-container-3"></div>
+        </div>
+
+        <div class="module-footer-nav">
+          <a href="#module-2" class="btn btn-ghost">Previous: Module 02</a>
+          <a href="#module-4" class="btn btn-primary">
+            <span>Next: Module 04 – Genetic Diseases</span>
+            <i data-lucide="arrow-right" width="18" height="18" aria-hidden="true"></i>
+          </a>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           MODULE 04: 3.3.4 INHERITANCE OF GENETIC DISEASES
+           ========================================================= -->
+      <section id="module-4" class="module-section" aria-labelledby="mod4-title">
+        <div class="module-header">
+          <div class="module-header-left">
+            <span class="kicker">Module 04 · Topic 3.3.4</span>
+            <h2 id="mod4-title">3.3.4 Inheritance of Genetic Diseases</h2>
+            <p class="module-lede">
+              How abnormal polypeptides cause inherited conditions across autosomal recessive, autosomal dominant, co-dominant, and X-linked patterns — and how genome sequencing informs clinical decisions.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="complete-btn-4" onclick="toggleModuleComplete(4)">
+            <i data-lucide="check-circle" width="16" height="16" aria-hidden="true"></i>
+            <span>Mark Module Complete</span>
+          </button>
+        </div>
+
+        <!-- 4.1 Comparison of Genetic Diseases -->
+        <div class="sub-section">
+          <div class="sub-section-head">
+            <h3>Modes of Genetic Disease Inheritance</h3>
+            <span class="chip" data-status="teal">Abnormal Polypeptide &rarr; Altered Phenotype</span>
+          </div>
+
+          <div class="table-wrap" style="margin-bottom:var(--space-lg);">
+            <table>
+              <thead>
+                <tr>
+                  <th>Disease</th>
+                  <th>Inheritance Mode</th>
+                  <th>Genotype &rarr; Phenotype Key Facts</th>
+                  <th>Clinical / Carrier Note</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Cystic Fibrosis</strong></td>
+                  <td><span class="chip" data-status="teal">Autosomal Recessive</span></td>
+                  <td>Needs <strong>two</strong> recessive alleles (<code>ff</code>) to develop disease.</td>
+                  <td>Heterozygotes (<code>Ff</code>) are healthy <strong>carriers</strong> who can pass on the allele.</td>
+                </tr>
+                <tr>
+                  <td><strong>Huntington&rsquo;s Disease</strong></td>
+                  <td><span class="chip" data-status="alert">Autosomal Dominant</span></td>
+                  <td>Only <strong>one</strong> dominant allele (<code>Hh</code> or <code>HH</code>) causes disease.</td>
+                  <td>Homozygous dominant (<code>HH</code>) parents pass the allele to <strong>100%</strong> of offspring.</td>
+                </tr>
+                <tr>
+                  <td><strong>Sickle Cell Anaemia</strong></td>
+                  <td><span class="chip" data-status="lavender">Co-Dominant</span></td>
+                  <td>Heterozygotes express <strong>both</strong> alleles, producing a <strong>3rd phenotype</strong>.</td>
+                  <td>Rare co-dominant disease mode; carriers show mixed normal and sickled RBCs.</td>
+                </tr>
+                <tr>
+                  <td><strong>Haemophilia &amp; Red-Green Colour Blindness</strong></td>
+                  <td><span class="chip" data-status="warn">X-Linked Recessive</span></td>
+                  <td>Gene located on the <strong>X chromosome</strong> (absent on Y).</td>
+                  <td><strong>Females (XX):</strong> 3 phenotypes (normal, carrier, affected). <strong>Males (XY):</strong> 2 phenotypes (normal or affected).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Custom SVG: Autosomal vs Huntington's vs X-linked -->
+          <div class="two-col">
+            <div class="diagram-frame">
+              <svg viewBox="0 0 460 230" width="100%" role="img" aria-label="Comparison of Cystic Fibrosis carrier cross versus Huntington's dominant inheritance">
+                <rect x="0" y="0" width="460" height="230" rx="8" class="svg-bg-white"/>
+                <text x="16" y="24" font-size="13" class="svg-text-navy">Autosomal Recessive (CF) vs Dominant (Huntington&rsquo;s)</text>
+
+                <!-- Left: Cystic Fibrosis -->
+                <rect x="16" y="40" width="204" height="174" rx="8" class="svg-bg-light"/>
+                <text x="118" y="62" font-size="12" text-anchor="middle" class="svg-text-navy">Cystic Fibrosis (Ff &times; Ff)</text>
+                <rect x="34" y="76" width="80" height="32" rx="5" class="svg-bg-white"/>
+                <text x="74" y="96" font-size="11.5" text-anchor="middle" class="svg-text-mono">FF (25%)</text>
+                <rect x="122" y="76" width="80" height="32" rx="5" class="svg-bg-lav"/>
+                <text x="162" y="96" font-size="11.5" text-anchor="middle" class="svg-text-mono">Ff (50%)</text>
+                <rect x="34" y="116" width="168" height="34" rx="5" class="svg-fill-err"/>
+                <text x="118" y="137" font-size="11.5" text-anchor="middle" class="svg-text-white">ff (25%) — Affected</text>
+                <text x="118" y="172" font-size="10.5" text-anchor="middle" class="svg-text-body">2 unaffected carrier parents</text>
+                <text x="118" y="188" font-size="10.5" text-anchor="middle" class="svg-text-body">can have an affected child</text>
+
+                <!-- Right: Huntington's -->
+                <rect x="238" y="40" width="206" height="174" rx="8" class="svg-bg-lav"/>
+                <text x="341" y="62" font-size="12" text-anchor="middle" class="svg-text-navy">Huntington&rsquo;s (Hh &times; hh)</text>
+                <rect x="256" y="76" width="170" height="34" rx="5" class="svg-fill-err"/>
+                <text x="341" y="97" font-size="11.5" text-anchor="middle" class="svg-text-white">Hh (50%) — Affected</text>
+                <rect x="256" y="118" width="170" height="32" rx="5" class="svg-bg-white"/>
+                <text x="341" y="138" font-size="11.5" text-anchor="middle" class="svg-text-mono">hh (50%) — Unaffected</text>
+                <text x="341" y="172" font-size="10.5" text-anchor="middle" class="svg-text-body">1 copy is enough to express;</text>
+                <text x="341" y="188" font-size="10.5" text-anchor="middle" class="svg-text-body">no silent carriers exist</text>
+              </svg>
+              <div class="diagram-caption">
+                Recessive alleles remain rare in populations because two copies are needed; dominant diseases require only one copy.
+              </div>
+            </div>
+
+            <!-- Sex linkage & Thomas Morgan Drosophila -->
+            <div class="diagram-frame">
+              <svg viewBox="0 0 460 230" width="100%" role="img" aria-label="Thomas Morgan Drosophila sex-linked eye colour cross XRY times XrXr">
+                <rect x="0" y="0" width="460" height="230" rx="8" class="svg-bg-white"/>
+                <text x="16" y="24" font-size="13" class="svg-text-navy">Sex-Linkage in Drosophila (Thomas Morgan)</text>
+                <!-- Parents -->
+                <rect x="16" y="42" width="190" height="46" rx="6" class="svg-bg-light"/>
+                <text x="111" y="61" font-size="11.5" text-anchor="middle" class="svg-text-navy">Red-Eyed Male: Xᴿ Y</text>
+                <text x="111" y="78" font-size="10.5" text-anchor="middle" class="svg-text-body">Gametes: (Xᴿ) and (Y)</text>
+
+                <text x="225" y="70" font-size="16" text-anchor="middle" class="svg-text-navy">&times;</text>
+
+                <rect x="244" y="42" width="200" height="46" rx="6" class="svg-bg-lav"/>
+                <text x="344" y="61" font-size="11.5" text-anchor="middle" class="svg-text-navy">White-Eyed Female: Xʳ Xʳ</text>
+                <text x="344" y="78" font-size="10.5" text-anchor="middle" class="svg-text-body">Gametes: (Xʳ) only</text>
+
+                <line x1="225" y1="92" x2="225" y2="118" stroke-width="2.5" class="svg-stroke-teal"/>
+                <polygon points="225,124 219,114 231,114" class="svg-fill-teal"/>
+
+                <!-- Offspring -->
+                <rect x="16" y="130" width="204" height="82" rx="8" class="svg-bg-light"/>
+                <circle cx="48" cy="162" r="14" class="svg-fill-err"/>
+                <text x="72" y="158" font-size="12" class="svg-text-navy">All Females: Xᴿ Xʳ</text>
+                <text x="72" y="175" font-size="11" class="svg-text-body">100% Red-eyed carriers</text>
+                <text x="118" y="198" font-size="10" text-anchor="middle" class="svg-text-mono">Inherit Xᴿ from father</text>
+
+                <rect x="236" y="130" width="208" height="82" rx="8" class="svg-bg-lav"/>
+                <circle cx="268" cy="162" r="14" class="svg-bg-white" stroke-width="2" stroke="var(--outline)"/>
+                <text x="292" y="158" font-size="12" class="svg-text-navy">All Males: Xʳ Y</text>
+                <text x="292" y="175" font-size="11" class="svg-text-body">100% White-eyed</text>
+                <text x="340" y="198" font-size="10" text-anchor="middle" class="svg-text-mono">Inherit Xʳ from mother, Y from father</text>
+              </svg>
+              <div class="diagram-caption">
+                Morgan noticed reciprocal crosses gave different sex-specific ratios, proving the eye-colour gene sits on the X chromosome.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4.2 Interactive Examiner Tip Worked Example: Max & Jane -->
+        <div class="sub-section">
+          <div class="callout-lavender">
+            <div class="interactive-lab-header" style="margin-bottom:var(--space-sm);">
+              <div>
+                <span class="kicker" style="color:var(--lavender-text);">IB Examiner Worked Problem</span>
+                <h4>Max &amp; Jane: Haemophilia Risk Analysis</h4>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="max-jane-btn" onclick="revealMaxJane()">Reveal Full IB Solution</button>
+            </div>
+            <p>
+              <strong>Question:</strong> Max and Jane are trying for a baby and are concerned about <strong>haemophilia</strong> (X-linked recessive). Neither Max nor Jane has haemophilia, but <strong>Jane&rsquo;s father had the condition</strong>. What are the chances their child will have haemophilia?
+            </p>
+            <div id="max-jane-solution" style="display:none;margin-top:var(--space-md);background:var(--surface);padding:var(--space-md);border-radius:var(--rounded);border:1px solid var(--outline-variant);">
+              <ol style="margin-bottom:0;font-size:0.94rem;">
+                <li><strong>Identify alleles:</strong> Normal clotting = <code>X<sup>H</sup></code> (dominant), Haemophilia = <code>X<sup>h</sup></code> (recessive).</li>
+                <li><strong>Deduce parents&rsquo; genotypes:</strong> Max is unaffected male &rarr; <code>X<sup>H</sup>Y</code>. Jane&rsquo;s father had haemophilia (<code>X<sup>h</sup>Y</code>) and passed his single X chromosome to Jane; since Jane is unaffected, she must be a carrier &rarr; <code>X<sup>H</sup>X<sup>h</sup></code>.</li>
+                <li><strong>Cross gametes:</strong> Max (<code>X<sup>H</sup>, Y</code>) &times; Jane (<code>X<sup>H</sup>, X<sup>h</sup></code>) &rarr; Offspring: <code>X<sup>H</sup>X<sup>H</sup></code> (normal female), <code>X<sup>H</sup>X<sup>h</sup></code> (carrier female), <code>X<sup>H</sup>Y</code> (normal male), <code>X<sup>h</sup>Y</code> (haemophilic male).</li>
+                <li><strong>Answer carefully:</strong> <strong>25% (1 in 4)</strong> of <em>all children</em> will have haemophilia — or <strong>50%</strong> if the question specifically asks about their <em>sons</em>!</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4.3 Human Genome Project -->
+        <div class="sub-section">
+          <div class="status-card" data-variant="ok">
+            <h3>Human Genome Project &amp; Genetic Testing</h3>
+            <p style="margin-top:var(--space-xs);">
+              Sequencing the entire human genome enabled scientists to pinpoint which regions carry alleles for specific genetic diseases. Prospective parents can now undergo genome sequencing to assess carrier risks before having children and make informed reproductive decisions.
+            </p>
+          </div>
+        </div>
+
+        <!-- Module 04 Knowledge Check -->
+        <div class="quiz-panel" id="quiz-mod-4">
+          <div class="quiz-head">
+            <div>
+              <span class="kicker">Knowledge Check · Module 04</span>
+              <h3>Test Your Understanding of 3.3.4</h3>
+            </div>
+            <span class="chip" id="quiz-score-4" data-status="teal">0 / 3 Correct</span>
+          </div>
+          <div id="quiz-container-4"></div>
+        </div>
+
+        <div class="module-footer-nav">
+          <a href="#module-3" class="btn btn-ghost">Previous: Module 03</a>
+          <a href="#module-5" class="btn btn-primary">
+            <span>Next: Module 05 – Mutations &amp; Disease</span>
+            <i data-lucide="arrow-right" width="18" height="18" aria-hidden="true"></i>
+          </a>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           MODULE 05: 3.3.5 MUTATIONS & DISEASE
+           ========================================================= -->
+      <section id="module-5" class="module-section" aria-labelledby="mod5-title">
+        <div class="module-header">
+          <div class="module-header-left">
+            <span class="kicker">Module 05 · Topic 3.3.5</span>
+            <h2 id="mod5-title">3.3.5 Mutations, Mutagens &amp; Radiation Case Studies</h2>
+            <p class="module-lede">
+              Random changes in DNA base sequences create new alleles. Explore how mutations alter polypeptides, why most are neutral, what mutagenic agents do, and the real-world evidence from Chernobyl and Hiroshima/Nagasaki.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="complete-btn-5" onclick="toggleModuleComplete(5)">
+            <i data-lucide="check-circle" width="16" height="16" aria-hidden="true"></i>
+            <span>Mark Module Complete</span>
+          </button>
+        </div>
+
+        <!-- 5.1 Interactive DNA Mutation & Protein Shape Lab -->
+        <div class="sub-section" id="mutation-lab">
+          <div class="sub-section-head">
+            <h3>DNA Base Mutations &amp; Polypeptide Function</h3>
+            <span class="chip" data-status="teal">Degenerate Genetic Code</span>
+          </div>
+
+          <div class="interactive-lab">
+            <div class="interactive-lab-header">
+              <h4>Interactive DNA Codon &amp; Enzyme Active-Site Simulator</h4>
+              <div class="seg-group" role="group" aria-label="Cell type selector">
+                <button type="button" class="seg-btn active" onclick="setCellType('somatic', this)">Body Cell (Somatic)</button>
+                <button type="button" class="seg-btn" onclick="setCellType('germline', this)">Gamete-Producing Cell</button>
+              </div>
+            </div>
+
+            <div class="controls-row">
+              <div class="seg-group" role="group" aria-label="Mutation scenario selector">
+                <button type="button" class="seg-btn active" onclick="setMutationMode('normal', this)">Original DNA</button>
+                <button type="button" class="seg-btn" onclick="setMutationMode('neutral', this)">Neutral (Degenerate)</button>
+                <button type="button" class="seg-btn" onclick="setMutationMode('harmful', this)">Harmful (Active Site)</button>
+                <button type="button" class="seg-btn" onclick="setMutationMode('beneficial', this)">Rare Beneficial</button>
+              </div>
+            </div>
+
+            <div class="codon-strip" id="codon-strip-mount"></div>
+
+            <div class="two-col">
+              <div class="diagram-frame" style="background:var(--surface);">
+                <svg viewBox="0 0 420 150" width="100%" id="enzyme-svg" role="img" aria-label="Diagram showing how DNA mutation affects enzyme active site binding"></svg>
+              </div>
+              <div style="display:grid;gap:var(--space-sm);">
+                <div class="status-card" id="mutation-effect-card"></div>
+                <div class="status-card" data-variant="navy" id="cell-heritability-card"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5.2 Mutagenic Agents -->
+        <div class="sub-section">
+          <div class="sub-section-head">
+            <h3>Mutagenic Agents &amp; DNA Repair</h3>
+            <span class="chip" data-status="alert">Increases Mutation Rate</span>
+          </div>
+          <p>
+            Cells possess natural proofreading and DNA-repair mechanisms that maintain a low mutation rate. <strong>Mutagenic agents</strong> are environmental factors that overwhelm repair and increase mutation rates:
+          </p>
+          <div class="three-col">
+            <div class="status-card" data-variant="alert">
+              <h4>High-Energy &amp; Ionising Radiation</h4>
+              <p style="font-size:0.9rem;">UV light, X-rays, gamma rays, and alpha particles cause chemical changes and strand breaks in DNA molecules.</p>
+            </div>
+            <div class="status-card" data-variant="navy">
+              <h4>Tobacco Smoke Chemicals</h4>
+              <p style="font-size:0.9rem;"><strong>Benzo[a]pyrene</strong> and <strong>nitrosamines</strong> found in tobacco smoke chemically alter DNA bases.</p>
+            </div>
+            <div class="status-card" data-variant="navy">
+              <h4>Chemical Weapons</h4>
+              <p style="font-size:0.9rem;"><strong>Mustard gas</strong> (used in World War I) acts as a potent alkylating mutagen on DNA.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5.3 Radiation Case Studies: Chernobyl & Hiroshima/Nagasaki -->
+        <div class="sub-section">
+          <div class="sub-section-head">
+            <h3>Effects of Radiation: Chernobyl (1986) &amp; Hiroshima/Nagasaki (1945)</h3>
+            <span class="chip" data-status="lavender">Empirical Case Studies</span>
+          </div>
+
+          <div class="two-col" style="margin-bottom:var(--space-lg);">
+            <div class="status-card" data-variant="alert">
+              <h4>Chernobyl Nuclear Disaster (Ukraine, 1986)</h4>
+              <ul style="font-size:0.91rem;margin-top:var(--space-xs);margin-bottom:0;">
+                <li>Explosion &amp; fire released radioactive isotopes of <strong>xenon, krypton, iodine, caesium, tellurium</strong>, and uranium particles.</li>
+                <li>Hundreds of thousands evacuated; a <strong>2,600 km&sup2; exclusion zone</strong> remains in place.</li>
+                <li><strong>~4,000</strong> radiation-related deaths to date; <strong>&gt;4,000 thyroid cancer cases</strong> in children &amp; adolescents from radioactive iodine (contaminated milk &amp; lamb banned).</li>
+                <li>Pine forests turned brown and died; bioaccumulation affected fish thousands of km away.</li>
+                <li><strong>Key nuance:</strong> No significant increase in solid cancers or leukaemia in the most affected population, and wildlife colonising the zone shows normal life expectancy.</li>
+              </ul>
+            </div>
+
+            <div class="status-card" data-variant="navy">
+              <h4>Hiroshima &amp; Nagasaki Bombings (1945)</h4>
+              <ul style="font-size:0.91rem;margin-top:var(--space-xs);margin-bottom:0;">
+                <li><strong>150,000–200,000</strong> direct deaths (half on day one; rest from burns, radiation sickness, injuries, malnutrition).</li>
+                <li>Long-term survivor studies vs controls showed elevated cancer rates; <strong>leukaemia</strong> rose after a 2-year delay and peaked at ~6 years.</li>
+                <li><strong>~800 cancerous tumours</strong> formally attributed to radiation (after accounting for confounding factors).</li>
+                <li><strong>Pre/post-birth findings:</strong> No significant increase in birth defects or stillbirths among babies conceived by survivors.</li>
+                <li><strong>Social impact:</strong> Survivors (<em>Hibakusha</em>) faced stigma, discrimination in employment and marriage, and misplaced fears of heritability.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <canvas id="radiation-chart" aria-label="Documented Chernobyl and Hiroshima/Nagasaki quantitative health impact figures"></canvas>
+          </div>
+        </div>
+
+        <!-- Module 05 Knowledge Check -->
+        <div class="quiz-panel" id="quiz-mod-5">
+          <div class="quiz-head">
+            <div>
+              <span class="kicker">Knowledge Check · Module 05</span>
+              <h3>Test Your Understanding of 3.3.5</h3>
+            </div>
+            <span class="chip" id="quiz-score-5" data-status="teal">0 / 3 Correct</span>
+          </div>
+          <div id="quiz-container-5"></div>
+        </div>
+
+        <div class="module-footer-nav">
+          <a href="#module-4" class="btn btn-ghost">Previous: Module 04</a>
+          <a href="#revision" class="btn btn-primary">
+            <span>Continue to Flashcards &amp; Revision Summary</span>
+            <i data-lucide="arrow-right" width="18" height="18" aria-hidden="true"></i>
+          </a>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           REVISION HUB: FLASHCARDS & SUMMARY NOTES
+           ========================================================= -->
+      <section id="revision" class="module-section" aria-labelledby="rev-title">
+        <div class="module-header">
+          <div class="module-header-left">
+            <span class="kicker">Exam Preparation · Topic 3.3</span>
+            <h2 id="rev-title">Flashcards &amp; High-Yield Revision Summary</h2>
+            <p class="module-lede">
+              Review essential IB Biology HL definitions and download a concise revision sheet summarizing all five subtopics.
+            </p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="downloadRevisionSummary()">
+            <i data-lucide="download" width="16" height="16" aria-hidden="true"></i>
+            <span>Export Revision Notes (.txt)</span>
+          </button>
+        </div>
+
+        <!-- Interactive Flashcards -->
+        <div class="sub-section">
+          <div class="flashcard-stage">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+              <div class="seg-group" role="group" aria-label="Filter flashcards by module">
+                <button type="button" class="seg-btn active" onclick="filterFlashcards('all', this)">All (16)</button>
+                <button type="button" class="seg-btn" onclick="filterFlashcards('3.3.1', this)">3.3.1</button>
+                <button type="button" class="seg-btn" onclick="filterFlashcards('3.3.2', this)">3.3.2</button>
+                <button type="button" class="seg-btn" onclick="filterFlashcards('3.3.3', this)">3.3.3</button>
+                <button type="button" class="seg-btn" onclick="filterFlashcards('3.3.4', this)">3.3.4</button>
+                <button type="button" class="seg-btn" onclick="filterFlashcards('3.3.5', this)">3.3.5</button>
+              </div>
+              <span class="mono" style="font-weight:600;color:var(--navy);" id="flashcard-counter">Card 1 of 16</span>
+            </div>
+
+            <div class="flashcard-card" id="flashcard-card" tabindex="0" role="button" aria-label="Click to flip flashcard" onclick="flipFlashcard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipFlashcard();}">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="kicker" id="fc-topic">3.3.1 Inheritance</span>
+                <span class="chip" id="fc-mastered-chip" data-status="teal">Click card to reveal definition</span>
+              </div>
+              <div class="flashcard-term" id="fc-term">Gamete</div>
+              <div class="flashcard-def" id="fc-def" style="display:none;"></div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+              <div style="display:flex;gap:var(--space-sm);">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="prevFlashcard()">
+                  <i data-lucide="chevron-left" width="16" height="16" aria-hidden="true"></i>
+                  <span>Previous</span>
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="nextFlashcard()">
+                  <span>Next</span>
+                  <i data-lucide="chevron-right" width="16" height="16" aria-hidden="true"></i>
+                </button>
+              </div>
+              <button type="button" class="btn btn-teal btn-sm" id="fc-master-btn" onclick="toggleFlashcardMastered()">
+                <i data-lucide="check" width="16" height="16" aria-hidden="true"></i>
+                <span>Mark Term Mastered</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Concise Revision Summary Grid -->
+        <div class="sub-section">
+          <h3>Topic 3.3 Exam Cheat Sheet</h3>
+          <div class="two-col" style="margin-top:var(--space-md);">
+            <div class="status-card" data-variant="navy">
+              <h4>3.3.1 &amp; 3.3.2 Essentials</h4>
+              <ul style="font-size:0.9rem;margin-bottom:0;">
+                <li>Mendel&rsquo;s <strong>3:1 F2 ratio</strong> arises from crossing two F1 heterozygotes (<code>Gg &times; Gg</code>).</li>
+                <li>Large replicates (&gt;7,000 seeds) ensure reliability and allow statistical testing.</li>
+                <li><strong>Segregation</strong> during meiosis puts 1 allele into each haploid gamete.</li>
+                <li><strong>ABO blood groups:</strong> <code>I<sup>A</sup></code> &amp; <code>I<sup>B</sup></code> co-dominant; <code>I<sup>O</sup></code> recessive.</li>
+              </ul>
+            </div>
+            <div class="status-card" data-variant="navy">
+              <h4>3.3.3, 3.3.4 &amp; 3.3.5 Essentials</h4>
+              <ul style="font-size:0.9rem;margin-bottom:0;">
+                <li>Always show parental genotypes, <strong>circled gametes</strong>, Punnett grid, and both ratios.</li>
+                <li><strong>&chi;&sup2; test</strong> checks if deviation from expected ratio is chance (<em>p</em> &gt; 0.05) or significant.</li>
+                <li><strong>CF</strong> = autosomal recessive; <strong>Huntington&rsquo;s</strong> = autosomal dominant; <strong>Haemophilia</strong> = X-linked recessive.</li>
+                <li>Most DNA mutations are <strong>neutral</strong> (degenerate code); only gamete-cell mutations are inherited.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong style="color:var(--surface);">IB Biology HL – Topic 3.3: Inheritance</strong>
+        <p>Grounded in DP IB Biology HL 3.3 Inheritance curriculum material, Mendel&rsquo;s pea studies, Thomas Morgan&rsquo;s Drosophila linkage experiments, and Chernobyl/Hiroshima-Nagasaki epidemiological data.</p>
+      </div>
+      <a href="#overview" class="btn btn-secondary btn-sm">Back to Top</a>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    /* ============================================================
+       STATE & PERSISTENCE (notebookAppApi)
+       ============================================================ */
+    const TOTAL_QUIZ_QUESTIONS = 16;
+    const TOTAL_FLASHCARDS = 16;
+
+    let appState = {
+      completedModules: [],
+      quizAnswers: {},
+      masteredCards: [],
+      pedigreeCase: `ar`,
+      pedigreeSelectedId: `III1`,
+      meiosisStep: 1,
+      mutationMode: `normal`,
+      cellType: `somatic`
+    };
+
+    let mendelChartInstance = null;
+    let chiChartInstance = null;
+    let radiationChartInstance = null;
+
+    function getCssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Safe fallback if running outside host
+      }
+    }
+
+    /* ============================================================
+       MODULE COMPLETION & PROGRESS UI
+       ============================================================ */
+    function toggleModuleComplete(modNum) {
+      const idx = appState.completedModules.indexOf(modNum);
+      if (idx === -1) {
+        appState.completedModules.push(modNum);
+      } else {
+        appState.completedModules.splice(idx, 1);
+      }
+      updateProgressUI();
+      saveAppState();
+    }
+
+    function updateProgressUI() {
+      const count = appState.completedModules.length;
+      const pct = Math.round((count / 5) * 100);
+
+      const pill = document.getElementById(`header-progress-pill`);
+      if (pill) pill.textContent = `${count} / 5 Modules Complete`;
+
+      const fill = document.getElementById(`sidebar-progress-fill`);
+      if (fill) fill.style.width = `${pct}%`;
+
+      const pText = document.getElementById(`sidebar-progress-text`);
+      if (pText) pText.textContent = `${pct}% Complete`;
+
+      const mCount = document.getElementById(`sidebar-modules-count`);
+      if (mCount) mCount.textContent = `${count}/5`;
+
+      for (let i = 1; i <= 5; i++) {
+        const isDone = appState.completedModules.indexOf(i) !== -1;
+        const dot = document.getElementById(`dot-${i}`);
+        if (dot) {
+          if (isDone) dot.classList.add(`done`);
+          else dot.classList.remove(`done`);
+        }
+        const chip = document.getElementById(`card-status-${i}`);
+        if (chip) {
+          chip.setAttribute(`data-status`, isDone ? `ok` : `teal`);
+          chip.textContent = isDone ? `Completed` : `Ready to study`;
+        }
+        const btn = document.getElementById(`complete-btn-${i}`);
+        if (btn) {
+          btn.className = isDone ? `btn btn-teal btn-sm` : `btn btn-secondary btn-sm`;
+          const span = btn.querySelector(`span`);
+          if (span) span.textContent = isDone ? `Module Completed` : `Mark Module Complete`;
+        }
+      }
+
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      const heroQuiz = document.getElementById(`hero-quiz-score`);
+      if (heroQuiz) heroQuiz.textContent = `${answeredCount} / ${TOTAL_QUIZ_QUESTIONS} Answered`;
+
+      const heroCards = document.getElementById(`hero-card-score`);
+      if (heroCards) heroCards.textContent = `${appState.masteredCards.length} / ${TOTAL_FLASHCARDS} Terms`;
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const sp = btn.querySelector(`span`);
+        if (sp) sp.textContent = `Click again to confirm reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      const sp = btn.querySelector(`span`);
+      if (sp) sp.textContent = `Reset Saved Progress`;
+      appState.completedModules = [];
+      appState.quizAnswers = {};
+      appState.masteredCards = [];
+      renderAllQuizzes();
+      renderFlashcard();
+      updateProgressUI();
+      saveAppState();
+    }
+
+    /* ============================================================
+       MODULE 01: MENDEL PEA RATIO SIMULATOR
+       ============================================================ */
+    const MENDEL_TRAITS = {
+      pod: { dom: `Green Pods (G)`, rec: `Yellow Pods (g)` },
+      seed: { dom: `Smooth Seed Coat (R)`, rec: `Wrinkled Seed Coat (r)` },
+      height: { dom: `Tall Stem (T)`, rec: `Dwarf Stem (t)` },
+      flower: { dom: `Purple Flowers (P)`, rec: `White Flowers (p)` }
+    };
+
+    function runMendelSim() {
+      const traitEl = document.getElementById(`mendel-trait-select`);
+      const nEl = document.getElementById(`mendel-n-select`);
+      if (!traitEl || !nEl) return;
+
+      const trait = MENDEL_TRAITS[traitEl.value] || MENDEL_TRAITS.pod;
+      const n = parseInt(nEl.value, 10) || 100;
+
+      let domCount = 0;
+      for (let i = 0; i < n; i++) {
+        if (Math.random() < 0.75) domCount++;
+      }
+      const recCount = n - domCount;
+      const expDom = Math.round(n * 0.75);
+      const expRec = n - expDom;
+
+      const ratioVal = recCount > 0 ? (domCount / recCount).toFixed(2) : `∞`;
+      const domPct = ((domCount / n) * 100).toFixed(1);
+      const recPct = ((recCount / n) * 100).toFixed(1);
+
+      const obsText = document.getElementById(`mendel-obs-text`);
+      if (obsText) obsText.textContent = `${domCount.toLocaleString()} : ${recCount.toLocaleString()}`;
+
+      const obsRatio = document.getElementById(`mendel-obs-ratio`);
+      if (obsRatio) obsRatio.textContent = `Observed ratio ${ratioVal} : 1 (${domPct}% vs ${recPct}%)`;
+
+      const insight = document.getElementById(`mendel-insight`);
+      if (insight) {
+        if (n <= 20) {
+          insight.textContent = `With only ${n} offspring, random chance causes noticeable drift from 3:1. This is why small sample sizes can mislead conclusions.`;
+        } else if (n <= 200) {
+          insight.textContent = `At n = ${n}, the ratio approaches 3:1, though minor sampling variation remains.`;
+        } else {
+          insight.textContent = `Large replicate count (n = ${n.toLocaleString()}) closely matches Mendel's expected 3:1 ratio (${expDom.toLocaleString()} : ${expRec.toLocaleString()}), ensuring high reliability.`;
+        }
+      }
+
+      const canvas = document.getElementById(`mendel-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const dataObj = {
+        labels: [trait.dom, trait.rec],
+        datasets: [
+          {
+            label: `Observed`,
+            data: [domCount, recCount],
+            backgroundColor: getCssVar(`--deep-blue`),
+            borderRadius: 4
+          },
+          {
+            label: `Expected (3:1)`,
+            data: [expDom, expRec],
+            backgroundColor: getCssVar(`--teal`),
+            borderRadius: 4
+          }
+        ]
+      };
+
+      if (mendelChartInstance) {
+        mendelChartInstance.data = dataObj;
+        mendelChartInstance.update();
+      } else {
+        mendelChartInstance = new Chart(canvas.getContext(`2d`), {
+          type: `bar`,
+          data: dataObj,
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: `bottom` } },
+            scales: { y: { beginAtZero: true } }
+          }
+        });
+      }
+    }
+
+    /* ============================================================
+       MODULE 02: MEIOSIS STEPPER & ABO BLOOD GROUP LAB
+       ============================================================ */
+    const MEIOSIS_STEPS = {
+      1: {
+        badge: `Step 1 of 4`,
+        desc: `<strong>Diploid Parent Cell (2n):</strong> Contains two homologous chromosomes and therefore two alleles of the gene (heterozygous genotype <code>Yy</code>).`,
+        svg: `
+          <rect x="0" y="0" width="460" height="220" rx="8" class="svg-bg-white"/>
+          <circle cx="230" cy="110" r="76" class="svg-bg-light" stroke-width="2.5" stroke="var(--deep-blue)"/>
+          <rect x="195" y="72" width="22" height="76" rx="11" class="svg-fill-navy"/>
+          <text x="206" y="115" font-size="14" text-anchor="middle" class="svg-text-white">Y</text>
+          <rect x="243" y="72" width="22" height="76" rx="11" class="svg-fill-teal-dark"/>
+          <text x="254" y="115" font-size="14" text-anchor="middle" class="svg-text-white">y</text>
+          <text x="230" y="206" font-size="12" text-anchor="middle" class="svg-text-navy">Diploid Cell (2n) — Genotype Yy</text>
+        `
+      },
+      2: {
+        badge: `Step 2 of 4`,
+        desc: `<strong>Meiosis (Two Nuclear Divisions):</strong> The diploid cell divides twice. Homologous chromosomes separate so each resulting nucleus receives only one copy of the gene.`,
+        svg: `
+          <rect x="0" y="0" width="460" height="220" rx="8" class="svg-bg-white"/>
+          <circle cx="135" cy="105" r="54" class="svg-bg-light" stroke-width="2" stroke="var(--deep-blue)"/>
+          <rect x="124" y="74" width="22" height="62" rx="11" class="svg-fill-navy"/>
+          <text x="135" y="110" font-size="13" text-anchor="middle" class="svg-text-white">Y</text>
+          <circle cx="325" cy="105" r="54" class="svg-bg-lav" stroke-width="2" stroke="var(--teal-text)"/>
+          <rect x="314" y="74" width="22" height="62" rx="11" class="svg-fill-teal-dark"/>
+          <text x="325" y="110" font-size="13" text-anchor="middle" class="svg-text-white">y</text>
+          <line x1="196" y1="105" x2="264" y2="105" stroke-width="2" stroke-dasharray="5 4" class="svg-stroke-teal"/>
+          <text x="230" y="196" font-size="12" text-anchor="middle" class="svg-text-navy">Segregation separates Y and y alleles</text>
+        `
+      },
+      3: {
+        badge: `Step 3 of 4`,
+        desc: `<strong>Four Haploid Gametes (n):</strong> A diploid <code>Yy</code> cell produces two gametes carrying the <code>Y</code> allele and two gametes carrying the <code>y</code> allele.`,
+        svg: `
+          <rect x="0" y="0" width="460" height="220" rx="8" class="svg-bg-white"/>
+          <circle cx="75" cy="105" r="38" class="svg-bg-light" stroke-width="2" stroke="var(--deep-blue)"/>
+          <text x="75" y="110" font-size="16" text-anchor="middle" class="svg-text-navy">Y</text>
+          <circle cx="175" cy="105" r="38" class="svg-bg-light" stroke-width="2" stroke="var(--deep-blue)"/>
+          <text x="175" y="110" font-size="16" text-anchor="middle" class="svg-text-navy">Y</text>
+          <circle cx="285" cy="105" r="38" class="svg-bg-lav" stroke-width="2" stroke="var(--teal-text)"/>
+          <text x="285" y="110" font-size="16" text-anchor="middle" class="svg-text-navy">y</text>
+          <circle cx="385" cy="105" r="38" class="svg-bg-lav" stroke-width="2" stroke="var(--teal-text)"/>
+          <text x="385" y="110" font-size="16" text-anchor="middle" class="svg-text-navy">y</text>
+          <text x="230" y="185" font-size="12" text-anchor="middle" class="svg-text-navy">4 Haploid Gametes (50% Y, 50% y)</text>
+        `
+      },
+      4: {
+        badge: `Step 4 of 4`,
+        desc: `<strong>Fertilization &rarr; Diploid Zygote (2n):</strong> Two haploid gametes from different parents fuse, combining chromosomes to restore 2 alleles per gene — creating genetic variation.`,
+        svg: `
+          <rect x="0" y="0" width="460" height="220" rx="8" class="svg-bg-white"/>
+          <circle cx="80" cy="105" r="32" class="svg-bg-light" stroke-width="2" stroke="var(--deep-blue)"/>
+          <text x="80" y="110" font-size="15" text-anchor="middle" class="svg-text-navy">Y (n)</text>
+          <text x="135" y="112" font-size="18" text-anchor="middle" class="svg-text-navy">+</text>
+          <circle cx="190" cy="105" r="32" class="svg-bg-lav" stroke-width="2" stroke="var(--teal-text)"/>
+          <text x="190" y="110" font-size="15" text-anchor="middle" class="svg-text-navy">y (n)</text>
+          <line x1="234" y1="105" x2="274" y2="105" stroke-width="2.5" class="svg-stroke-teal"/>
+          <polygon points="280,105 270,99 270,111" class="svg-fill-teal"/>
+          <circle cx="356" cy="105" r="60" class="svg-bg-light" stroke-width="3" stroke="var(--navy)"/>
+          <text x="356" y="102" font-size="16" text-anchor="middle" class="svg-text-navy">Yy (2n)</text>
+          <text x="356" y="122" font-size="11" text-anchor="middle" class="svg-text-body">Diploid Zygote</text>
+          <text x="230" y="196" font-size="12" text-anchor="middle" class="svg-text-navy">Sexual reproduction produces new allele combinations</text>
+        `
+      }
+    };
+
+    function setMeiosisStep(stepNum, btn) {
+      appState.meiosisStep = stepNum;
+      const step = MEIOSIS_STEPS[stepNum] || MEIOSIS_STEPS[1];
+      const badge = document.getElementById(`meiosis-step-badge`);
+      if (badge) badge.textContent = step.badge;
+      const desc = document.getElementById(`meiosis-step-desc`);
+      if (desc) desc.innerHTML = step.desc;
+      const svg = document.getElementById(`meiosis-svg`);
+      if (svg) svg.innerHTML = step.svg;
+
+      if (btn && btn.parentElement) {
+        const siblings = btn.parentElement.querySelectorAll(`.seg-btn`);
+        siblings.forEach((b) => b.classList.remove(`active`));
+        btn.classList.add(`active`);
+      }
+    }
+
+    const ABO_GAMETES = {
+      IAIA: [`IA`, `IA`],
+      IAIO: [`IA`, `IO`],
+      IBIB: [`IB`, `IB`],
+      IBIO: [`IB`, `IO`],
+      IAIB: [`IA`, `IB`],
+      IOIO: [`IO`, `IO`]
+    };
+
+    function formatAlleleHtml(code) {
+      if (code === `IA`) return `I<sup>A</sup>`;
+      if (code === `IB`) return `I<sup>B</sup>`;
+      return `I<sup>O</sup>`;
+    }
+
+    function getAboPhenotype(a1, a2) {
+      const pair = [a1, a2].sort().join(`+`);
+      if (pair === `IA+IA` || pair === `IA+IO`) return { pheno: `Group A`, geno: a1 === `IA` && a2 === `IA` ? `I<sup>A</sup>I<sup>A</sup>` : `I<sup>A</sup>I<sup>O</sup>`, cls: `dom` };
+      if (pair === `IB+IB` || pair === `IB+IO`) return { pheno: `Group B`, geno: a1 === `IB` && a2 === `IB` ? `I<sup>B</sup>I<sup>B</sup>` : `I<sup>B</sup>I<sup>O</sup>`, cls: `dom` };
+      if (pair === `IA+IB`) return { pheno: `Group AB`, geno: `I<sup>A</sup>I<sup>B</sup>`, cls: `het` };
+      return { pheno: `Group O`, geno: `I<sup>O</sup>I<sup>O</sup>`, cls: `rec` };
+    }
+
+    function updateAboLab() {
+      const p1El = document.getElementById(`abo-p1`);
+      const p2El = document.getElementById(`abo-p2`);
+      const outEl = document.getElementById(`abo-punnett-output`);
+      const cardEl = document.getElementById(`abo-results-card`);
+      const chipEl = document.getElementById(`abo-summary-chip`);
+      if (!p1El || !p2El || !outEl || !cardEl) return;
+
+      const g1 = ABO_GAMETES[p1El.value] || [`IA`, `IO`];
+      const g2 = ABO_GAMETES[p2El.value] || [`IB`, `IO`];
+
+      const counts = { 'Group A': 0, 'Group B': 0, 'Group AB': 0, 'Group O': 0 };
+      let cells = [];
+      for (let r = 0; r < 2; r++) {
+        for (let c = 0; c < 2; c++) {
+          const res = getAboPhenotype(g1[r], g2[c]);
+          counts[res.pheno]++;
+          cells.push(res);
+        }
+      }
+
+      outEl.innerHTML = `
+        <table class="punnett-table" aria-label="ABO blood group Punnett square">
+          <thead>
+            <tr>
+              <th></th>
+              <th><span class="gamete-circle">${formatAlleleHtml(g2[0])}</span></th>
+              <th><span class="gamete-circle">${formatAlleleHtml(g2[1])}</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th><span class="gamete-circle">${formatAlleleHtml(g1[0])}</span></th>
+              <td class="punnett-cell ${cells[0].cls}"><span class="punnett-geno">${cells[0].geno}</span><span class="punnett-pheno">${cells[0].pheno}</span></td>
+              <td class="punnett-cell ${cells[1].cls}"><span class="punnett-geno">${cells[1].geno}</span><span class="punnett-pheno">${cells[1].pheno}</span></td>
+            </tr>
+            <tr>
+              <th><span class="gamete-circle">${formatAlleleHtml(g1[1])}</span></th>
+              <td class="punnett-cell ${cells[2].cls}"><span class="punnett-geno">${cells[2].geno}</span><span class="punnett-pheno">${cells[2].pheno}</span></td>
+              <td class="punnett-cell ${cells[3].cls}"><span class="punnett-geno">${cells[3].geno}</span><span class="punnett-pheno">${cells[3].pheno}</span></td>
+            </tr>
+          </tbody>
+        </table>
+      `;
+
+      const activeGroups = Object.keys(counts).filter((k) => counts[k] > 0);
+      if (chipEl) chipEl.textContent = `${activeGroups.length} Possible Phenotype${activeGroups.length > 1 ? `s` : ``}`;
+
+      cardEl.innerHTML = `
+        <h4>Offspring Blood Group Probabilities</h4>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-sm);margin-top:var(--space-sm);">
+          ${Object.keys(counts).map((k) => `
+            <div style="background:var(--surface-container-low);padding:0.5rem 0.75rem;border-radius:var(--rounded);border:1px solid var(--outline-variant);">
+              <div class="stat-label">${k}</div>
+              <div class="mono" style="font-size:1.15rem;font-weight:700;color:var(--navy);">${counts[k] * 25}%</div>
+            </div>
+          `).join(``)}
+        </div>
+      `;
+    }
+
+    /* ============================================================
+       MODULE 03: PUNNETT CALCULATOR, CHI-SQUARED & PEDIGREE
+       ============================================================ */
+    const PUNNETT_PRESETS = {
+      pea: {
+        name: `Sweet Pea Pod Colour`,
+        p1Options: [
+          { val: `GG`, label: `GG (Green Pod — Homozygous Dominant)` },
+          { val: `Gg`, label: `Gg (Green Pod — Heterozygous)` },
+          { val: `gg`, label: `gg (Yellow Pod — Homozygous Recessive)` }
+        ],
+        p2Options: [
+          { val: `GG`, label: `GG (Green Pod — Homozygous Dominant)` },
+          { val: `Gg`, label: `Gg (Green Pod — Heterozygous)` },
+          { val: `gg`, label: `gg (Yellow Pod — Homozygous Recessive)` }
+        ],
+        defaultP1: `GG`,
+        defaultP2: `gg`,
+        f1Default: [`Gg`, `Gg`],
+        evalOffspring: function (a1, a2) {
+          const sorted = [a1, a2].sort().join(``);
+          if (sorted === `GG`) return { geno: `GG`, pheno: `Green Pod`, cls: `dom` };
+          if (sorted === `Gg`) return { geno: `Gg`, pheno: `Green Pod`, cls: `het` };
+          return { geno: `gg`, pheno: `Yellow Pod`, cls: `rec` };
+        }
+      },
+      cf: {
+        name: `Cystic Fibrosis (Autosomal Recessive)`,
+        p1Options: [
+          { val: `FF`, label: `FF (Unaffected)` },
+          { val: `Ff`, label: `Ff (Healthy Carrier)` },
+          { val: `ff`, label: `ff (Cystic Fibrosis)` }
+        ],
+        p2Options: [
+          { val: `FF`, label: `FF (Unaffected)` },
+          { val: `Ff`, label: `Ff (Healthy Carrier)` },
+          { val: `ff`, label: `ff (Cystic Fibrosis)` }
+        ],
+        defaultP1: `Ff`,
+        defaultP2: `Ff`,
+        f1Default: [`Ff`, `Ff`],
+        evalOffspring: function (a1, a2) {
+          const sorted = [a1, a2].sort().join(``);
+          if (sorted === `FF`) return { geno: `FF`, pheno: `Unaffected`, cls: `dom` };
+          if (sorted === `Ff`) return { geno: `Ff`, pheno: `Carrier (Unaffected)`, cls: `het` };
+          return { geno: `ff`, pheno: `Cystic Fibrosis`, cls: `rec` };
+        }
+      },
+      huntington: {
+        name: `Huntington's Disease (Autosomal Dominant)`,
+        p1Options: [
+          { val: `HH`, label: `HH (Affected — Homozygous Dominant)` },
+          { val: `Hh`, label: `Hh (Affected — Heterozygous)` },
+          { val: `hh`, label: `hh (Unaffected)` }
+        ],
+        p2Options: [
+          { val: `HH`, label: `HH (Affected — Homozygous Dominant)` },
+          { val: `Hh`, label: `Hh (Affected — Heterozygous)` },
+          { val: `hh`, label: `hh (Unaffected)` }
+        ],
+        defaultP1: `Hh`,
+        defaultP2: `hh`,
+        f1Default: [`Hh`, `Hh`],
+        evalOffspring: function (a1, a2) {
+          const sorted = [a1, a2].sort().join(``);
+          if (sorted === `HH`) return { geno: `HH`, pheno: `Huntington's`, cls: `dom` };
+          if (sorted === `Hh`) return { geno: `Hh`, pheno: `Huntington's`, cls: `het` };
+          return { geno: `hh`, pheno: `Unaffected`, cls: `rec` };
+        }
+      },
+      sickle: {
+        name: `Sickle Cell Anaemia (Co-Dominant)`,
+        p1Options: [
+          { val: `AA`, label: `HbA HbA (Normal Haemoglobin)` },
+          { val: `AS`, label: `HbA HbS (Sickle Cell Trait — 3rd Phenotype)` },
+          { val: `SS`, label: `HbS HbS (Sickle Cell Anaemia)` }
+        ],
+        p2Options: [
+          { val: `AA`, label: `HbA HbA (Normal Haemoglobin)` },
+          { val: `AS`, label: `HbA HbS (Sickle Cell Trait — 3rd Phenotype)` },
+          { val: `SS`, label: `HbS HbS (Sickle Cell Anaemia)` }
+        ],
+        defaultP1: `AS`,
+        defaultP2: `AS`,
+        f1Default: [`AS`, `AS`],
+        evalOffspring: function (a1, a2) {
+          const sorted = [a1, a2].sort().join(``);
+          if (sorted === `AA`) return { geno: `HbA HbA`, pheno: `Normal RBCs`, cls: `dom` };
+          if (sorted === `AS`) return { geno: `HbA HbS`, pheno: `3rd Phenotype (Trait)`, cls: `het` };
+          return { geno: `HbS HbS`, pheno: `Sickle Cell Anaemia`, cls: `rec` };
+        }
+      },
+      haemophilia: {
+        name: `Haemophilia (X-Linked Recessive)`,
+        p1Options: [
+          { val: `XH,XH`, label: `XᴴXᴴ (Normal Female)` },
+          { val: `XH,Xh`, label: `XᴴXʰ (Carrier Female — Jane)` },
+          { val: `Xh,Xh`, label: `XʰXʰ (Haemophilic Female)` }
+        ],
+        p2Options: [
+          { val: `XH,Y`, label: `XᴴY (Normal Male — Max)` },
+          { val: `Xh,Y`, label: `XʰY (Haemophilic Male)` }
+        ],
+        defaultP1: `XH,Xh`,
+        defaultP2: `XH,Y`,
+        f1Default: [`XH,Xh`, `XH,Y`],
+        isXLinked: true,
+        evalOffspring: function (a1, a2) {
+          const pair = [a1, a2].sort((x, y) => (x === `Y` ? 1 : y === `Y` ? -1 : x.localeCompare(y))).join(``);
+          if (pair === `XHXH`) return { geno: `XᴴXᴴ`, pheno: `Normal Female`, cls: `dom` };
+          if (pair === `XHXh`) return { geno: `XᴴXʰ`, pheno: `Carrier Female`, cls: `het` };
+          if (pair === `XhXh`) return { geno: `XʰXʰ`, pheno: `Haemophilic Female`, cls: `rec` };
+          if (pair === `XHY`) return { geno: `XᴴY`, pheno: `Normal Male`, cls: `dom` };
+          return { geno: `XʰY`, pheno: `Haemophilic Male`, cls: `rec` };
+        }
+      },
+      drosophila: {
+        name: `Drosophila Eye Colour (X-Linked)`,
+        p1Options: [
+          { val: `XR,XR`, label: `XᴿXᴿ (Red-Eyed Female)` },
+          { val: `XR,Xr`, label: `XᴿXʳ (Red-Eyed Carrier Female)` },
+          { val: `Xr,Xr`, label: `XʳXʳ (White-Eyed Female)` }
+        ],
+        p2Options: [
+          { val: `XR,Y`, label: `XᴿY (Red-Eyed Male)` },
+          { val: `Xr,Y`, label: `XʳY (White-Eyed Male)` }
+        ],
+        defaultP1: `Xr,Xr`,
+        defaultP2: `XR,Y`,
+        f1Default: [`XR,Xr`, `Xr,Y`],
+        isXLinked: true,
+        evalOffspring: function (a1, a2) {
+          const pair = [a1, a2].sort((x, y) => (x === `Y` ? 1 : y === `Y` ? -1 : x.localeCompare(y))).join(``);
+          if (pair === `XRXR`) return { geno: `XᴿXᴿ`, pheno: `Red-Eyed Female`, cls: `dom` };
+          if (pair === `XRXr`) return { geno: `XᴿXʳ`, pheno: `Red-Eyed Female`, cls: `het` };
+          if (pair === `XrXr`) return { geno: `XʳXʳ`, pheno: `White-Eyed Female`, cls: `rec` };
+          if (pair === `XRY`) return { geno: `XᴿY`, pheno: `Red-Eyed Male`, cls: `dom` };
+          return { geno: `XʳY`, pheno: `White-Eyed Male`, cls: `rec` };
+        }
+      }
+    };
+
+    function onPunnettPresetChange() {
+      const presetEl = document.getElementById(`punnett-preset`);
+      const p1El = document.getElementById(`punnett-p1`);
+      const p2El = document.getElementById(`punnett-p2`);
+      if (!presetEl || !p1El || !p2El) return;
+
+      const cfg = PUNNETT_PRESETS[presetEl.value] || PUNNETT_PRESETS.pea;
+      p1El.innerHTML = cfg.p1Options.map((o) => `<option value="${o.val}">${o.label}</option>`).join(``);
+      p2El.innerHTML = cfg.p2Options.map((o) => `<option value="${o.val}">${o.label}</option>`).join(``);
+      p1El.value = cfg.defaultP1;
+      p2El.value = cfg.defaultP2;
+      renderPunnettCalculator();
+    }
+
+    function setF1CrossPreset() {
+      const presetEl = document.getElementById(`punnett-preset`);
+      const p1El = document.getElementById(`punnett-p1`);
+      const p2El = document.getElementById(`punnett-p2`);
+      if (!presetEl || !p1El || !p2El) return;
+      const cfg = PUNNETT_PRESETS[presetEl.value] || PUNNETT_PRESETS.pea;
+      if (p1El.options.length === 0 || p2El.options.length === 0) {
+        onPunnettPresetChange();
+      }
+      p1El.value = cfg.f1Default[0];
+      p2El.value = cfg.f1Default[1];
+      if (p1El.selectedIndex < 0 && p1El.options.length > 0) p1El.selectedIndex = 0;
+      if (p2El.selectedIndex < 0 && p2El.options.length > 0) p2El.selectedIndex = 0;
+      renderPunnettCalculator();
+    }
+
+    function parseGametes(val, isXLinked) {
+      if (isXLinked) return val.split(`,`);
+      return [val.charAt(0), val.charAt(1)];
+    }
+
+    function formatGameteDisplay(g) {
+      if (g === `XH`) return `Xᴴ`;
+      if (g === `Xh`) return `Xʰ`;
+      if (g === `XR`) return `Xᴿ`;
+      if (g === `Xr`) return `Xʳ`;
+      if (g === `A`) return `Hbᴬ`;
+      if (g === `S`) return `Hbˢ`;
+      return g;
+    }
+
+    function renderPunnettCalculator() {
+      const presetEl = document.getElementById(`punnett-preset`);
+      const p1El = document.getElementById(`punnett-p1`);
+      const p2El = document.getElementById(`punnett-p2`);
+      const gridMount = document.getElementById(`punnett-grid-mount`);
+      const ratiosMount = document.getElementById(`punnett-ratios-mount`);
+      const workingMount = document.getElementById(`punnett-working-mount`);
+      if (!presetEl || !p1El || !p2El || !gridMount || !ratiosMount || !workingMount) return;
+
+      const cfg = PUNNETT_PRESETS[presetEl.value] || PUNNETT_PRESETS.pea;
+      if (!p1El.value || !p2El.value) {
+        onPunnettPresetChange();
+        return;
+      }
+      const g1 = parseGametes(p1El.value, cfg.isXLinked);
+      const g2 = parseGametes(p2El.value, cfg.isXLinked);
+
+      const cells = [];
+      const genoCounts = {};
+      const phenoCounts = {};
+
+      for (let r = 0; r < 2; r++) {
+        for (let c = 0; c < 2; c++) {
+          const out = cfg.evalOffspring(g1[r], g2[c]);
+          cells.push(out);
+          genoCounts[out.geno] = (genoCounts[out.geno] || 0) + 1;
+          phenoCounts[out.pheno] = (phenoCounts[out.pheno] || 0) + 1;
+        }
+      }
+
+      gridMount.innerHTML = `
+        <table class="punnett-table" aria-label="Interactive Punnett square">
+          <thead>
+            <tr>
+              <th style="font-size:0.75rem;color:var(--on-surface-variant);">P1 &darr; / P2 &rarr;</th>
+              <th><span class="gamete-circle">${formatGameteDisplay(g2[0])}</span></th>
+              <th><span class="gamete-circle">${formatGameteDisplay(g2[1])}</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th><span class="gamete-circle">${formatGameteDisplay(g1[0])}</span></th>
+              <td class="punnett-cell ${cells[0].cls}"><span class="punnett-geno">${cells[0].geno}</span><span class="punnett-pheno">${cells[0].pheno}</span></td>
+              <td class="punnett-cell ${cells[1].cls}"><span class="punnett-geno">${cells[1].geno}</span><span class="punnett-pheno">${cells[1].pheno}</span></td>
+            </tr>
+            <tr>
+              <th><span class="gamete-circle">${formatGameteDisplay(g1[1])}</span></th>
+              <td class="punnett-cell ${cells[2].cls}"><span class="punnett-geno">${cells[2].geno}</span><span class="punnett-pheno">${cells[2].pheno}</span></td>
+              <td class="punnett-cell ${cells[3].cls}"><span class="punnett-geno">${cells[3].geno}</span><span class="punnett-pheno">${cells[3].pheno}</span></td>
+            </tr>
+          </tbody>
+        </table>
+      `;
+
+      const genoStr = Object.keys(genoCounts).map((k) => `${genoCounts[k]} ${k} (${genoCounts[k] * 25}%)`).join(` : `);
+      const phenoKeys = Object.keys(phenoCounts);
+      const phenoStr = phenoKeys.map((k) => `${phenoCounts[k]} ${k} (${phenoCounts[k] * 25}%)`).join(` : `);
+
+      const segClasses = [`c1`, `c2`, `c3`];
+      const barHtml = phenoKeys.map((k, i) => `
+        <div class="ratio-seg ${segClasses[i % 3]}" style="width:${phenoCounts[k] * 25}%" title="${k}: ${phenoCounts[k] * 25}%"></div>
+      `).join(``);
+
+      ratiosMount.innerHTML = `
+        <h4>Calculated Cross Ratios</h4>
+        <p style="font-size:0.92rem;margin-top:var(--space-xs);"><strong>Genotype Ratio:</strong> <span class="mono">${genoStr}</span></p>
+        <p style="font-size:0.92rem;"><strong>Phenotype Ratio:</strong> ${phenoStr}</p>
+        <div class="ratio-bar">${barHtml}</div>
+      `;
+
+      const p1Opt = p1El.selectedIndex >= 0 && p1El.options[p1El.selectedIndex] ? p1El.options[p1El.selectedIndex] : null;
+      const p2Opt = p2El.selectedIndex >= 0 && p2El.options[p2El.selectedIndex] ? p2El.options[p2El.selectedIndex] : null;
+      const p1Text = p1Opt ? p1Opt.text : p1El.value;
+      const p2Text = p2Opt ? p2Opt.text : p2El.value;
+
+      workingMount.innerHTML = `
+        <h4>IB Step-by-Step Working</h4>
+        <p style="font-size:0.88rem;margin-top:var(--space-xs);">
+          <strong>1. Parents:</strong> ${p1Text} &times; ${p2Text}<br>
+          <strong>2. Circled Gametes:</strong> (${formatGameteDisplay(g1[0])}), (${formatGameteDisplay(g1[1])}) &times; (${formatGameteDisplay(g2[0])}), (${formatGameteDisplay(g2[1])})<br>
+          <strong>3. Offspring Probability:</strong> Each grid square represents a <strong>25% (0.25)</strong> chance per fertilization event.
+        </p>
+      `;
+    }
+
+    /* ============================================================
+       CHI-SQUARED STATISTICAL CALCULATOR
+       ============================================================ */
+    let currentChiRatio = [3, 1];
+    let currentChiLabels = [`Dominant Phenotype`, `Recessive Phenotype`];
+
+    function loadChiPreset() {
+      const sel = document.getElementById(`chi-preset`);
+      const o1 = document.getElementById(`chi-obs-1`);
+      const o2 = document.getElementById(`chi-obs-2`);
+      if (!sel || !o1 || !o2) return;
+
+      if (sel.value === `mendel_3_1`) {
+        currentChiRatio = [3, 1];
+        currentChiLabels = [`Round Seeds (Dominant)`, `Wrinkled Seeds (Recessive)`];
+        o1.value = 5474;
+        o2.value = 1850;
+      } else if (sel.value === `significant_dev`) {
+        currentChiRatio = [3, 1];
+        currentChiLabels = [`Dominant Phenotype`, `Recessive Phenotype`];
+        o1.value = 310;
+        o2.value = 190;
+      } else {
+        currentChiRatio = [1, 1];
+        currentChiLabels = [`Dominant Phenotype`, `Recessive Phenotype`];
+        o1.value = 108;
+        o2.value = 92;
+      }
+      computeChiSquared();
+    }
+
+    function computeChiSquared() {
+      const o1El = document.getElementById(`chi-obs-1`);
+      const o2El = document.getElementById(`chi-obs-2`);
+      const tableMount = document.getElementById(`chi-table-mount`);
+      const resultCard = document.getElementById(`chi-result-card`);
+      if (!o1El || !o2El || !tableMount || !resultCard) return;
+
+      const obs1 = Math.max(1, parseInt(o1El.value, 10) || 1);
+      const obs2 = Math.max(1, parseInt(o2El.value, 10) || 1);
+      const total = obs1 + obs2;
+      const ratioSum = currentChiRatio[0] + currentChiRatio[1];
+
+      const exp1 = (total * currentChiRatio[0]) / ratioSum;
+      const exp2 = (total * currentChiRatio[1]) / ratioSum;
+
+      const chi1 = Math.pow(obs1 - exp1, 2) / exp1;
+      const chi2 = Math.pow(obs2 - exp2, 2) / exp2;
+      const chiTotal = chi1 + chi2;
+      const criticalValue = 3.841; // df = 1, p = 0.05
+      const isSignificant = chiTotal >= criticalValue;
+
+      tableMount.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th class="num">Observed (O)</th>
+              <th class="num">Expected (E)</th>
+              <th class="num">(O &minus; E)&sup2; / E</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>${currentChiLabels[0]}</td>
+              <td class="num">${obs1.toLocaleString()}</td>
+              <td class="num">${exp1.toFixed(1)}</td>
+              <td class="num">${chi1.toFixed(3)}</td>
+            </tr>
+            <tr>
+              <td>${currentChiLabels[1]}</td>
+              <td class="num">${obs2.toLocaleString()}</td>
+              <td class="num">${exp2.toFixed(1)}</td>
+              <td class="num">${chi2.toFixed(3)}</td>
+            </tr>
+            <tr>
+              <td><strong>Total (df = 1)</strong></td>
+              <td class="num"><strong>${total.toLocaleString()}</strong></td>
+              <td class="num"><strong>${total.toLocaleString()}</strong></td>
+              <td class="num"><strong>&chi;&sup2; = ${chiTotal.toFixed(3)}</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      `;
+
+      resultCard.setAttribute(`data-variant`, isSignificant ? `alert` : `ok`);
+      resultCard.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+          <span class="stat-label">Critical Value (df = 1, p = 0.05): 3.841</span>
+          <span class="chip" data-status="${isSignificant ? `alert` : `ok`}">${isSignificant ? `Significant (p < 0.05)` : `Due to Chance (p > 0.05)`}</span>
+        </div>
+        <div class="stat-val" style="margin:var(--space-xs) 0;">&chi;&sup2; = ${chiTotal.toFixed(3)}</div>
+        <p style="font-size:0.9rem;">
+          ${isSignificant
+            ? `Calculated &chi;&sup2; (${chiTotal.toFixed(3)}) &ge; 3.841. Reject the null hypothesis: the difference between observed and expected ratios is <strong>statistically significant</strong> (not just chance).`
+            : `Calculated &chi;&sup2; (${chiTotal.toFixed(3)}) &lt; 3.841. Accept the null hypothesis: differences are <strong>due to random chance</strong>, consistent with the expected ${currentChiRatio[0]}:${currentChiRatio[1]} ratio.`
+          }
+        </p>
+      `;
+
+      const canvas = document.getElementById(`chi-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const dataObj = {
+        labels: currentChiLabels,
+        datasets: [
+          { label: `Observed (O)`, data: [obs1, obs2], backgroundColor: getCssVar(`--deep-blue`), borderRadius: 4 },
+          { label: `Expected (E)`, data: [exp1, exp2], backgroundColor: getCssVar(`--teal`), borderRadius: 4 }
+        ]
+      };
+      if (chiChartInstance) {
+        chiChartInstance.data = dataObj;
+        chiChartInstance.update();
+      } else {
+        chiChartInstance = new Chart(canvas.getContext(`2d`), {
+          type: `bar`,
+          data: dataObj,
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: `bottom` } },
+            scales: { y: { beginAtZero: true } }
+          }
+        });
+      }
+    }
+
+    /* ============================================================
+       PEDIGREE EXPLORER
+       ============================================================ */
+    const PEDIGREE_CASES = {
+      ar: {
+        clue: `Clue: Two unaffected parents have an affected child`,
+        rules: `<h4>How to Identify Autosomal Recessive</h4><p style="font-size:0.9rem;">When two unaffected parents (II-1 and II-2) have an affected child (III-1), the condition <strong>must be recessive</strong> — both parents are heterozygous carriers (<code>Ff</code>).</p>`,
+        nodes: {
+          I1: { x: 140, y: 46, sex: `M`, status: `affected`, label: `I-1`, geno: `ff`, pheno: `Affected Male`, logic: `Shaded square indicates homozygous recessive (ff). Passes f allele to all children.` },
+          I2: { x: 260, y: 46, sex: `F`, status: `unaffected`, label: `I-2`, geno: `FF or Ff`, pheno: `Unaffected Female`, logic: `Unaffected, so carries at least one dominant F allele.` },
+          II1: { x: 140, y: 138, sex: `F`, status: `carrier`, label: `II-1`, geno: `Ff`, pheno: `Carrier Female`, logic: `Must be Ff: inherited f from father I-1 and passed f to child III-1.` },
+          II2: { x: 260, y: 138, sex: `M`, status: `carrier`, label: `II-2`, geno: `Ff`, pheno: `Carrier Male`, logic: `Unaffected, yet has affected child III-1 (ff), proving he must carry one f allele (Ff).` },
+          II3: { x: 380, y: 138, sex: `M`, status: `unaffected`, label: `II-3`, geno: `Ff`, pheno: `Carrier Male`, logic: `Unaffected son of affected father I-1, so he inherited f from father and F from mother.` },
+          III1: { x: 140, y: 230, sex: `F`, status: `affected`, label: `III-1`, geno: `ff`, pheno: `Affected Daughter (CF)`, logic: `Two unaffected parents (II-1 & II-2) produced an affected daughter (ff), proving autosomal recessive inheritance.` },
+          III2: { x: 260, y: 230, sex: `M`, status: `unaffected`, label: `III-2`, geno: `FF or Ff`, pheno: `Unaffected Son`, logic: `Has 1/3 chance of FF and 2/3 chance of being a carrier Ff.` }
+        }
+      },
+      ad: {
+        clue: `Clue: Appears in every generation; two affected parents can have unaffected child`,
+        rules: `<h4>How to Identify Autosomal Dominant</h4><p style="font-size:0.9rem;">Huntington&rsquo;s appears in every generation without skipping. If two affected parents (II-1 and II-2) have an <strong>unaffected child (III-2)</strong>, the allele must be dominant and both parents are <code>Hh</code>.</p>`,
+        nodes: {
+          I1: { x: 140, y: 46, sex: `M`, status: `affected`, label: `I-1`, geno: `Hh`, pheno: `Affected Male (Huntington's)`, logic: `Has unaffected child II-3 (hh), so I-1 must be heterozygous Hh.` },
+          I2: { x: 260, y: 46, sex: `F`, status: `unaffected`, label: `I-2`, geno: `hh`, pheno: `Unaffected Female`, logic: `Unaffected individuals in dominant conditions are always homozygous recessive (hh).` },
+          II1: { x: 140, y: 138, sex: `F`, status: `affected`, label: `II-1`, geno: `Hh`, pheno: `Affected Female`, logic: `Inherited H from father and h from mother; passes h to unaffected son III-2.` },
+          II2: { x: 260, y: 138, sex: `M`, status: `affected`, label: `II-2`, geno: `Hh`, pheno: `Affected Male`, logic: `Must be Hh because child III-2 is unaffected (hh).` },
+          II3: { x: 380, y: 138, sex: `M`, status: `unaffected`, label: `II-3`, geno: `hh`, pheno: `Unaffected Male`, logic: `No dominant allele (hh) — cannot pass Huntington's to his children.` },
+          III1: { x: 140, y: 230, sex: `F`, status: `affected`, label: `III-1`, geno: `HH or Hh`, pheno: `Affected Daughter`, logic: `Inherited at least one dominant H allele from parents.` },
+          III2: { x: 260, y: 230, sex: `M`, status: `unaffected`, label: `III-2`, geno: `hh`, pheno: `Unaffected Son`, logic: `Key proof: Two affected parents produced an unaffected child (hh), ruling out recessive inheritance.` }
+        }
+      },
+      xl: {
+        clue: `Clue: Affects mostly males; passes from carrier mother to son`,
+        rules: `<h4>How to Identify X-Linked Recessive</h4><p style="font-size:0.9rem;">Males only have one X chromosome (<code>XY</code>), so inheriting a single <code>X<sup>h</sup></code> from a carrier mother (<code>X<sup>H</sup>X<sup>h</sup></code>) causes haemophilia. Fathers cannot pass X-linked traits to sons.</p>`,
+        nodes: {
+          I1: { x: 140, y: 46, sex: `M`, status: `affected`, label: `I-1`, geno: `XʰY`, pheno: `Affected Male (Haemophilia)`, logic: `Passes his Y to sons and his single Xʰ allele to all daughters (making II-1 a carrier).` },
+          I2: { x: 260, y: 46, sex: `F`, status: `unaffected`, label: `I-2`, geno: `XᴴXᴴ`, pheno: `Unaffected Female`, logic: `Carries normal clotting alleles Xᴴ.` },
+          II1: { x: 140, y: 138, sex: `F`, status: `carrier`, label: `II-1`, geno: `XᴴXʰ`, pheno: `Carrier Female (Jane's pattern)`, logic: `Unaffected daughter of affected father I-1; obligately a carrier (XᴴXʰ).` },
+          II2: { x: 260, y: 138, sex: `M`, status: `unaffected`, label: `II-2`, geno: `XᴴY`, pheno: `Unaffected Male`, logic: `Normal male (XᴴY) — does not carry haemophilia allele.` },
+          II3: { x: 380, y: 138, sex: `M`, status: `unaffected`, label: `II-3`, geno: `XᴴY`, pheno: `Unaffected Male`, logic: `Inherited Y from affected father I-1 and Xᴴ from mother I-2.` },
+          III1: { x: 140, y: 230, sex: `F`, status: `unaffected`, label: `III-1`, geno: `XᴴXᴴ or XᴴXʰ`, pheno: `Unaffected Daughter`, logic: `Received Xᴴ from father II-2; 50% chance of being a carrier.` },
+          III2: { x: 260, y: 230, sex: `M`, status: `affected`, label: `III-2`, geno: `XʰY`, pheno: `Affected Son`, logic: `Inherited Xʰ from carrier mother II-1 and Y from father II-2 — expresses haemophilia.` }
+        }
+      }
+    };
+
+    function selectPedigreeCase(caseKey, btn) {
+      appState.pedigreeCase = caseKey;
+      appState.pedigreeSelectedId = caseKey === `xl` ? `III2` : `III1`;
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.seg-btn`).forEach((b) => b.classList.remove(`active`));
+        btn.classList.add(`active`);
+      }
+      renderPedigree();
+    }
+
+    function selectPedigreeNode(nodeId) {
+      appState.pedigreeSelectedId = nodeId;
+      renderPedigree();
+    }
+
+    function renderPedigree() {
+      const cfg = PEDIGREE_CASES[appState.pedigreeCase] || PEDIGREE_CASES.ar;
+      const svg = document.getElementById(`pedigree-svg`);
+      const inspector = document.getElementById(`pedigree-inspector`);
+      const rules = document.getElementById(`pedigree-pattern-rules`);
+      const clueChip = document.getElementById(`pedigree-clue-chip`);
+      if (!svg || !inspector || !rules) return;
+
+      if (clueChip) clueChip.textContent = cfg.clue;
+      rules.innerHTML = cfg.rules;
+
+      let lines = `
+        <rect x="0" y="0" width="480" height="280" rx="8" class="svg-bg-white"/>
+        <text x="20" y="50" font-size="11" class="svg-text-mono">GEN I</text>
+        <text x="20" y="142" font-size="11" class="svg-text-mono">GEN II</text>
+        <text x="20" y="234" font-size="11" class="svg-text-mono">GEN III</text>
+        <!-- I-1 & I-2 mating -->
+        <line x1="160" y1="46" x2="240" y2="46" stroke-width="2" class="svg-stroke-navy"/>
+        <line x1="200" y1="46" x2="200" y2="92" stroke-width="2" class="svg-stroke-navy"/>
+        <line x1="140" y1="92" x2="380" y2="92" stroke-width="2" class="svg-stroke-navy"/>
+        <line x1="140" y1="92" x2="140" y2="118" stroke-width="2" class="svg-stroke-navy"/>
+        <line x1="380" y1="92" x2="380" y2="118" stroke-width="2" class="svg-stroke-navy"/>
+        <!-- II-1 & II-2 mating -->
+        <line x1="160" y1="138" x2="240" y2="138" stroke-width="2" class="svg-stroke-navy"/>
+        <line x1="200" y1="138" x2="200" y2="184" stroke-width="2" class="svg-stroke-navy"/>
+        <line x1="140" y1="184" x2="260" y2="184" stroke-width="2" class="svg-stroke-navy"/>
+        <line x1="140" y1="184" x2="140" y2="210" stroke-width="2" class="svg-stroke-navy"/>
+        <line x1="260" y1="184" x2="260" y2="210" stroke-width="2" class="svg-stroke-navy"/>
+      `;
+
+      let nodesSvg = ``;
+      Object.keys(cfg.nodes).forEach((id) => {
+        const n = cfg.nodes[id];
+        const isSelected = appState.pedigreeSelectedId === id;
+        const fillClass = n.status === `affected` ? `svg-fill-navy` : `svg-bg-white`;
+
+        let shape = ``;
+        if (n.sex === `M`) {
+          shape = `<rect x="${n.x - 18}" y="${n.y - 18}" width="36" height="36" rx="3" class="${fillClass}" stroke-width="2.5" stroke="var(--navy)"/>`;
+          if (n.status === `carrier`) {
+            shape += `<rect x="${n.x - 18}" y="${n.y - 18}" width="18" height="36" rx="2" class="svg-fill-teal"/>`;
+          }
+        } else {
+          shape = `<circle cx="${n.x}" cy="${n.y}" r="18" class="${fillClass}" stroke-width="2.5" stroke="var(--navy)"/>`;
+          if (n.status === `carrier`) {
+            shape += `<path d="M ${n.x} ${n.y - 18} A 18 18 0 0 0 ${n.x} ${n.y + 18} Z" class="svg-fill-teal"/>`;
+          }
+        }
+
+        const ring = isSelected ? `<circle cx="${n.x}" cy="${n.y}" r="25" class="pedigree-selected-ring"/>` : ``;
+        nodesSvg += `
+          <g class="pedigree-node" onclick="selectPedigreeNode('${id}')" tabindex="0" role="button" aria-label="Inspect individual ${n.label}">
+            ${ring}
+            ${shape}
+            <text x="${n.x}" y="${n.y + 32}" font-size="11" text-anchor="middle" class="svg-text-mono">${n.label}</text>
+          </g>
+        `;
+      });
+
+      svg.innerHTML = lines + nodesSvg;
+
+      const sel = cfg.nodes[appState.pedigreeSelectedId] || cfg.nodes.III1;
+      inspector.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="kicker">Individual ${sel.label}</span>
+          <span class="chip" data-status="${sel.status === `affected` ? `alert` : sel.status === `carrier` ? `lavender` : `ok`}">${sel.pheno}</span>
+        </div>
+        <div class="stat-val" style="margin:var(--space-xs) 0;">Genotype: ${sel.geno}</div>
+        <p style="font-size:0.93rem;">${sel.logic}</p>
+      `;
+    }
+
+    /* ============================================================
+       MODULE 04: MAX & JANE WORKED EXAMPLE
+       ============================================================ */
+    function revealMaxJane() {
+      const sol = document.getElementById(`max-jane-solution`);
+      const btn = document.getElementById(`max-jane-btn`);
+      if (!sol || !btn) return;
+      const isHidden = sol.style.display === `none`;
+      sol.style.display = isHidden ? `block` : `none`;
+      btn.textContent = isHidden ? `Hide Solution` : `Reveal Full IB Solution`;
+    }
+
+    /* ============================================================
+       MODULE 05: DNA MUTATION SIMULATOR & RADIATION CHART
+       ============================================================ */
+    const MUTATION_MODES = {
+      normal: {
+        codons: [
+          { dna: `TAC`, aa: `Met (Start)`, cls: `` },
+          { dna: `GAA`, aa: `Leu`, cls: `` },
+          { dna: `CTT`, aa: `Glu`, cls: `` },
+          { dna: `GGC`, aa: `Pro`, cls: `` }
+        ],
+        variant: `ok`,
+        title: `Original Functional Polypeptide`,
+        desc: `The unmutated DNA base sequence codes for the exact amino acid order needed to fold a working enzyme active site.`,
+        enzymeSvg: `
+          <rect x="0" y="0" width="420" height="150" rx="8" class="svg-bg-white"/>
+          <path d="M 40 40 L 170 40 L 170 70 L 220 70 L 220 40 L 320 40 L 320 120 L 40 120 Z" class="svg-bg-light" stroke-width="2.5" stroke="var(--deep-blue)"/>
+          <rect x="174" y="26" width="42" height="38" rx="6" class="svg-fill-teal"/>
+          <text x="195" y="49" font-size="10.5" text-anchor="middle" class="svg-text-white">Sub.</text>
+          <text x="180" y="100" font-size="12" text-anchor="middle" class="svg-text-navy">Substrate binds complementary active site</text>
+        `
+      },
+      neutral: {
+        codons: [
+          { dna: `TAC`, aa: `Met (Start)`, cls: `` },
+          { dna: `GAG`, aa: `Leu (Unchanged)`, cls: `mutated` },
+          { dna: `CTT`, aa: `Glu`, cls: `` },
+          { dna: `GGC`, aa: `Pro`, cls: `` }
+        ],
+        variant: `teal`,
+        title: `Neutral Mutation (Degenerate Genetic Code)`,
+        desc: `Base substitution (GAA &rarr; GAG) still codes for Leucine because the genetic code is <strong>degenerate</strong>. Polypeptide shape and function are unchanged.`,
+        enzymeSvg: `
+          <rect x="0" y="0" width="420" height="150" rx="8" class="svg-bg-white"/>
+          <path d="M 40 40 L 170 40 L 170 70 L 220 70 L 220 40 L 320 40 L 320 120 L 40 120 Z" class="svg-bg-light" stroke-width="2.5" stroke="var(--teal-text)"/>
+          <rect x="174" y="26" width="42" height="38" rx="6" class="svg-fill-teal"/>
+          <text x="195" y="49" font-size="10.5" text-anchor="middle" class="svg-text-white">Sub.</text>
+          <text x="180" y="100" font-size="12" text-anchor="middle" class="svg-text-navy">Active site unchanged — protein works normally</text>
+        `
+      },
+      harmful: {
+        codons: [
+          { dna: `TAC`, aa: `Met (Start)`, cls: `` },
+          { dna: `GAA`, aa: `Leu`, cls: `` },
+          { dna: `CAT`, aa: `Val (Altered!)`, cls: `harmful` },
+          { dna: `GGC`, aa: `Pro`, cls: `` }
+        ],
+        variant: `alert`,
+        title: `Harmful Mutation (Altered Protein Shape)`,
+        desc: `Changing CTT &rarr; CAT alters the amino acid sequence. If this alters the active site of an enzyme (or weakens a structural protein like collagen), the protein loses its function.`,
+        enzymeSvg: `
+          <rect x="0" y="0" width="420" height="150" rx="8" class="svg-bg-white"/>
+          <path d="M 40 40 L 160 40 L 185 82 L 225 55 L 320 40 L 320 120 L 40 120 Z" class="svg-bg-lav" stroke-width="2.5" stroke="var(--error)"/>
+          <rect x="174" y="14" width="42" height="32" rx="6" class="svg-fill-err"/>
+          <text x="195" y="34" font-size="10.5" text-anchor="middle" class="svg-text-white">Blocked</text>
+          <text x="180" y="104" font-size="12" text-anchor="middle" class="svg-text-navy">Distorted active site — substrate cannot bind</text>
+        `
+      },
+      beneficial: {
+        codons: [
+          { dna: `TAC`, aa: `Met (Start)`, cls: `` },
+          { dna: `GAA`, aa: `Leu`, cls: `` },
+          { dna: `CTT`, aa: `Glu`, cls: `` },
+          { dna: `AGC`, aa: `Ser (New Variant)`, cls: `beneficial` }
+        ],
+        variant: `ok`,
+        title: `Rare Beneficial Mutation (New Allele)`,
+        desc: `Mutations are rarely beneficial, yet random base changes create new alleles that occasionally improve protein efficiency or confer survival advantage.`,
+        enzymeSvg: `
+          <rect x="0" y="0" width="420" height="150" rx="8" class="svg-bg-white"/>
+          <path d="M 40 40 L 170 40 L 170 70 L 220 70 L 220 40 L 320 40 L 320 120 L 40 120 Z" class="svg-bg-light" stroke-width="2.5" stroke="var(--positive)"/>
+          <rect x="174" y="28" width="42" height="38" rx="6" class="svg-fill-pos"/>
+          <text x="195" y="51" font-size="10.5" text-anchor="middle" class="svg-text-white">Opt.</text>
+          <text x="180" y="100" font-size="12" text-anchor="middle" class="svg-text-navy">Rare new allele enhances protein performance</text>
+        `
+      }
+    };
+
+    function setMutationMode(mode, btn) {
+      appState.mutationMode = mode;
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.seg-btn`).forEach((b) => b.classList.remove(`active`));
+        btn.classList.add(`active`);
+      }
+      renderMutationLab();
+    }
+
+    function setCellType(type, btn) {
+      appState.cellType = type;
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.seg-btn`).forEach((b) => b.classList.remove(`active`));
+        btn.classList.add(`active`);
+      }
+      renderMutationLab();
+    }
+
+    function renderMutationLab() {
+      const cfg = MUTATION_MODES[appState.mutationMode] || MUTATION_MODES.normal;
+      const strip = document.getElementById(`codon-strip-mount`);
+      const svg = document.getElementById(`enzyme-svg`);
+      const effCard = document.getElementById(`mutation-effect-card`);
+      const cellCard = document.getElementById(`cell-heritability-card`);
+      if (!strip || !svg || !effCard || !cellCard) return;
+
+      strip.innerHTML = cfg.codons.map((c) => `
+        <div class="codon-box ${c.cls}">
+          <div class="codon-dna">${c.dna}</div>
+          <div class="codon-aa">${c.aa}</div>
+        </div>
+      `).join(``);
+
+      svg.innerHTML = cfg.enzymeSvg;
+
+      effCard.setAttribute(`data-variant`, cfg.variant);
+      effCard.innerHTML = `
+        <h4>${cfg.title}</h4>
+        <p style="font-size:0.9rem;margin-top:var(--space-xs);">${cfg.desc}</p>
+      `;
+
+      if (appState.cellType === `somatic`) {
+        cellCard.innerHTML = `
+          <h4>Body (Somatic) Cell Mutation</h4>
+          <p style="font-size:0.9rem;margin-top:var(--space-xs);">Mutations in body cells can lead to <strong>cancer</strong>, but are eradicated when the individual dies — <strong>not inherited</strong> by offspring.</p>
+        `;
+      } else {
+        cellCard.innerHTML = `
+          <h4>Gamete-Producing Cell Mutation</h4>
+          <p style="font-size:0.9rem;margin-top:var(--space-xs);">Mutations in cells involved in gamete production <strong>can be inherited</strong> by the next generation, creating new alleles in the gene pool.</p>
+        `;
+      }
+    }
+
+    function renderRadiationChart() {
+      const canvas = document.getElementById(`radiation-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+      if (radiationChartInstance) return;
+
+      radiationChartInstance = new Chart(canvas.getContext(`2d`), {
+        type: `bar`,
+        data: {
+          labels: [
+            `Chernobyl Radiation Deaths`,
+            `Chernobyl Child Thyroid Cancers`,
+            `Chernobyl Exclusion Zone (km²)`,
+            `Hiroshima/Nagasaki Attributed Tumours`
+          ],
+          datasets: [{
+            label: `Documented Source Figures`,
+            data: [4000, 4000, 2600, 800],
+            backgroundColor: [
+              getCssVar(`--error`),
+              getCssVar(`--data-4`),
+              getCssVar(`--teal`),
+              getCssVar(`--deep-blue`)
+            ],
+            borderRadius: 4
+          }]
+        },
+        options: {
+          indexAxis: `y`,
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            title: { display: true, text: `Quantitative Case Study Benchmarks (Source Data)` }
+          },
+          scales: { x: { beginAtZero: true } }
+        }
+      });
+    }
+
+    /* ============================================================
+       KNOWLEDGE CHECK QUIZZES (MODULES 1–5)
+       ============================================================ */
+    const QUIZZES = {
+      1: [
+        {
+          id: `q1_1`,
+          q: `Why did Gregor Mendel manually transfer pollen between pea plants and study over 7,000 seeds?`,
+          opts: [
+            `To eliminate parentage uncertainty and generate reliable quantitative data with many replicates`,
+            `Because pea plants cannot self-pollinate naturally`,
+            `To ensure every F2 cross produced a 1:1 ratio`,
+            `To avoid using statistical analysis on his results`
+          ],
+          correct: 0,
+          exp: `Manual pollen transfer removed uncertainty about fertilization, and large quantitative replicates (>7,000 seeds) ensured reliability and allowed statistical analysis.`
+        },
+        {
+          id: `q1_2`,
+          q: `Which feature adapts a human egg cell (ovum) compared to a sperm cell?`,
+          opts: [
+            `It contains 46 chromosomes instead of 23`,
+            `It is larger because most of its space stores food to nourish a growing embryo`,
+            `It has many mitochondria for rapid swimming motion`,
+            `It carries two alleles for every gene`
+          ],
+          correct: 1,
+          exp: `The egg is larger than sperm because its cytoplasm holds food reserves to nourish the embryo. Both gametes are haploid (n = 23).`
+        },
+        {
+          id: `q1_3`,
+          q: `Why does crossing two F1 heterozygous pea plants (Gg × Gg) produce an expected 3:1 phenotype ratio in F2?`,
+          opts: [
+            `Both F1 parents produce G and g gametes equally, yielding 1 GG : 2 Gg : 1 gg`,
+            `The recessive allele is destroyed during F1 meiosis`,
+            `Dominant alleles replicate twice as fast as recessive alleles`,
+            `75% of F2 plants are homozygous dominant GG`
+          ],
+          correct: 0,
+          exp: `Combining 50% G and 50% g gametes from each F1 parent yields 25% GG, 50% Gg (both showing dominant phenotype = 75%), and 25% gg (recessive = 25%).`
+        }
+      ],
+      2: [
+        {
+          id: `q2_1`,
+          q: `What does the term segregation describe during meiosis?`,
+          opts: [
+            `The fusion of sperm and egg nuclei to form a zygote`,
+            `The separation of alleles into different haploid gametes`,
+            `The masking of a recessive allele by a dominant allele`,
+            `The mutation of a DNA base pair during replication`
+          ],
+          correct: 1,
+          exp: `Segregation is the separation of alleles into different cells during meiosis (e.g., Yy produces 2 Y gametes and 2 y gametes).`
+        },
+        {
+          id: `q2_2`,
+          q: `Which parental cross could produce a child with blood group O (IᴼIᴼ)?`,
+          opts: [
+            `IᴬIᴬ × IᴼIᴼ`,
+            `IᴬIᴮ × IᴼIᴼ`,
+            `IᴬIᴼ × IᴮIᴼ`,
+            `IᴬIᴮ × IᴬIᴮ`
+          ],
+          correct: 2,
+          exp: `Both IᴬIᴼ and IᴮIᴼ parents carry a recessive Iᴼ allele, giving a 25% chance of an IᴼIᴼ (Group O) child.`
+        },
+        {
+          id: `q2_3`,
+          q: `Why is blood group AB (IᴬIᴮ) an example of co-dominance?`,
+          opts: [
+            `Because Iᴬ completely masks Iᴮ`,
+            `Because neither allele is expressed on red blood cells`,
+            `Because both Iᴬ and Iᴮ alleles are expressed, producing both antigen A and antigen B`,
+            `Because blood group AB only appears in females`
+          ],
+          correct: 2,
+          exp: `In co-dominance, both alleles in a heterozygote are expressed in the phenotype simultaneously.`
+        }
+      ],
+      3: [
+        {
+          id: `q3_1`,
+          q: `According to IB genetic diagram convention, how should gamete genotypes be drawn?`,
+          opts: [
+            `Inside circles to denote haploid cells`,
+            `Inside squares to denote diploid zygotes`,
+            `With superscripts even for autosomal traits`,
+            `Without listing parental phenotypes`
+          ],
+          correct: 0,
+          exp: `Writing gamete genotypes inside circles distinguishes haploid gametes from diploid parental and offspring genotypes.`
+        },
+        {
+          id: `q3_2`,
+          q: `In a chi-squared test (df = 1, critical value = 3.841 at p = 0.05), you calculate χ² = 1.42. What is the correct conclusion?`,
+          opts: [
+            `The difference is statistically significant; the trait is sex-linked`,
+            `The difference between observed and expected ratios is due to chance`,
+            `The Punnett grid prediction must be wrong`,
+            `There are too few degrees of freedom to evaluate`
+          ],
+          correct: 1,
+          exp: `Since 1.42 < 3.841, the deviation is not statistically significant and is attributed to random chance.`
+        },
+        {
+          id: `q3_3`,
+          q: `In a pedigree chart, two unaffected parents have an affected daughter. What must the inheritance pattern be?`,
+          opts: [
+            `Autosomal dominant`,
+            `Autosomal recessive`,
+            `Y-linked`,
+            `Co-dominant lethal`
+          ],
+          correct: 1,
+          exp: `Unaffected parents producing an affected child prove both parents are hidden carriers of a recessive allele. Since the child is a daughter with an unaffected father, it cannot be X-linked recessive.`
+        },
+        {
+          id: `q3_4`,
+          q: `Why do actual genetic crosses often differ slightly from Punnett grid ratios?`,
+          opts: [
+            `Punnett grids only apply to plants`,
+            `Random chance is involved in which gametes fuse during fertilization`,
+            `Meiosis does not produce equal allele ratios`,
+            `Recessive alleles mutate during pregnancy`
+          ],
+          correct: 1,
+          exp: `Fertilization is a probabilistic event involving chance, so observed offspring counts fluctuate around expected Punnett ratios.`
+        }
+      ],
+      4: [
+        {
+          id: `q4_1`,
+          q: `Which disease is caused by an autosomal dominant allele where homozygous dominant parents pass the allele to 100% of offspring?`,
+          opts: [
+            `Cystic fibrosis`,
+            `Haemophilia`,
+            `Huntington's disease`,
+            `Red-green colour blindness`
+          ],
+          correct: 2,
+          exp: `Huntington's disease is caused by a dominant allele; only one copy is needed to develop the condition.`
+        },
+        {
+          id: `q4_2`,
+          q: `Why do males have only two phenotypes for X-linked recessive diseases while females have three?`,
+          opts: [
+            `Males (XY) have only one copy of the X chromosome, so cannot be carriers`,
+            `Males carry the allele on the Y chromosome`,
+            `Females cannot express recessive X-linked diseases`,
+            `Males undergo meiosis twice`
+          ],
+          correct: 0,
+          exp: `Because males have one X and one Y chromosome, a single recessive allele on their X chromosome is expressed immediately (normal or affected).`
+        },
+        {
+          id: `q4_3`,
+          q: `In Thomas Morgan's cross between a red-eyed male Drosophila (XᴿY) and a white-eyed female (XʳXʳ), what were the offspring phenotypes?`,
+          opts: [
+            `All offspring had red eyes`,
+            `All females had red eyes and all males had white eyes`,
+            `All males had red eyes and all females had white eyes`,
+            `75% red eyes and 25% white eyes across both sexes`
+          ],
+          correct: 1,
+          exp: `Daughters inherited Xᴿ from their father (red-eyed carriers XᴿXʳ), while sons inherited Xʳ from their mother and Y from their father (white-eyed XʳY).`
+        }
+      ],
+      5: [
+        {
+          id: `q5_1`,
+          q: `Why are most DNA base-pair mutations neutral?`,
+          opts: [
+            `Because DNA never codes for enzymes`,
+            `Because the genetic code is degenerate, so base changes often leave the amino acid sequence or protein function unchanged`,
+            `Because mutagenic agents only affect non-living cells`,
+            `Because neutral mutations only happen in gametes`
+          ],
+          correct: 1,
+          exp: `Due to the degenerate genetic code, multiple codons specify the same amino acid, leaving the polypeptide unaffected.`
+        },
+        {
+          id: `q5_2`,
+          q: `Which type of mutation can be inherited by the next generation?`,
+          opts: [
+            `A somatic mutation in lung tissue caused by benzo[a]pyrene`,
+            `A mutation in a skin cell caused by UV light`,
+            `A mutation in cells involved in gamete production`,
+            `Any mutation in a structural protein like collagen`
+          ],
+          correct: 2,
+          exp: `Somatic (body) cell mutations can cause cancer in the individual but die with them; only mutations in gamete-producing cells are passed to offspring.`
+        },
+        {
+          id: `q5_3`,
+          q: `Which statement accurately reflects epidemiological findings from Chernobyl and Hiroshima/Nagasaki?`,
+          opts: [
+            `Babies conceived by Hiroshima/Nagasaki survivors had dramatically higher birth defect rates`,
+            `Chernobyl caused over 4,000 cases of thyroid cancer in children and adolescents due to radioactive iodine`,
+            `Chernobyl caused a massive surge in solid cancers and leukaemia in every population`,
+            `Wildlife cannot survive inside the Chernobyl exclusion zone`
+          ],
+          correct: 1,
+          exp: `Over 4,000 child/adolescent thyroid cancer cases were linked to Chernobyl radioactive iodine, while Hiroshima/Nagasaki studies found no significant increase in birth defects among babies conceived by survivors.`
+        }
+      ]
+    };
+
+    function answerQuiz(modNum, qIdx, optIdx) {
+      const qObj = QUIZZES[modNum][qIdx];
+      if (!qObj) return;
+      appState.quizAnswers[qObj.id] = optIdx;
+      renderModuleQuiz(modNum);
+      updateProgressUI();
+      saveAppState();
+    }
+
+    function renderModuleQuiz(modNum) {
+      const container = document.getElementById(`quiz-container-${modNum}`);
+      const scoreChip = document.getElementById(`quiz-score-${modNum}`);
+      const questions = QUIZZES[modNum];
+      if (!container || !questions) return;
+
+      let correctCount = 0;
+      let html = ``;
+
+      questions.forEach((qObj, qIdx) => {
+        const chosen = appState.quizAnswers[qObj.id];
+        const hasAnswered = typeof chosen === `number`;
+        const isCorrect = hasAnswered && chosen === qObj.correct;
+        if (isCorrect) correctCount++;
+
+        html += `
+          <div class="quiz-question">
+            <div class="quiz-q-text">${qIdx + 1}. ${qObj.q}</div>
+            <div class="quiz-options">
+              ${qObj.opts.map((opt, oIdx) => {
+                let cls = `quiz-opt-btn`;
+                if (hasAnswered) {
+                  if (oIdx === qObj.correct) cls += ` correct`;
+                  else if (oIdx === chosen) cls += ` wrong`;
+                }
+                return `<button type="button" class="${cls}" onclick="answerQuiz(${modNum}, ${qIdx}, ${oIdx})">${opt}</button>`;
+              }).join(``)}
+            </div>
+            <div class="quiz-feedback ${hasAnswered ? `show` : ``} ${isCorrect ? `ok` : `err`}">
+              ${hasAnswered ? (isCorrect ? `<strong>Correct:</strong> ${qObj.exp}` : `<strong>Review:</strong> ${qObj.exp}`) : ``}
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+      if (scoreChip) {
+        scoreChip.textContent = `${correctCount} / ${questions.length} Correct`;
+        scoreChip.setAttribute(`data-status`, correctCount === questions.length ? `ok` : `teal`);
+      }
+    }
+
+    function renderAllQuizzes() {
+      for (let m = 1; m <= 5; m++) {
+        renderModuleQuiz(m);
+      }
+    }
+
+    /* ============================================================
+       FLASHCARDS DECK & REVISION EXPORT
+       ============================================================ */
+    const FLASHCARDS = [
+      { topic: `3.3.1`, term: `Gamete`, def: `A haploid sex cell (sperm or egg/ovum) produced by meiosis, carrying 23 single chromosomes in humans and one allele per gene.` },
+      { topic: `3.3.1`, term: `Replicates (NOS)`, def: `Repeating measurements across large sample sizes (e.g., Mendel's >7,000 pea seeds) to ensure reliability, identify anomalies, and permit statistical analysis.` },
+      { topic: `3.3.2`, term: `Segregation`, def: `The separation of alleles into different haploid gametes during meiosis, allowing new allele combinations in offspring.` },
+      { topic: `3.3.2`, term: `Gene & Allele`, def: `A gene is a short length of DNA on a chromosome coding for a characteristic (polypeptide); alleles are different variations of the same gene.` },
+      { topic: `3.3.2`, term: `Genotype vs Phenotype`, def: `Genotype is the combination of alleles an organism possesses; phenotype is the observable characteristic produced.` },
+      { topic: `3.3.2`, term: `Homozygous vs Heterozygous`, def: `Homozygous means having two identical alleles (GG or gg); heterozygous means having two different alleles (Gg).` },
+      { topic: `3.3.2`, term: `Co-dominance`, def: `Inheritance pattern where both alleles in a heterozygote are expressed in the phenotype, such as IᴬIᴮ producing blood group AB.` },
+      { topic: `3.3.3`, term: `Monohybrid Cross`, def: `A genetic cross investigating a single trait controlled by one gene, starting from pure-breeding homozygous parents.` },
+      { topic: `3.3.3`, term: `Punnett Grid`, def: `A 2 × 2 diagram combining circled parental gametes to predict expected offspring genotype and phenotype probabilities.` },
+      { topic: `3.3.3`, term: `Chi-Squared (χ²) Test`, def: `A statistical test comparing observed genetic cross outcomes with expected Punnett ratios to test if differences are significant or due to chance.` },
+      { topic: `3.3.4`, term: `Carrier`, def: `A heterozygous individual carrying one recessive disease allele (e.g., Ff for cystic fibrosis or XᴴXʰ for haemophilia) without expressing the disease.` },
+      { topic: `3.3.4`, term: `Huntington's Disease`, def: `An autosomal dominant genetic disease requiring only one copy of the abnormal allele to alter the phenotype.` },
+      { topic: `3.3.4`, term: `Sex-Linked Gene`, def: `A gene located on only one sex chromosome (usually X) and absent on the other (Y), causing different inheritance ratios in males and females.` },
+      { topic: `3.3.5`, term: `Mutation`, def: `A random, continuous change in the base-pair sequence of a DNA molecule that creates new alleles of a gene.` },
+      { topic: `3.3.5`, term: `Degenerate Genetic Code`, def: `Property of DNA/mRNA codons where multiple codons code for the same amino acid, making most base mutations neutral.` },
+      { topic: `3.3.5`, term: `Mutagenic Agent`, def: `An environmental factor (such as UV light, ionising X-rays/gamma rays, tobacco nitrosamines, or mustard gas) that increases cell mutation rates.` }
+    ];
+
+    let fcFilter = `all`;
+    let fcIndex = 0;
+    let fcFlipped = false;
+
+    function getFilteredFlashcards() {
+      if (fcFilter === `all`) return FLASHCARDS;
+      return FLASHCARDS.filter((c) => c.topic === fcFilter);
+    }
+
+    function filterFlashcards(topic, btn) {
+      fcFilter = topic;
+      fcIndex = 0;
+      fcFlipped = false;
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.seg-btn`).forEach((b) => b.classList.remove(`active`));
+        btn.classList.add(`active`);
+      }
+      renderFlashcard();
+    }
+
+    function flipFlashcard() {
+      fcFlipped = !fcFlipped;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      const list = getFilteredFlashcards();
+      fcIndex = (fcIndex - 1 + list.length) % list.length;
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function nextFlashcard() {
+      const list = getFilteredFlashcards();
+      fcIndex = (fcIndex + 1) % list.length;
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function toggleFlashcardMastered() {
+      const list = getFilteredFlashcards();
+      const card = list[fcIndex];
+      if (!card) return;
+      const idx = appState.masteredCards.indexOf(card.term);
+      if (idx === -1) appState.masteredCards.push(card.term);
+      else appState.masteredCards.splice(idx, 1);
+      renderFlashcard();
+      updateProgressUI();
+      saveAppState();
+    }
+
+    function renderFlashcard() {
+      const list = getFilteredFlashcards();
+      const card = list[fcIndex] || list[0];
+      if (!card) return;
+
+      const counterEl = document.getElementById(`flashcard-counter`);
+      const topicEl = document.getElementById(`fc-topic`);
+      const termEl = document.getElementById(`fc-term`);
+      const defEl = document.getElementById(`fc-def`);
+      const chipEl = document.getElementById(`fc-mastered-chip`);
+      const masterBtn = document.getElementById(`fc-master-btn`);
+
+      if (counterEl) counterEl.textContent = `Card ${fcIndex + 1} of ${list.length}`;
+      if (topicEl) topicEl.textContent = `Topic ${card.topic}`;
+      if (termEl) termEl.textContent = card.term;
+      if (defEl) {
+        defEl.textContent = card.def;
+        defEl.style.display = fcFlipped ? `block` : `none`;
+      }
+
+      const isMastered = appState.masteredCards.indexOf(card.term) !== -1;
+      if (chipEl) {
+        chipEl.setAttribute(`data-status`, isMastered ? `ok` : `teal`);
+        chipEl.textContent = isMastered ? `Mastered` : (fcFlipped ? `Definition shown` : `Click card to reveal`);
+      }
+      if (masterBtn) {
+        const sp = masterBtn.querySelector(`span`);
+        if (sp) sp.textContent = isMastered ? `Mastered (Click to Undo)` : `Mark Term Mastered`;
+      }
+    }
+
+    function downloadRevisionSummary() {
+      const content = [
+        `IB BIOLOGY HL – TOPIC 3.3: INHERITANCE REVISION SUMMARY`,
+        `=======================================================`,
+        ``,
+        `3.3.1 INHERITANCE`,
+        `- Gregor Mendel used controlled pollination & >7,000 pea seeds (quantitative replicates) for reliability.`,
+        `- F1 heterozygous cross (Gg x Gg) always yields an expected 3:1 phenotype ratio (1 GG : 2 Gg : 1 gg).`,
+        `- Gametes (sperm & egg) are haploid (n=23 in humans); egg stores food reserves, sperm has many mitochondria.`,
+        ``,
+        `3.3.2 INHERITING ALLELES`,
+        `- Meiosis divides a diploid cell twice to form 4 haploid gametes (segregation of alleles).`,
+        `- Fertilization restores a diploid zygote (homozygous = same alleles; heterozygous = different alleles).`,
+        `- ABO Blood Groups: IA and IB are co-dominant; IO is recessive. Wrong transfusions cause clotting.`,
+        ``,
+        `3.3.3 SKILLS: INHERITANCE`,
+        `- 5-Step Punnett Grid: 1) Parental phenotype/genotype, 2) Circled gametes, 3) Grid axes, 4) F1 genotypes, 5) Ratios.`,
+        `- Chi-squared test: checks if observed vs expected deviation is due to chance (p > 0.05) or significant.`,
+        `- Pedigree clues: Unaffected parents -> affected child = recessive; every generation + affected parents -> unaffected child = dominant.`,
+        ``,
+        `3.3.4 INHERITANCE OF GENETIC DISEASES`,
+        `- Cystic Fibrosis: Autosomal recessive (ff; Ff = carrier).`,
+        `- Huntington's Disease: Autosomal dominant (Hh or HH).`,
+        `- Sickle Cell Anaemia: Co-dominant (3rd phenotype in heterozygotes).`,
+        `- Haemophilia & Colour Blindness: X-linked recessive (Males XY have 2 phenotypes; Females XX have 3).`,
+        `- Human Genome Project enables sequencing and informed parental screening.`,
+        ``,
+        `3.3.5 MUTATIONS & DISEASE`,
+        `- Mutations are random DNA base changes creating new alleles; most are neutral (degenerate code).`,
+        `- Somatic mutations -> cancer (not inherited); Gamete-cell mutations -> inherited.`,
+        `- Mutagens: UV, ionising radiation (X-rays, gamma, alpha), tobacco benzo[a]pyrene & nitrosamines, mustard gas.`,
+        `- Chernobyl (1986): >4,000 child thyroid cancers (radioactive iodine); 2,600 km2 exclusion zone.`,
+        `- Hiroshima/Nagasaki (1945): ~800 radiation-attributed tumours; leukaemia peaked at ~6 yrs; no significant inherited birth defects.`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `IB_Biology_3_3_Inheritance_Revision.txt`
+        });
+      } else {
+        const blob = new Blob([content], { type: `text/plain` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `IB_Biology_3_3_Inheritance_Revision.txt`;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    /* ============================================================
+       SCROLLSPY FOR SIDEBAR & TOP NAV
+       ============================================================ */
+    function initScrollSpy() {
+      const sections = [`overview`, `module-1`, `module-2`, `module-3`, `module-4`, `module-5`, `revision`];
+      if (typeof IntersectionObserver === `undefined`) return;
+
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            document.querySelectorAll(`.sidebar-link[data-nav]`).forEach((el) => {
+              el.classList.toggle(`is-active`, el.dataset.nav === id);
+            });
+            document.querySelectorAll(`.top-nav .nav-link`).forEach((el) => {
+              const href = el.getAttribute(`href`);
+              el.classList.toggle(`active`, href === `#${id}`);
+            });
+          }
+        });
+      }, { threshold: 0.2 });
+
+      sections.forEach((id) => {
+        const sec = document.getElementById(id);
+        if (sec) obs.observe(sec);
+      });
+    }
+
+    /* ============================================================
+       INITIALIZATION
+       ============================================================ */
+    document.addEventListener(`DOMContentLoaded`, async function () {
+      if (typeof lucide !== `undefined`) {
+        lucide.createIcons();
+      }
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.completedModules)) appState.completedModules = saved.completedModules;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+            if (Array.isArray(saved.masteredCards)) appState.masteredCards = saved.masteredCards;
+          }
+        }
+      } catch (e) {
+        // Ignore storage errors in standalone preview
+      }
+
+      runMendelSim();
+      setMeiosisStep(1);
+      updateAboLab();
+      onPunnettPresetChange();
+      loadChiPreset();
+      renderPedigree();
+      renderMutationLab();
+      renderRadiationChart();
+      renderAllQuizzes();
+      renderFlashcard();
+      updateProgressUI();
+      initScrollSpy();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {
+        // Ignore outside host
+      }
+    });
+  </script>
+</body>
+</html>
