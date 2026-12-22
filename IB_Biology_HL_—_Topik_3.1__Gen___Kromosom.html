@@ -1,0 +1,2949 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>IB Biology HL — Topik 3.1: Gen &amp; Kromosom</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* User-specified core palette */
+      --navy: #142B4A;
+      --deep-blue: #1E4E79;
+      --teal: #20A89E;
+      --light-blue: #EAF4FA;
+      --soft-lavender: #F0EDFA;
+      --background: #F8FAFC;
+      --surface: #FFFFFF;
+      --on-surface: #263445;
+
+      /* Accessible derived & semantic tokens */
+      --on-surface-variant: #4B5B6E;
+      --on-primary: #FFFFFF;
+      --teal-text: #11756E;
+      --teal-soft: #E0F5F3;
+      --lavender-text: #45357A;
+      --lavender-border: #C9BFEF;
+      --outline: #8FA3B8;
+      --outline-variant: #D8E4EE;
+      --surface-subtle: #F1F5F9;
+
+      --positive: #15803D;
+      --positive-bg: #ECFDF3;
+      --warning: #B45309;
+      --warning-bg: #FFFBEB;
+      --error: #B91C1C;
+      --error-bg: #FEF2F2;
+      --focus: #1E4E79;
+
+      /* Data visualization tokens */
+      --data-1: #1E4E79;
+      --data-2: #20A89E;
+      --data-3: #142B4A;
+      --data-4: #6D5CAE;
+      --data-context: #CBD5E1;
+
+      /* Typography */
+      --font-headline: 'Plus Jakarta Sans', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.35rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Shape & effects */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+      --top-bar: 6px solid var(--teal);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 3px rgb(20 43 74 / 0.06), 0 8px 24px rgb(20 43 74 / 0.05);
+      --card-lift-hover: 0 6px 14px rgb(20 43 74 / 0.09), 0 16px 32px rgb(20 43 74 / 0.07);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus ring */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header */
+    .site-header {
+      background: var(--surface);
+      border-bottom: var(--card-border);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded);
+      background: var(--navy);
+      color: var(--on-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--navy);
+      line-height: 1.2;
+      margin: 0;
+    }
+    .brand-subtitle {
+      font-size: 0.875rem;
+      color: var(--deep-blue);
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--navy);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-links a:hover {
+      background: var(--light-blue);
+      color: var(--deep-blue);
+    }
+
+    .progress-widget {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--light-blue);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+    }
+    .progress-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .progress-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+    .progress-track {
+      width: 130px;
+      height: 8px;
+      background: var(--surface);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--teal);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--navy);
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.08;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--deep-blue);
+    }
+    p {
+      margin: 0;
+      max-width: 68ch;
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal-text);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--navy);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--deep-blue);
+      box-shadow: var(--card-lift);
+    }
+    .btn-teal {
+      background: var(--teal);
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .btn-teal:hover {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--navy);
+      border: 1px solid var(--outline);
+    }
+    .btn-secondary:hover {
+      background: var(--light-blue);
+      border-color: var(--deep-blue);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.84rem;
+    }
+
+    /* Hero section */
+    .hero-card {
+      background: var(--surface);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-lift);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .hero-lede {
+      font-size: 1.075rem;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-xs);
+    }
+    .objectives-panel {
+      background: var(--light-blue);
+      border-left: var(--status-bar-width) solid var(--teal);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .objectives-panel h3 {
+      font-size: 0.95rem;
+      color: var(--navy);
+    }
+    .objectives-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.92rem;
+    }
+    .hero-visual {
+      background: var(--light-blue);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .diagram-caption {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Section Header */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: 2px solid var(--outline-variant);
+      padding-bottom: var(--space-md);
+    }
+    .section-desc {
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin-top: var(--space-xs);
+    }
+
+    /* 10 Module Overview Grid */
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(275px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .module-card {
+      background: var(--surface);
+      border: var(--card-border);
+      border-top: 4px solid var(--deep-blue);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .module-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--card-lift-hover);
+    }
+    .module-card.is-done {
+      border-top-color: var(--teal);
+      background: var(--surface);
+    }
+    .module-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .module-badge {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--light-blue);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+    }
+    .time-chip {
+      font-family: var(--font-label);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      background: var(--surface-subtle);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .module-mini-art {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 82px;
+    }
+    .module-outcomes {
+      margin: 0;
+      padding-left: 1.1rem;
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: 4px;
+    }
+    .module-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .done-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline);
+      background: var(--surface);
+      color: var(--on-surface);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .done-toggle:hover {
+      background: var(--light-blue);
+    }
+    .done-toggle[aria-pressed="true"] {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--navy);
+    }
+
+    /* Deep-dive Module Sections */
+    .lesson-section {
+      background: var(--surface);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-lift);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      scroll-margin-top: var(--space-lg);
+    }
+    .lesson-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .lesson-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .lesson-grid.reverse {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    }
+    .lesson-prose {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Educational Callout Panels */
+    .info-panel {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      border-left: var(--status-bar-width) solid var(--deep-blue);
+      background: var(--light-blue);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .info-panel.examiner {
+      background: var(--soft-lavender);
+      border-left-color: var(--lavender-text);
+    }
+    .info-panel.nos {
+      background: var(--teal-soft);
+      border-left-color: var(--teal);
+    }
+    .panel-title {
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .info-panel.examiner .panel-title {
+      color: var(--lavender-text);
+    }
+    .info-panel.nos .panel-title {
+      color: var(--teal-text);
+    }
+
+    .def-box {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--status-bar-width) solid var(--teal);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .def-box strong {
+      color: var(--navy);
+    }
+
+    .bullet-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .bullet-list li::marker {
+      color: var(--teal-text);
+      font-weight: 700;
+    }
+
+    /* Diagram Frame */
+    .diagram-box {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .diagram-box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .diagram-label {
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--deep-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Expandable details */
+    details.deep-dive {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.deep-dive summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--deep-blue);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      list-style: none;
+    }
+    details.deep-dive summary::-webkit-details-marker { display: none; }
+    details.deep-dive[open] summary {
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface);
+    }
+    table.bio-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      text-align: left;
+    }
+    table.bio-table th {
+      background: var(--light-blue);
+      color: var(--navy);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-md);
+      border-bottom: 2px solid var(--outline-variant);
+    }
+    table.bio-table td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.bio-table tr:last-child td { border-bottom: none; }
+    .num-cell {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    /* Interactive Controls */
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface);
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn:hover { background: var(--light-blue); }
+    .seg-btn.active {
+      background: var(--navy);
+      color: var(--on-primary);
+      border-color: var(--navy);
+    }
+
+    .mono-sequence {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      background: var(--surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      letter-spacing: 0.06em;
+      overflow-x: auto;
+    }
+    .base-highlight {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    .base-normal {
+      background: var(--teal-soft);
+      color: var(--navy);
+    }
+    .base-mutated {
+      background: var(--error-bg);
+      color: var(--error);
+      outline: 2px solid var(--error);
+    }
+
+    /* Sequencer Steps */
+    .step-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .step-btn {
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .step-btn:hover { background: var(--light-blue); }
+    .step-btn.active {
+      background: var(--light-blue);
+      border-color: var(--deep-blue);
+      border-left: var(--status-bar-width) solid var(--teal);
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--navy);
+      color: var(--on-primary);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-btn.active .step-num {
+      background: var(--teal);
+      color: var(--navy);
+    }
+
+    /* Ploidy calculator & input controls */
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 180px;
+      flex: 1;
+    }
+    .field-group label {
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .field-input, .field-select {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+    .field-select {
+      padding-right: 2.2rem;
+    }
+    .kpi-pair {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--surface);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--status-bar-width) solid var(--teal);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .kpi-tile-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .kpi-tile-val {
+      font-family: var(--font-headline);
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    /* Karyogram Grid */
+    .karyo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+      gap: var(--space-sm);
+    }
+    .karyo-pair {
+      background: var(--surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-xs);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .karyo-pair.highlight-trisomy {
+      background: var(--error-bg);
+      border: 2px solid var(--error);
+    }
+    .karyo-pair.highlight-sex {
+      background: var(--soft-lavender);
+      border: 2px solid var(--lavender-text);
+    }
+    .karyo-bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 3px;
+      height: 44px;
+    }
+    .chrom-bar {
+      width: 7px;
+      border-radius: 4px;
+      background: var(--deep-blue);
+    }
+    .chrom-bar.y-bar {
+      background: var(--teal);
+    }
+    .chrom-bar.extra-bar {
+      background: var(--error);
+    }
+    .karyo-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    /* Flashcards & Quiz */
+    .interactive-hub {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .flashcard-stage {
+      background: var(--surface);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-lift);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .flashcard-card {
+      min-height: 230px;
+      border-radius: var(--rounded-lg);
+      border: 2px solid var(--deep-blue);
+      background: var(--light-blue);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-md);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .flashcard-card.is-flipped {
+      background: var(--soft-lavender);
+      border-color: var(--lavender-text);
+    }
+    .flashcard-card:hover { transform: translateY(-2px); }
+
+    .quiz-card {
+      background: var(--surface);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-lift);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface);
+      color: var(--on-surface);
+      font-size: 0.94rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--light-blue);
+      border-color: var(--deep-blue);
+    }
+    .quiz-opt.correct {
+      background: var(--positive-bg);
+      border: 2px solid var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .quiz-opt.wrong {
+      background: var(--error-bg);
+      border: 2px solid var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.92rem;
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok {
+      background: var(--positive-bg);
+      border-left: var(--status-bar-width) solid var(--positive);
+      color: var(--navy);
+    }
+    .quiz-feedback.bad {
+      background: var(--error-bg);
+      border-left: var(--status-bar-width) solid var(--error);
+      color: var(--navy);
+    }
+
+    /* Revision Checklist */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover { background: var(--light-blue); }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--teal);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-item.checked {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+    }
+
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 300px;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding: var(--space-xl) var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .hero-card,
+      .lesson-grid,
+      .lesson-grid.reverse,
+      .interactive-hub {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .hero-card,
+      .lesson-section,
+      .flashcard-stage,
+      .quiz-card {
+        padding: var(--space-lg);
+      }
+      .site-header {
+        padding: var(--space-md);
+      }
+      .progress-widget {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- HEADER -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand-group">
+          <div class="brand-mark" aria-hidden="true">
+            <i data-lucide="dna"></i>
+          </div>
+          <div>
+            <p class="brand-title">IB Biology HL</p>
+            <p class="brand-subtitle">Topik 3.1 – Gen &amp; Kromosom</p>
+          </div>
+        </div>
+
+        <nav class="nav-links" aria-label="Navigasi utama">
+          <a href="#peta-modul">Peta 10 Modul</a>
+          <a href="#modul-1">Materi 3.1.1–3.1.5</a>
+          <a href="#modul-6">Materi 3.1.6–3.1.10</a>
+          <a href="#latihan-interaktif">Kartu &amp; Kuis</a>
+          <a href="#daftar-revisi">Daftar Revisi</a>
+        </nav>
+
+        <div class="progress-widget" aria-live="polite">
+          <div class="progress-meta">
+            <span class="progress-label" id="header-progress-text">Progres Bab: 0 / 10 Modul</span>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="header-progress-bar-wrap">
+              <div class="progress-fill" id="header-progress-fill"></div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="reset-progress-btn" onclick="handleResetProgress(this)">Reset</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-grid">
+      <!-- HERO SECTION -->
+      <section class="hero-card" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <span class="kicker">Kurikulum IB Diploma Programme • Higher Level</span>
+          <h1 id="hero-title">Jelajahi Dunia Gen &amp; Kromosom</h1>
+          <p class="hero-lede">
+            Pahami bagaimana segmen DNA menyandi <strong>polipeptida</strong>, bagaimana <strong>mutasi</strong> menciptakan <strong>alel</strong> baru, serta bagaimana organisasi <strong>kromosom</strong> prokariotik dan eukariotik menentukan pewarisan sifat dan keanekaragaman hayati.
+          </p>
+
+          <div class="objectives-panel">
+            <h3>Tujuan Pembelajaran Topik 3.1</h3>
+            <ul class="objectives-list">
+              <li>Menjelaskan struktur <strong>gen</strong>, <strong>lokus</strong>, <strong>alel</strong>, dan perbedaan basa tunggal (<strong>SNP</strong>).</li>
+              <li>Menganalisis mekanisme <strong>mutasi substitusi</strong> pada <strong>anemia sel sabit</strong> serta teknik <strong>sekuensing genom</strong> modern.</li>
+              <li>Membandingkan kromosom <strong>prokariotik</strong> dan <strong>eukariotik</strong>, jumlah <strong>haploid (n)</strong>–<strong>diploid (2n)</strong>, penentuan seks <strong>XX/XY</strong>, dan pembacaan <strong>kariogram</strong>.</li>
+              <li>Menggunakan basis data <strong>GenBank®</strong> dan <strong>BLAST</strong> untuk membandingkan sekuens <strong>Cytochrome C</strong> antarspesies.</li>
+            </ul>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#peta-modul" class="btn btn-primary">
+              <span>Mulai Belajar</span>
+              <i data-lucide="arrow-down-right" aria-hidden="true"></i>
+            </a>
+            <a href="#latihan-interaktif" class="btn btn-secondary">
+              <span>Uji Pemahaman &amp; Kartu Hafalan</span>
+            </a>
+          </div>
+        </div>
+
+        <figure class="hero-visual">
+          <svg viewBox="0 0 420 340" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi ilmiah DNA untai ganda yang mengemas menjadi nukleosom dan kromosom bereplikasi">
+            <!-- Background wash -->
+            <rect x="8" y="8" width="404" height="324" rx="14" fill="var(--surface)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+
+            <!-- DNA Double Helix (Left) -->
+            <path d="M 48 65 C 85 90, 25 130, 62 155 C 98 180, 28 220, 65 245 C 85 260, 60 280, 48 290" fill="none" stroke="var(--deep-blue)" stroke-width="5" stroke-linecap="round"/>
+            <path d="M 78 65 C 40 90, 100 130, 62 155 C 25 180, 95 220, 58 245 C 38 260, 65 280, 78 290" fill="none" stroke="var(--teal)" stroke-width="5" stroke-linecap="round"/>
+            <!-- Base rungs -->
+            <line x1="53" y1="82" x2="73" y2="82" stroke="var(--navy)" stroke-width="2.5"/>
+            <line x1="53" y1="115" x2="73" y2="115" stroke="var(--navy)" stroke-width="2.5"/>
+            <line x1="53" y1="192" x2="73" y2="192" stroke="var(--navy)" stroke-width="2.5"/>
+            <line x1="53" y1="226" x2="73" y2="226" stroke="var(--navy)" stroke-width="2.5"/>
+            <line x1="53" y1="264" x2="70" y2="264" stroke="var(--navy)" stroke-width="2.5"/>
+
+            <!-- Gene Bracket -->
+            <path d="M 96 142 L 106 142 L 106 232 L 96 232" fill="none" stroke="var(--teal-text)" stroke-width="2"/>
+            <text x="112" y="191" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--navy)">Gen (DNA)</text>
+
+            <!-- Arrow to Histones -->
+            <path d="M 168 175 L 200 175" stroke="var(--outline)" stroke-width="2" stroke-dasharray="4 3"/>
+            <polygon points="200,170 210,175 200,180" fill="var(--deep-blue)"/>
+
+            <!-- Nucleosome / Histone cluster (Center) -->
+            <circle cx="238" cy="155" r="18" fill="var(--soft-lavender)" stroke="var(--lavender-text)" stroke-width="2"/>
+            <circle cx="255" cy="192" r="18" fill="var(--soft-lavender)" stroke="var(--lavender-text)" stroke-width="2"/>
+            <path d="M 218 148 C 232 130, 260 142, 248 168 C 235 190, 275 178, 268 205" fill="none" stroke="var(--teal)" stroke-width="3.5"/>
+            <text x="212" y="232" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="var(--lavender-text)">Histon &amp; Kromatin</text>
+
+            <!-- Arrow to Chromosome -->
+            <path d="M 282 175 L 306 175" stroke="var(--outline)" stroke-width="2" stroke-dasharray="4 3"/>
+            <polygon points="306,170 316,175 306,180" fill="var(--deep-blue)"/>
+
+            <!-- Replicated Eukaryotic Chromosome (Right) -->
+            <rect x="328" y="68" width="22" height="196" rx="11" fill="var(--light-blue)" stroke="var(--deep-blue)" stroke-width="2.5"/>
+            <rect x="356" y="68" width="22" height="196" rx="11" fill="var(--light-blue)" stroke="var(--deep-blue)" stroke-width="2.5"/>
+            <!-- Locus bands -->
+            <rect x="329" y="102" width="20" height="14" fill="var(--teal)"/>
+            <rect x="357" y="102" width="20" height="14" fill="var(--teal)"/>
+            <rect x="329" y="205" width="20" height="16" fill="var(--navy)"/>
+            <rect x="357" y="205" width="20" height="16" fill="var(--navy)"/>
+            <!-- Centromere -->
+            <circle cx="353" cy="158" r="10" fill="var(--navy)" stroke="var(--surface)" stroke-width="2"/>
+
+            <!-- Labels -->
+            <text x="24" y="42" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" fill="var(--navy)">Dari Untai DNA ke Kromosom</text>
+            <text x="315" y="48" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="var(--deep-blue)">Kromatid Saudara</text>
+            <text x="318" y="286" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="var(--teal-text)">Lokus Gen Spesifik</text>
+            <line x1="340" y1="221" x2="340" y2="270" stroke="var(--teal-text)" stroke-width="1.5"/>
+          </svg>
+          <figcaption class="diagram-caption">
+            <strong>Gambar 1:</strong> Pengemasan materi genetik eukariotik — molekul DNA untai ganda yang mengandung gen dililitkan pada protein <strong>histon</strong> membentuk <strong>kromatin</strong> dan memadat menjadi <strong>kromosom</strong> dengan posisi gen (<strong>lokus</strong>) tetap.
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- 10 LEARNING MODULES OVERVIEW -->
+      <section id="peta-modul" aria-labelledby="peta-modul-title">
+        <div class="section-header">
+          <div>
+            <span class="kicker">Peta Kurikulum Topik 3.1</span>
+            <h2 id="peta-modul-title">10 Modul Pembelajaran Terstruktur</h2>
+            <p class="section-desc">Pilih modul mana saja untuk langsung mempelajari konsepnya, atau tandai modul yang telah Anda kuasai untuk melacak progres belajar.</p>
+          </div>
+          <span class="module-badge" id="overview-counter">0 / 10 selesai</span>
+        </div>
+
+        <div class="module-grid" id="module-overview-grid" style="margin-top: var(--space-lg);">
+          <!-- Populated cleanly via HTML/JS with progressive enhancement -->
+        </div>
+      </section>
+
+      <!-- MODULE 3.1.1: GENES -->
+      <article class="lesson-section" id="modul-1" aria-labelledby="m1-title">
+        <div class="lesson-head">
+          <div class="lesson-title-wrap">
+            <span class="kicker">Modul 3.1.1 • Dasar Pewarisan</span>
+            <h2 id="m1-title">Gen, Polipeptida &amp; Lokus</h2>
+          </div>
+          <button type="button" class="done-toggle" data-module-toggle="m1" aria-pressed="false" onclick="toggleModuleDone('m1')">
+            <i data-lucide="check-circle-2" aria-hidden="true"></i>
+            <span>Tandai Selesai</span>
+          </button>
+        </div>
+
+        <div class="lesson-grid">
+          <div class="lesson-prose">
+            <div class="def-box">
+              <strong>Definisi Ilmiah:</strong> <strong>Gen</strong> adalah suatu panjang atau segmen <strong>DNA</strong> yang menyandi sebuah <strong>polipeptida</strong> spesifik. Gen merupakan <strong>faktor yang dapat diwariskan (heritable factor)</strong> yang memengaruhi suatu <strong>karakteristik</strong> organisme (seperti tinggi tanaman kacang polong atau golongan darah manusia).
+            </div>
+
+            <ul class="bullet-list">
+              <li><strong>Pewarisan (Heritable):</strong> Gen diturunkan dari induk kepada keturunannya selama reproduksi dan mengendalikan sifat melalui polipeptida yang dihasilkannya.</li>
+              <li><strong>Lokus (jamak: loci):</strong> Setiap gen menempati posisi fisik yang spesifik dan tetap pada suatu kromosom tertentu. Gen untuk sifat tertentu selalu berada pada lokus yang sama pada kromosom homolognya.</li>
+              <li><strong>Kepadatan Gen:</strong> Satu kromosom tunggal mengandung beberapa ratus hingga ribuan gen, bergantung pada panjang kromosom tersebut.</li>
+            </ul>
+
+            <div class="info-panel examiner">
+              <div class="panel-title">
+                <i data-lucide="bookmark-check" aria-hidden="true"></i>
+                <span>Tip Penguji IB (Examiner Tip)</span>
+              </div>
+              <p>Ingat: setiap kromosom di dalam nukleus sel manusia mengandung <strong>satu molekul DNA yang sangat panjang</strong>. Molekul DNA ini tersusun atas ribuan urutan nukleotida spesifik yang disebut gen, masing-masing menyandi polipeptida tertentu.</p>
+            </div>
+          </div>
+
+          <figure class="diagram-box">
+            <div class="diagram-box-header">
+              <span class="diagram-label">Diagram 3.1.1 — Gen &amp; Lokus pada Kromosom</span>
+            </div>
+            <svg viewBox="0 0 380 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram lokus gen pada kromosom yang menyandi polipeptida">
+              <rect x="4" y="4" width="372" height="222" rx="10" fill="var(--surface)" stroke="var(--outline-variant)"/>
+              <!-- Chromosome horizontal -->
+              <rect x="28" y="34" width="324" height="36" rx="18" fill="var(--light-blue)" stroke="var(--deep-blue)" stroke-width="2"/>
+              <rect x="86" y="34" width="64" height="36" fill="var(--teal)"/>
+              <rect x="220" y="34" width="46" height="36" fill="var(--navy)"/>
+              <text x="95" y="56" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--navy)">Lokus Gen A</text>
+              <text x="224" y="56" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="var(--surface)">Lokus B</text>
+
+              <!-- Zoom lines -->
+              <line x1="86" y1="70" x2="48" y2="114" stroke="var(--teal-text)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <line x1="150" y1="70" x2="218" y2="114" stroke="var(--teal-text)" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+              <!-- DNA Segment -->
+              <rect x="44" y="114" width="180" height="34" rx="6" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/>
+              <text x="56" y="135" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="var(--navy)">ATG GGC TAC TTC...</text>
+
+              <!-- Arrow to Polypeptide -->
+              <line x1="224" y1="131" x2="254" y2="131" stroke="var(--navy)" stroke-width="2"/>
+              <polygon points="254,126 264,131 254,136" fill="var(--navy)"/>
+
+              <!-- Polypeptide chain -->
+              <circle cx="282" cy="131" r="11" fill="var(--deep-blue)"/>
+              <circle cx="306" cy="123" r="11" fill="var(--teal)"/>
+              <circle cx="330" cy="133" r="11" fill="var(--navy)"/>
+              <circle cx="352" cy="125" r="11" fill="var(--deep-blue)"/>
+              <text x="275" y="135" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="var(--surface)">AA1</text>
+              <text x="299" y="127" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="var(--navy)">AA2</text>
+              <text x="323" y="137" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="var(--surface)">AA3</text>
+              <text x="345" y="129" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="var(--surface)">AA4</text>
+
+              <text x="44" y="176" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">Segmen DNA (Gen)</text>
+              <text x="266" y="176" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">Rantai Polipeptida</text>
+              <text x="44" y="202" font-family="Inter, sans-serif" font-size="10.5" fill="var(--on-surface-variant)">Menentukan karakteristik spesifik (mis. tinggi tanaman atau golongan darah)</text>
+            </svg>
+            <figcaption class="diagram-caption">Posisi fisik gen pada kromosom disebut <strong>lokus</strong>. Urutan basa DNA pada lokus tersebut menentukan urutan asam amino dalam polipeptida.</figcaption>
+          </figure>
+        </div>
+
+        <div class="lesson-grid reverse" style="margin-top: var(--space-sm);">
+          <div class="diagram-box">
+            <div class="diagram-box-header">
+              <span class="diagram-label">Perbandingan Jumlah Gen Antarspesies</span>
+            </div>
+            <div class="chart-box" style="min-height: 270px;">
+              <canvas id="geneCountChart" aria-label="Grafik perbandingan jumlah gen pada kutu air, manusia, anjing, dan bakteri E. coli"></canvas>
+            </div>
+            <p class="diagram-caption"><strong>Fakta Kunci:</strong> Jumlah gen tidak berkorelasi dengan ukuran maupun tingkat kompleksitas organisme karena panjang setiap gen bervariasi.</p>
+          </div>
+
+          <div class="lesson-prose">
+            <h3>Mengapa Jumlah Gen Tidak Mencerminkan Kompleksitas?</h3>
+            <p>Menghitung jumlah pasti gen dalam suatu spesies cukup menantang sehingga sumber ilmiah yang berbeda dapat mencatat angka yang sedikit bervariasi. Namun satu pola selalu konsisten:</p>
+            <div class="table-wrap">
+              <table class="bio-table">
+                <thead>
+                  <tr>
+                    <th>Spesies</th>
+                    <th>Jenis Organisme</th>
+                    <th>Perkiraan Jumlah Gen</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><em>Daphnia pulex</em> (Kutu air)</td>
+                    <td>Krustasea mikroskopis</td>
+                    <td class="num-cell">~31.000</td>
+                  </tr>
+                  <tr>
+                    <td><em>Homo sapiens</em> (Manusia)</td>
+                    <td>Mamalia</td>
+                    <td class="num-cell">~20.000</td>
+                  </tr>
+                  <tr>
+                    <td><em>Canis lupus familiaris</em> (Anjing)</td>
+                    <td>Mamalia</td>
+                    <td class="num-cell">~19.000</td>
+                  </tr>
+                  <tr>
+                    <td><em>Escherichia coli</em></td>
+                    <td>Bakteri prokariotik</td>
+                    <td class="num-cell">~4.300</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="info-panel">
+              <div class="panel-title">
+                <i data-lucide="info" aria-hidden="true"></i>
+                <span>Konsep Penting</span>
+              </div>
+              <p>Kutu air memiliki lebih banyak gen (31.000) daripada manusia (20.000), sedangkan anjing memiliki sedikit lebih sedikit gen daripada manusia (19.000). Kompleksitas muncul dari regulasi gen dan penyambungan alternatif, bukan sekadar jumlah gen.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 3.1.2: ALLELES -->
+      <article class="lesson-section" id="modul-2" aria-labelledby="m2-title">
+        <div class="lesson-head">
+          <div class="lesson-title-wrap">
+            <span class="kicker">Modul 3.1.2 • Variasi Genetik</span>
+            <h2 id="m2-title">Alel, Homozigot, Heterozigot &amp; SNP</h2>
+          </div>
+          <button type="button" class="done-toggle" data-module-toggle="m2" aria-pressed="false" onclick="toggleModuleDone('m2')">
+            <i data-lucide="check-circle-2" aria-hidden="true"></i>
+            <span>Tandai Selesai</span>
+          </button>
+        </div>
+
+        <div class="lesson-grid">
+          <div class="lesson-prose">
+            <div class="def-box">
+              <strong>Definisi Ilmiah:</strong> <strong>Alel</strong> adalah berbagai bentuk alternatif dari suatu gen yang sama. Meskipun memiliki urutan basa yang sedikit berbeda, semua alel dari satu gen selalu menempati <strong>lokus yang sama</strong> pada kromosom homolog.
+            </div>
+            <ul class="bullet-list">
+              <li><strong>Asal Alel Baru:</strong> Alel baru terbentuk melalui peristiwa <strong>mutasi</strong>. Satu gen dapat memiliki <strong>alel ganda (multiple alleles)</strong> yang menghasilkan variasi fenotipe, misalnya golongan darah manusia <strong>A, B, AB, dan O</strong>.</li>
+              <li><strong>Homozigot vs Heterozigot:</strong> Sel eukariotik memiliki pasangan kromosom homolog (satu dari ibu, satu dari ayah), sehingga terdapat dua salinan alel di setiap lokus. Jika kedua alel identik disebut <strong>homozigot</strong>; jika berbeda disebut <strong>heterozigot</strong>.</li>
+              <li><strong>Perbedaan Tingkat Basa (SNP):</strong> Alel-alel umumnya hanya berbeda oleh <strong>satu atau beberapa basa nukleotida</strong>. Titik perbedaan basa tunggal antaralel ini disebut <strong>SNP</strong> (<em>Single Nucleotide Polymorphism</em> atau <em>snips</em>).</li>
+            </ul>
+
+            <details class="deep-dive">
+              <summary>
+                <i data-lucide="chevron-down" aria-hidden="true"></i>
+                <span>Bagaimana SNP Digunakan untuk Melacak Hubungan Evolusi?</span>
+              </summary>
+              <p>Sejak selesainya Proyek Genom Manusia, sekuens alel dapat dibandingkan hingga ke tingkat basa tunggal. Semakin banyak perbedaan basa (SNP) pada suatu gen homolog antara dua spesies, semakin jauh hubungan kekerabatan evolusioner kedua spesies tersebut.</p>
+            </details>
+          </div>
+
+          <figure class="diagram-box">
+            <div class="diagram-box-header">
+              <span class="diagram-label">Diagram 3.1.2 — Lokus Alel pada Kromosom Homolog</span>
+            </div>
+            <svg viewBox="0 0 380 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sepasang kromosom homolog menunjukkan lokus homozigot, heterozigot, dan perbedaan satu basa SNP">
+              <rect x="4" y="4" width="372" height="252" rx="10" fill="var(--surface)" stroke="var(--outline-variant)"/>
+
+              <!-- Maternal Chromosome -->
+              <text x="58" y="28" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--deep-blue)">Kromosom Maternal</text>
+              <rect x="82" y="38" width="44" height="170" rx="22" fill="var(--light-blue)" stroke="var(--deep-blue)" stroke-width="2.5"/>
+              <rect x="83" y="70" width="42" height="20" fill="var(--teal)"/>
+              <rect x="83" y="138" width="42" height="20" fill="var(--navy)"/>
+
+              <!-- Paternal Chromosome -->
+              <text x="206" y="28" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--deep-blue)">Kromosom Paternal</text>
+              <rect x="234" y="38" width="44" height="170" rx="22" fill="var(--light-blue)" stroke="var(--deep-blue)" stroke-width="2.5"/>
+              <rect x="235" y="70" width="42" height="20" fill="var(--teal)"/>
+              <rect x="235" y="138" width="42" height="20" fill="var(--soft-lavender)" stroke="var(--lavender-text)" stroke-width="1.5"/>
+
+              <!-- Labels -->
+              <text x="100" y="84" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="var(--navy)">A</text>
+              <text x="252" y="84" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="var(--navy)">A</text>
+              <line x1="126" y1="80" x2="234" y2="80" stroke="var(--teal-text)" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <rect x="142" y="67" width="76" height="24" rx="12" fill="var(--teal-soft)" stroke="var(--teal)"/>
+              <text x="150" y="83" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="var(--navy)">Homozigot</text>
+
+              <text x="100" y="152" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="var(--surface)">B</text>
+              <text x="252" y="152" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="var(--lavender-text)">b</text>
+              <line x1="126" y1="148" x2="234" y2="148" stroke="var(--lavender-text)" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <rect x="136" y="135" width="88" height="24" rx="12" fill="var(--soft-lavender)" stroke="var(--lavender-text)"/>
+              <text x="144" y="151" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="var(--lavender-text)">Heterozigot</text>
+
+              <!-- SNP Comparison Box -->
+              <rect x="24" y="216" width="332" height="30" rx="6" fill="var(--background)" stroke="var(--outline-variant)"/>
+              <text x="36" y="235" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--navy)">Alel B: ..CTC..  |  Alel b: ..C</text>
+              <text x="242" y="235" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--error)">A</text>
+              <text x="250" y="235" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--navy)">C..  (1 SNP)</text>
+            </svg>
+            <figcaption class="diagram-caption">Kromosom homolog membawa gen yang sama di lokus yang sama, namun bisa membawa alel berbeda akibat perbedaan satu atau beberapa basa (<strong>SNP</strong>).</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- MODULE 3.1.3: MUTATIONS & SICKLE CELL -->
+      <article class="lesson-section" id="modul-3" aria-labelledby="m3-title">
+        <div class="lesson-head">
+          <div class="lesson-title-wrap">
+            <span class="kicker">Modul 3.1.3 • Perubahan Urutan Basa</span>
+            <h2 id="m3-title">Mutasi Substitusi Basa &amp; Anemia Sel Sabit</h2>
+          </div>
+          <button type="button" class="done-toggle" data-module-toggle="m3" aria-pressed="false" onclick="toggleModuleDone('m3')">
+            <i data-lucide="check-circle-2" aria-hidden="true"></i>
+            <span>Tandai Selesai</span>
+          </button>
+        </div>
+
+        <div class="lesson-grid">
+          <div class="lesson-prose">
+            <p>
+              <strong>Mutasi</strong> adalah perubahan acak pada urutan basa DNA. Perubahan satu basa saja — disebut <strong>mutasi substitusi basa</strong> (<em>base substitution mutation</em>) — dapat mengubah satu asam amino pada polipeptida sehingga berdampak besar pada fenotipe organisme.
+            </p>
+            <p>
+              Contoh klasik dalam IB Biology HL adalah <strong>anemia sel sabit (sickle cell anaemia)</strong>, yang disebabkan oleh substitusi satu basa pada gen penyandi rantai polipeptida beta-globin haemoglobin (<em>Hb</em>):
+            </p>
+            <ol class="bullet-list">
+              <li>Pada untai pengkode DNA, kodon ke-6 berubah dari <strong>GAG</strong> menjadi <strong>GTG</strong> (pada untai cetakan DNA: <strong>CTC</strong> menjadi <strong>CAC</strong>).</li>
+              <li>Akibatnya, kodon mRNA berubah dari <strong>GAG</strong> menjadi <strong>GUG</strong>.</li>
+              <li>Asam amino pada posisi ke-6 berubah dari <strong>asam glutamat</strong> (hidrofilik/polar) menjadi <strong>valin</strong> (hidrofobik/non-polar).</li>
+              <li>Pada kondisi oksigen rendah, molekul haemoglobin mutan (<strong>Hb<sup>S</sup></strong>) saling menempel membentuk serat kaku, mengubah eritrosit menjadi bentuk sabit yang menyumbat kapiler.</li>
+            </ol>
+
+            <div class="info-panel">
+              <div class="panel-title">
+                <i data-lucide="shield-check" aria-hidden="true"></i>
+                <span>Keunggulan Heterozigot &amp; Malaria</span>
+              </div>
+              <p>Individu heterozigot (<strong>Hb<sup>A</sup>Hb<sup>S</sup></strong>) memiliki gejala anemia yang sangat ringan dan menunjukkan ketahanan yang lebih tinggi terhadap infeksi parasit <strong>malaria</strong> (<em>Plasmodium</em>), sehingga alel sabit tetap lestari di wilayah endemis malaria.</p>
+            </div>
+          </div>
+
+          <!-- Interactive Sickle Cell Simulator -->
+          <div class="diagram-box" aria-live="polite">
+            <div class="diagram-box-header">
+              <span class="diagram-label">Lab Interaktif — Mutasi Substitusi Hb<sup>A</sup> vs Hb<sup>S</sup></span>
+              <div class="tab-row" role="group" aria-label="Pilih alel haemoglobin">
+                <button type="button" class="seg-btn active" id="btn-hb-normal" onclick="setSickleMode('normal')">Alel Normal (HbA)</button>
+                <button type="button" class="seg-btn" id="btn-hb-sickle" onclick="setSickleMode('sickle')">Alel Mutan (HbS)</button>
+              </div>
+            </div>
+
+            <div class="mono-sequence" id="hb-seq-display">
+              <!-- Updated via JS -->
+            </div>
+
+            <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-md); align-items: center;">
+              <div id="hb-details" style="display: grid; gap: 6px; font-size: 0.9rem;">
+                <!-- Updated via JS -->
+              </div>
+              <div style="background: var(--surface); border: 1px solid var(--outline-variant); border-radius: var(--rounded); padding: var(--space-sm); text-align: center;">
+                <svg viewBox="0 0 180 120" width="100%" height="110" xmlns="http://www.w3.org/2000/svg" id="rbc-svg" role="img" aria-label="Bentuk sel darah merah">
+                  <!-- Updated via JS -->
+                </svg>
+              </div>
+            </div>
+            <p class="diagram-caption" id="hb-caption">Substitusi satu basa (A → T) pada kodon ke-6 mengubah struktur kuartener haemoglobin dan morfologi sel darah merah.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 3.1.4: GENOME & SEQUENCING -->
+      <article class="lesson-section" id="modul-4" aria-labelledby="m4-title">
+        <div class="lesson-head">
+          <div class="lesson-title-wrap">
+            <span class="kicker">Modul 3.1.4 • Sekuensing &amp; NOS</span>
+            <h2 id="m4-title">Genom, Proyek Genom Manusia &amp; Teknologi Sekuensing</h2>
+          </div>
+          <button type="button" class="done-toggle" data-module-toggle="m4" aria-pressed="false" onclick="toggleModuleDone('m4')">
+            <i data-lucide="check-circle-2" aria-hidden="true"></i>
+            <span>Tandai Selesai</span>
+          </button>
+        </div>
+
+        <div class="lesson-grid reverse">
+          <div class="diagram-box">
+            <div class="diagram-box-header">
+              <span class="diagram-label">Simulasi Langkah Demi Langkah — Sekuensing DNA Fluoresen</span>
+            </div>
+            <div class="step-list" id="seq-steps-list">
+              <!-- Populated/handled cleanly -->
+              <button type="button" class="step-btn active" data-seq-step="0" onclick="setSeqStep(0)">
+                <span class="step-num">1</span>
+                <div>
+                  <strong>Pemotongan Genom:</strong> Seluruh genom dipecah menjadi fragmen-fragmen kecil yang terpisah agar dapat disekuensing secara individu.
+                </div>
+              </button>
+              <button type="button" class="step-btn" data-seq-step="1" onclick="setSeqStep(1)">
+                <span class="step-num">2</span>
+                <div>
+                  <strong>Salinan Untai Tunggal:</strong> Dibuat salinan DNA untai tunggal dari setiap fragmen sebagai cetakan pembacaan.
+                </div>
+              </button>
+              <button type="button" class="step-btn" data-seq-step="2" onclick="setSeqStep(2)">
+                <span class="step-num">3</span>
+                <div>
+                  <strong>Penandaan Fluoresen:</strong> Nukleotida ditandai dengan penanda fluoresen berwarna berbeda untuk setiap basa (<strong>A, C, G, T</strong>).
+                </div>
+              </button>
+              <button type="button" class="step-btn" data-seq-step="3" onclick="setSeqStep(3)">
+                <span class="step-num">4</span>
+                <div>
+                  <strong>Elektroforesis Kapiler:</strong> Fragmen dipisahkan berdasarkan panjangnya dengan resolusi sangat tinggi (membedakan selisih 1 nukleotida).
+                </div>
+              </button>
+              <button type="button" class="step-btn" data-seq-step="4" onclick="setSeqStep(4)">
+                <span class="step-num">5</span>
+                <div>
+                  <strong>Laser &amp; Detektor Optik:</strong> Sinar laser memicu pendaran penanda fluoresen; detektor optik yang terhubung ke komputer menerjemahkan warna menjadi urutan basa.
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <div class="lesson-prose">
+            <div class="def-box">
+              <strong>Definisi Ilmiah:</strong> <strong>Genom</strong> adalah keseluruhan informasi genetik dari suatu organisme (mencakup seluruh gen pengkode maupun DNA non-pengkode).
+            </div>
+
+            <div class="info-panel nos">
+              <div class="panel-title">
+                <i data-lucide="microscope" aria-hidden="true"></i>
+                <span>Nature of Science (NOS) — Peran Kemajuan Teknologi</span>
+              </div>
+              <p>Terobosan ilmiah sering kali mengikuti peningkatan kualitas instrumen laboratorium. Penyelidikan berskala raksasa seperti <strong>Human Genome Project</strong> sangat bergantung pada komputer berdaya tinggi serta pengembangan <strong>sekuenser gen</strong> yang memadukan elektroforesis kapiler, sinar laser, dan detektor optik untuk menyimpan serta menganalisis miliaran data basa.</p>
+            </div>
+
+            <div class="diagram-box" style="background: var(--surface);">
+              <div class="diagram-box-header">
+                <span class="diagram-label" id="seq-viz-title">Tahap 1: Fragmentasi Genom</span>
+              </div>
+              <svg viewBox="0 0 360 145" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" id="seq-svg" role="img" aria-label="Visualisasi tahap sekuensing genom">
+                <!-- Updated dynamically -->
+              </svg>
+              <p class="diagram-caption" id="seq-viz-desc">Klik setiap tahapan di samping untuk melihat bagaimana fragmen DNA dipisahkan dan dibaca oleh detektor laser.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 3.1.5: PROKARYOTIC CHROMOSOMES -->
+      <article class="lesson-section" id="modul-5" aria-labelledby="m5-title">
+        <div class="lesson-head">
+          <div class="lesson-title-wrap">
+            <span class="kicker">Modul 3.1.5 • Genetika Bakteri</span>
+            <h2 id="m5-title">Kromosom Prokariotik &amp; Plasmid</h2>
+          </div>
+          <button type="button" class="done-toggle" data-module-toggle="m5" aria-pressed="false" onclick="toggleModuleDone('m5')">
+            <i data-lucide="check-circle-2" aria-hidden="true"></i>
+            <span>Tandai Selesai</span>
+          </button>
+        </div>
+
+        <div class="lesson-grid">
+          <div class="lesson-prose">
+            <p>
+              Organisme prokariotik (seperti bakteri <em>Escherichia coli</em>) tidak memiliki membran nukleus, sehingga organisasi DNA-nya jauh lebih sederhana dibandingkan eukariota:
+            </p>
+            <ul class="bullet-list">
+              <li><strong>Satu Kromosom Sirkular:</strong> Prokariotik umumnya memiliki satu molekul DNA melingkar (<em>circular DNA</em>) tunggal di dalam wilayah sitoplasma yang disebut <strong>nukleoid</strong>.</li>
+              <li><strong>DNA "Telanjang" (Naked DNA):</strong> DNA prokariotik tidak berikatan dengan protein histon.</li>
+              <li><strong>Plasmid:</strong> Selain kromosom utama, banyak bakteri memiliki cincin DNA kecil tambahan yang disebut <strong>plasmid</strong>. Plasmid hanya membawa beberapa gen (misalnya gen resistensi antibiotik) dan dapat bereplikasi secara independen atau dipertukarkan antarsel bakteri.</li>
+            </ul>
+          </div>
+
+          <figure class="diagram-box">
+            <div class="diagram-box-header">
+              <span class="diagram-label">Diagram 3.1.5 — Struktur DNA Sel Prokariotik</span>
+            </div>
+            <svg viewBox="0 0 380 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sel bakteri dengan kromosom sirkular telanjang di nukleoid dan plasmid">
+              <rect x="4" y="4" width="372" height="202" rx="10" fill="var(--surface)" stroke="var(--outline-variant)"/>
+              <!-- Cell wall & membrane -->
+              <rect x="34" y="34" width="312" height="142" rx="71" fill="var(--light-blue)" stroke="var(--navy)" stroke-width="4"/>
+              <rect x="42" y="42" width="296" height="126" rx="63" fill="var(--surface)" stroke="var(--deep-blue)" stroke-width="2"/>
+
+              <!-- Nucleoid circular tangled DNA -->
+              <path d="M 105 95 C 95 65, 165 62, 178 88 C 192 115, 130 142, 112 120 C 94 98, 152 72, 188 96 C 210 112, 176 144, 142 136 C 110 128, 92 108, 105 95 Z" fill="none" stroke="var(--deep-blue)" stroke-width="3.5"/>
+
+              <!-- Plasmids -->
+              <circle cx="255" cy="88" r="16" fill="none" stroke="var(--teal)" stroke-width="3.5"/>
+              <circle cx="278" cy="128" r="13" fill="none" stroke="var(--teal)" stroke-width="3.5"/>
+
+              <!-- Labels -->
+              <text x="72" y="24" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--navy)">Kromosom Sirkular (Tanpa Histon)</text>
+              <line x1="145" y1="29" x2="145" y2="70" stroke="var(--navy)" stroke-width="1.5"/>
+
+              <text x="234" y="162" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--teal-text)">Plasmid (DNA Ekstra)</text>
+              <line x1="278" y1="141" x2="278" y2="149" stroke="var(--teal-text)" stroke-width="1.5"/>
+            </svg>
+            <figcaption class="diagram-caption">Prokariotik menyimpan DNA sirkular telanjang di area nukleoid serta plasmid kecil pembawa gen tambahan.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- MODULE 3.1.6: EUKARYOTIC CHROMOSOMES -->
+      <article class="lesson-section" id="modul-6" aria-labelledby="m6-title">
+        <div class="lesson-head">
+          <div class="lesson-title-wrap">
+            <span class="kicker">Modul 3.1.6 • Kromatin, Histon &amp; Homolog</span>
+            <h2 id="m6-title">Kromosom Eukariotik</h2>
+          </div>
+          <button type="button" class="done-toggle" data-module-toggle="m6" aria-pressed="false" onclick="toggleModuleDone('m6')">
+            <i data-lucide="check-circle-2" aria-hidden="true"></i>
+            <span>Tandai Selesai</span>
+          </button>
+        </div>
+
+        <div class="lesson-grid reverse">
+          <figure class="diagram-box">
+            <div class="diagram-box-header">
+              <span class="diagram-label">Diagram 3.1.6 — Pengemasan Histon &amp; Kromatid Saudara</span>
+            </div>
+            <svg viewBox="0 0 380 235" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DNA melilit protein histon membentuk nukleosom lalu memadat menjadi kromosom dengan dua kromatid saudara">
+              <rect x="4" y="4" width="372" height="227" rx="10" fill="var(--surface)" stroke="var(--outline-variant)"/>
+
+              <!-- Histone octamers -->
+              <circle cx="64" cy="80" r="18" fill="var(--soft-lavender)" stroke="var(--lavender-text)" stroke-width="2"/>
+              <circle cx="122" cy="112" r="18" fill="var(--soft-lavender)" stroke="var(--lavender-text)" stroke-width="2"/>
+              <circle cx="64" cy="148" r="18" fill="var(--soft-lavender)" stroke="var(--lavender-text)" stroke-width="2"/>
+              <path d="M 28 66 C 55 52, 92 78, 70 96 C 50 112, 138 86, 134 114 C 130 140, 48 118, 52 146 C 56 172, 98 164, 128 166" fill="none" stroke="var(--teal)" stroke-width="3.5"/>
+              <text x="32" y="196" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="var(--lavender-text)">Nukleosom (DNA + Histon)</text>
+
+              <!-- Arrow -->
+              <line x1="164" y1="115" x2="200" y2="115" stroke="var(--outline)" stroke-width="2" stroke-dasharray="4 3"/>
+              <polygon points="200,110 210,115 200,120" fill="var(--deep-blue)"/>
+
+              <!-- Replicated chromosome -->
+              <rect x="234" y="34" width="24" height="164" rx="12" fill="var(--light-blue)" stroke="var(--deep-blue)" stroke-width="2.5"/>
+              <rect x="266" y="34" width="24" height="164" rx="12" fill="var(--light-blue)" stroke="var(--deep-blue)" stroke-width="2.5"/>
+              <circle cx="262" cy="116" r="11" fill="var(--navy)" stroke="var(--surface)" stroke-width="2"/>
+              <text x="298" y="70" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="var(--deep-blue)">Kromatid</text>
+              <text x="298" y="83" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="var(--deep-blue)">Saudara</text>
+              <text x="298" y="120" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="var(--navy)">Sentromer</text>
+              <line x1="274" y1="116" x2="294" y2="116" stroke="var(--navy)" stroke-width="1.5"/>
+              <text x="218" y="216" font-family="Inter, sans-serif" font-size="10" fill="var(--on-surface-variant)">Setelah replikasi DNA sebelum mitosis</text>
+            </svg>
+            <figcaption class="diagram-caption">DNA linear eukariotik berikatan dengan protein <strong>histon</strong> membentuk <strong>kromatin</strong> dan memadat menjadi kromosom berkromatid ganda saat pembelahan sel.</figcaption>
+          </figure>
+
+          <div class="lesson-prose">
+            <ul class="bullet-list">
+              <li><strong>DNA Linear &amp; Histon:</strong> Kromosom eukariotik tersusun atas molekul DNA linear yang melilit protein globular yang disebut <strong>histon</strong>, membentuk struktur <strong>kromatin</strong> di dalam nukleus.</li>
+              <li><strong>Kromosom Homolog:</strong> Pada sel diploid, kromosom hadir berpasangan (satu dari induk jantan, satu dari induk betina). Pasangan <strong>kromosom homolog</strong> memiliki panjang dan bentuk yang sama serta membawa gen yang sama di lokus yang sama, namun belum tentu identik karena dapat membawa <strong>alel berbeda</strong>.</li>
+              <li><strong>Penyejajaran Meiosis:</strong> Kesamaan urutan lokus membantu kromosom homolog berpasangan berdampingan selama <strong>Metafase I meiosis</strong>.</li>
+            </ul>
+
+            <div class="table-wrap">
+              <table class="bio-table">
+                <thead>
+                  <tr>
+                    <th>Ciri Pembeda</th>
+                    <th>Prokariotik</th>
+                    <th>Eukariotik</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Bentuk DNA</strong></td>
+                    <td>Sirkular (melingkar)</td>
+                    <td>Linear (memanjang)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Protein Histon</strong></td>
+                    <td>Tidak ada (DNA telanjang)</td>
+                    <td>Ada (membentuk nukleosom/kromatin)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Lokasi</strong></td>
+                    <td>Nukleoid di sitoplasma</td>
+                    <td>Di dalam nukleus bermembran</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Plasmid</strong></td>
+                    <td>Sering ditemukan</td>
+                    <td>Sangat jarang / tidak ada pada hewan</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 3.1.7: CHROMOSOME NUMBER -->
+      <article class="lesson-section" id="modul-7" aria-labelledby="m7-title">
+        <div class="lesson-head">
+          <div class="lesson-title-wrap">
+            <span class="kicker">Modul 3.1.7 • Haploid &amp; Diploid</span>
+            <h2 id="m7-title">Jumlah Kromosom: Haploid (n) vs Diploid (2n)</h2>
+          </div>
+          <button type="button" class="done-toggle" data-module-toggle="m7" aria-pressed="false" onclick="toggleModuleDone('m7')">
+            <i data-lucide="check-circle-2" aria-hidden="true"></i>
+            <span>Tandai Selesai</span>
+          </button>
+        </div>
+
+        <div class="lesson-grid">
+          <div class="lesson-prose">
+            <ul class="bullet-list">
+              <li><strong>Nukleus Haploid (n):</strong> Memiliki <strong>satu set lengkap kromosom</strong> (setengah dari jumlah sel tubuh). Pada manusia, gamet (sel telur dan sperma) bersifat haploid dengan <strong>n = 23</strong>.</li>
+              <li><strong>Nukleus Diploid (2n):</strong> Memiliki <strong>dua set lengkap kromosom homolog</strong> (pada manusia <strong>2n = 46</strong>, yaitu 23 pasang). Hampir semua sel tubuh bersifat diploid, kecuali <strong>sel darah merah matang</strong> karena tidak memiliki nukleus.</li>
+              <li><strong>Keuntungan Diploid:</strong> Memiliki dua salinan alel memberi perlindungan terhadap <strong>mutasi resesif yang merugikan</strong> (alel normal masih berfungsi). Individu heterozigot juga kerap menunjukkan <strong>vigor hibrida</strong> (pertumbuhan kuat dan kesehatan baik).</li>
+              <li><strong>Meiosis &amp; Fertilisasi:</strong> Pembelahan pertama meiosis adalah <strong>pembelahan reduksi</strong> (2n → n) agar saat fertilisasi dua gamet haploid melebur menjadi zigot diploid yang viabel (<strong>n + n = 2n</strong>).</li>
+              <li><strong>Poliploidi pada Tanaman:</strong> Perubahan jumlah kromosom jarang terjadi selama evolusi, namun gandum roti (<em>Triticum aestivum</em>) memiliki <strong>enam set kromosom (6n)</strong> hasil pemuliaan manusia.</li>
+            </ul>
+
+            <div class="info-panel examiner">
+              <div class="panel-title">
+                <i data-lucide="calculator" aria-hidden="true"></i>
+                <span>Tip Penguji IB — Menghitung Jumlah Haploid</span>
+              </div>
+              <p>Jika diketahui sel diploid anjing memiliki <strong>2n = 78</strong> kromosom, maka untuk mencari jumlah kromosom dalam gamet haploidnya cukup dibagi dua: <strong>n = 78 ÷ 2 = 39 kromosom</strong>.</p>
+            </div>
+          </div>
+
+          <!-- Interactive Ploidy Calculator -->
+          <div class="diagram-box">
+            <div class="diagram-box-header">
+              <span class="diagram-label">Kalkulator Ploidi &amp; Spesies (n ↔ 2n)</span>
+            </div>
+
+            <div class="control-row">
+              <div class="field-group">
+                <label for="species-select">Pilih Spesies Referensi</label>
+                <select id="species-select" class="field-select" onchange="selectSpeciesPloidy(this.value)">
+                  <option value="46">Manusia (Homo sapiens) — 2n = 46</option>
+                  <option value="78">Anjing (Canis lupus) — 2n = 78</option>
+                  <option value="48">Simpanse (Pan troglodytes) — 2n = 48</option>
+                  <option value="24">Padi (Oryza sativa) — 2n = 24</option>
+                  <option value="42">Gandum Roti (Triticum aestivum) — 6n = 42</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="diploid-input">Atau Masukkan Jumlah Sel Tubuh (2n)</label>
+                <input type="number" id="diploid-input" class="field-input" min="2" max="500" step="2" value="46" oninput="updateCustomDiploid(this.value)">
+              </div>
+            </div>
+
+            <div class="kpi-pair">
+              <div class="kpi-tile">
+                <div class="kpi-tile-label">Gamet Haploid (n)</div>
+                <div class="kpi-tile-val" id="ploidy-n-val">23</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-tile-label">Sel Tubuh / Zigot (2n)</div>
+                <div class="kpi-tile-val" id="ploidy-2n-val">46</div>
+              </div>
+            </div>
+
+            <p class="diagram-caption" id="ploidy-note">
+              Sel sperma (n = 23) + sel telur (n = 23) → zigot diploid viabel (2n = 46).
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 3.1.8: SEX DETERMINATION -->
+      <article class="lesson-section" id="modul-8" aria-labelledby="m8-title">
+        <div class="lesson-head">
+          <div class="lesson-title-wrap">
+            <span class="kicker">Modul 3.1.8 • Kromosom Seks &amp; Autosom</span>
+            <h2 id="m8-title">Penentuan Jenis Kelamin (XX &amp; XY)</h2>
+          </div>
+          <button type="button" class="done-toggle" data-module-toggle="m8" aria-pressed="false" onclick="toggleModuleDone('m8')">
+            <i data-lucide="check-circle-2" aria-hidden="true"></i>
+            <span>Tandai Selesai</span>
+          </button>
+        </div>
+
+        <div class="lesson-grid reverse">
+          <div class="diagram-box">
+            <div class="diagram-box-header">
+              <span class="diagram-label">Simulator Fertilisasi &amp; Rasio Jenis Kelamin</span>
+            </div>
+            <div class="tab-row">
+              <button type="button" class="btn btn-primary btn-sm" onclick="simulateFertilization(1)">Simulasi 1× Fertilisasi</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="simulateFertilization(50)">Simulasi 50× Kelahiran</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="resetSexSim()">Ulang Hitungan</button>
+            </div>
+
+            <div class="kpi-pair">
+              <div class="kpi-tile">
+                <div class="kpi-tile-label">Anak Perempuan (XX)</div>
+                <div class="kpi-tile-val" id="sex-xx-count">0</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-tile-label">Anak Laki-laki (XY)</div>
+                <div class="kpi-tile-val" id="sex-xy-count">0</div>
+              </div>
+            </div>
+
+            <div class="info-panel" id="sex-last-result">
+              <div class="panel-title">Status Simulasi</div>
+              <p id="sex-result-text">Klik tombol simulasi di atas untuk memasangkan sel telur (selalu membawa kromosom X) dengan sel sperma (50% membawa X, 50% membawa Y).</p>
+            </div>
+          </div>
+
+          <div class="lesson-prose">
+            <ul class="bullet-list">
+              <li><strong>Satu Pasang Kromosom Utuh:</strong> Berbeda dengan kebanyakan sifat yang ditentukan oleh satu gen, jenis kelamin mamalia ditentukan oleh sepasang kromosom utuh (pasangan ke-23 pada manusia): <strong>XX</strong> pada perempuan dan <strong>XY</strong> pada laki-laki.</li>
+              <li><strong>Autosom (Pasangan 1–22):</strong> Ke-22 pasang kromosom lainnya disebut <strong>autosom</strong> dan tidak berperan dalam menentukan jenis kelamin keturunan.</li>
+              <li><strong>Peran Ayah:</strong> Karena hanya ayah yang memiliki kromosom <strong>Y</strong>, sperma ayah yang membuahi sel telur menentukan jenis kelamin anak. Melalui meiosis, <strong>50% sperma membawa kromosom X</strong> (menghasilkan anak perempuan XX) dan <strong>50% membawa kromosom Y</strong> (menghasilkan anak laki-laki XY).</li>
+            </ul>
+            <div class="info-panel">
+              <div class="panel-title">
+                <i data-lucide="alert-circle" aria-hidden="true"></i>
+                <span>Catatan Taksonomi</span>
+              </div>
+              <p>Sistem <strong>XX</strong> (betina) dan <strong>XY</strong> (jantan) berlaku untuk mamalia, namun tidak untuk semua spesies di alam (misalnya pada burung atau beberapa reptil digunakan sistem penentuan yang berbeda).</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 3.1.9: KARYOGRAMS -->
+      <article class="lesson-section" id="modul-9" aria-labelledby="m9-title">
+        <div class="lesson-head">
+          <div class="lesson-title-wrap">
+            <span class="kicker">Modul 3.1.9 • Diagnosis Kelainan Kromosom</span>
+            <h2 id="m9-title">Kariogram &amp; Diagnosis Sindrom Down</h2>
+          </div>
+          <button type="button" class="done-toggle" data-module-toggle="m9" aria-pressed="false" onclick="toggleModuleDone('m9')">
+            <i data-lucide="check-circle-2" aria-hidden="true"></i>
+            <span>Tandai Selesai</span>
+          </button>
+        </div>
+
+        <div class="lesson-grid">
+          <div class="lesson-prose">
+            <div class="def-box">
+              <strong>Kariogram vs Kariotipe:</strong> <strong>Kariogram</strong> adalah gambar/fotomikrograf susunan pasangan kromosom homolog yang diurutkan berdasarkan ukuran dan bentuknya; sedangkan <strong>kariotipe</strong> merujuk pada jumlah dan karakteristik kromosom dalam suatu sel.
+            </div>
+            <ul class="bullet-list">
+              <li><strong>Mutasi Kromosom (Non-disjungsi):</strong> Mutasi tidak hanya terjadi pada satu basa DNA, melainkan dapat berupa perubahan jumlah kromosom. <strong>Non-disjungsi</strong> terjadi secara spontan saat kromosom homolog atau kromatid gagal berpisah selama meiosis.</li>
+              <li><strong>Dampak Gamet:</strong> Gamet yang dihasilkan dapat memiliki <strong>satu salinan ekstra</strong> atau kehilangan satu salinan kromosom tertentu.</li>
+              <li><strong>Diagnosis Sindrom Down (Trisomi 21):</strong> Ketika gamet dengan salinan ekstra kromosom 21 melebur dengan gamet normal, terbentuk zigot dengan <strong>tiga salinan kromosom 21</strong> (total 47 kromosom). Kondisi ini didiagnosis secara klinis menggunakan kariogram janin.</li>
+            </ul>
+          </div>
+
+          <!-- Interactive Karyogram Inspector -->
+          <div class="diagram-box">
+            <div class="diagram-box-header">
+              <span class="diagram-label">Inspektor Kariogram Manusia Interaktif</span>
+              <div class="tab-row" role="group" aria-label="Pilih profil kariogram">
+                <button type="button" class="seg-btn active" id="btn-karyo-xx" onclick="setKaryoProfile('xx')">Normal Wanita (46, XX)</button>
+                <button type="button" class="seg-btn" id="btn-karyo-xy" onclick="setKaryoProfile('xy')">Normal Pria (46, XY)</button>
+                <button type="button" class="seg-btn" id="btn-karyo-t21" onclick="setKaryoProfile('t21')">Trisomi 21 (47, XY, +21)</button>
+              </div>
+            </div>
+
+            <div class="karyo-grid" id="karyo-grid">
+              <!-- Populated via JS -->
+            </div>
+
+            <div class="info-panel" id="karyo-diagnosis-box">
+              <div class="panel-title" id="karyo-diag-title">Analisis Kariogram: Normal Wanita (46, XX)</div>
+              <p id="karyo-diag-desc">22 pasang autosom berjumlah tepat dua salinan per pasang, dan pasangan ke-23 adalah XX.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 3.1.10: SKILLS USING DATABASES -->
+      <article class="lesson-section" id="modul-10" aria-labelledby="m10-title">
+        <div class="lesson-head">
+          <div class="lesson-title-wrap">
+            <span class="kicker">Modul 3.1.10 • Keterampilan Bioinformatika</span>
+            <h2 id="m10-title">Penggunaan Basis Data: GenBank® &amp; BLAST</h2>
+          </div>
+          <button type="button" class="done-toggle" data-module-toggle="m10" aria-pressed="false" onclick="toggleModuleDone('m10')">
+            <i data-lucide="check-circle-2" aria-hidden="true"></i>
+            <span>Tandai Selesai</span>
+          </button>
+        </div>
+
+        <div class="lesson-grid reverse">
+          <!-- Interactive BLAST Alignment Lab -->
+          <div class="diagram-box">
+            <div class="diagram-box-header">
+              <span class="diagram-label">Simulasi Penjajaran BLAST — Gen Cytochrome C</span>
+            </div>
+
+            <div class="field-group">
+              <label for="blast-species-select">Bandingkan Sekuens Manusia (<em>Homo sapiens</em>) dengan:</label>
+              <select id="blast-species-select" class="field-select" onchange="updateBlastComparison(this.value)">
+                <option value="chimp">Simpanse (Pan troglodytes)</option>
+                <option value="mouse">Tikus (Mus musculus)</option>
+                <option value="chicken">Ayam (Gallus gallus)</option>
+                <option value="yeast">Ragi (Saccharomyces cerevisiae)</option>
+              </select>
+            </div>
+
+            <div class="mono-sequence" id="blast-alignment-view" aria-live="polite">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="kpi-pair">
+              <div class="kpi-tile">
+                <div class="kpi-tile-label">Identitas Basa</div>
+                <div class="kpi-tile-val" id="blast-identity-pct">100%</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-tile-label">Perbedaan SNP</div>
+                <div class="kpi-tile-val" id="blast-diff-count">0 / 24</div>
+              </div>
+            </div>
+
+            <p class="diagram-caption" id="blast-caption">Basa yang ditandai merah menunjukkan perbedaan nukleotida dibandingkan sekuens referensi manusia.</p>
+          </div>
+
+          <div class="lesson-prose">
+            <p>
+              Para ilmuwan menggunakan basis data genom publik seperti <strong>GenBank®</strong> untuk menelusuri dan membandingkan urutan basa DNA maupun urutan asam amino protein antarspesies.
+            </p>
+            <ul class="bullet-list">
+              <li><strong>BLAST (Basic Local Alignment Search Tool):</strong> Algoritma analisis komputer yang digunakan untuk mencari, mencocokkan, dan menjajarkan sekuens basa serupa dari berbagai organisme.</li>
+              <li><strong>Mengapa Cytochrome C?</strong> <strong>Cytochrome C</strong> adalah protein esensial dalam respirasi seluler yang ditemukan pada hampir semua organisme di <strong>ketiga domain kehidupan</strong>.</li>
+              <li><strong>Bukti Hubungan Evolusioner:</strong> Karena gen penyandi Cytochrome C bersifat universal, perbandingan jumlah perbedaan basanya memberikan petunjuk langsung mengenai kedekatan kekerabatan evolusioner antarspesies.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- INTERACTIVE FLASHCARDS & QUIZ -->
+      <section id="latihan-interaktif" aria-labelledby="latihan-title">
+        <div class="section-header">
+          <div>
+            <span class="kicker">Evaluasi Aktif IB Biology HL</span>
+            <h2 id="latihan-title">Kartu Hafalan &amp; Kuis Pemahaman</h2>
+            <p class="section-desc">Latih penguasaan istilah kunci Topik 3.1 dengan kartu hafalan dua sisi dan uji kesiapan Anda melalui soal pilihan ganda bergaya ujian IB.</p>
+          </div>
+        </div>
+
+        <div class="interactive-hub" style="margin-top: var(--space-lg);">
+          <!-- Flashcards -->
+          <div class="flashcard-stage">
+            <div class="diagram-box-header">
+              <span class="diagram-label">Kartu Hafalan Istilah Kunci</span>
+              <span class="module-badge" id="flashcard-counter">Kartu 1 / 10</span>
+            </div>
+
+            <button type="button" class="flashcard-card" id="flashcard-btn" onclick="flipFlashcard()" aria-label="Balik kartu hafalan">
+              <span class="time-chip" id="fc-side-label">ISTILAH (KLIK UNTUK MEMBALIK)</span>
+              <h3 id="fc-main-text" style="font-size: 1.45rem; color: var(--navy);">Gen (Gene)</h3>
+              <p id="fc-sub-hint" style="font-size: 0.88rem; color: var(--on-surface-variant);">Modul 3.1.1 — Klik atau tekan Enter untuk melihat definisi ilmiah</p>
+            </button>
+
+            <div class="module-card-actions" style="border-top: none; padding-top: 0;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="prevFlashcard()">
+                <i data-lucide="chevron-left" aria-hidden="true"></i>
+                <span>Sebelumnya</span>
+              </button>
+              <button type="button" class="btn btn-teal btn-sm" onclick="flipFlashcard()">Balik Kartu</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="nextFlashcard()">
+                <span>Berikutnya</span>
+                <i data-lucide="chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Quiz -->
+          <div class="quiz-card">
+            <div class="diagram-box-header">
+              <span class="diagram-label">Kuis Latihan IB Biology HL</span>
+              <span class="module-badge" id="quiz-score-badge">Skor: 0 / 8</span>
+            </div>
+
+            <div id="quiz-container" style="display: flex; flex-direction: column; gap: var(--space-md);">
+              <p class="kicker" id="quiz-q-num">Pertanyaan 1 dari 8</p>
+              <h3 id="quiz-q-text" style="color: var(--navy);">Memuat pertanyaan...</h3>
+              <div class="quiz-options" id="quiz-options"></div>
+              <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="restartQuiz()">Ulangi Kuis</button>
+                <button type="button" class="btn btn-primary btn-sm" id="quiz-next-btn" onclick="nextQuizQuestion()" disabled>
+                  <span>Pertanyaan Berikutnya</span>
+                  <i data-lucide="arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REVISION CHECKLIST -->
+      <section class="lesson-section" id="daftar-revisi" aria-labelledby="revisi-title">
+        <div class="section-header" style="border-bottom: none; padding-bottom: 0;">
+          <div>
+            <span class="kicker">Ringkasan Akhir Bab</span>
+            <h2 id="revisi-title">Daftar Periksa Revisi Silabus 3.1</h2>
+            <p class="section-desc">Centang setiap poin kompetensi yang telah Anda pahami untuk memastikan kesiapan menghadapi ujian IB Biology HL.</p>
+          </div>
+          <span class="module-badge" id="checklist-counter">0 / 10 tercapai</span>
+        </div>
+
+        <div class="checklist-grid" id="revision-checklist">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <strong>IB Biology HL — Topik 3.1: Gen &amp; Kromosom</strong><br>
+        Referensi materi: Dokumen Silabus &amp; Catatan Pembelajaran <em>3.1 Genes &amp; Chromosomes</em> (DP IB Biology HL).
+      </div>
+      <div>
+        Progres belajar, status modul, skor kuis, dan daftar revisi disimpan otomatis di sesi belajar Anda.
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const MODULE_OVERVIEW = [
+      {
+        id: `m1`,
+        code: `3.1.1`,
+        title: `Gen (Genes)`,
+        time: `8 mnt`,
+        anchor: `#modul-1`,
+        desc: `Segmen DNA yang menyandi polipeptida dan menempati lokus spesifik pada kromosom.`,
+        outcomes: [`Definisi gen & lokus`, `Jumlah gen tidak sebanding kompleksitas`],
+        svg: `<svg viewBox="0 0 140 60" width="120" height="52" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="20" width="120" height="20" rx="10" fill="var(--light-blue)" stroke="var(--deep-blue)" stroke-width="2"/><rect x="42" y="20" width="36" height="20" fill="var(--teal)"/><text x="47" y="34" font-size="9" font-weight="700" fill="var(--navy)">Lokus</text></svg>`
+      },
+      {
+        id: `m2`,
+        code: `3.1.2`,
+        title: `Alel (Alleles)`,
+        time: `8 mnt`,
+        anchor: `#modul-2`,
+        desc: `Bentuk alternatif dari gen yang sama pada lokus homolog, dibedakan oleh SNP.`,
+        outcomes: [`Homozigot vs heterozigot`, `Peran SNP dalam variasi & evolusi`],
+        svg: `<svg viewBox="0 0 140 60" width="120" height="52" xmlns="http://www.w3.org/2000/svg"><rect x="38" y="8" width="18" height="44" rx="9" fill="var(--light-blue)" stroke="var(--deep-blue)" stroke-width="2"/><rect x="84" y="8" width="18" height="44" rx="9" fill="var(--light-blue)" stroke="var(--deep-blue)" stroke-width="2"/><rect x="39" y="22" width="16" height="10" fill="var(--teal)"/><rect x="85" y="22" width="16" height="10" fill="var(--navy)"/></svg>`
+      },
+      {
+        id: `m3`,
+        code: `3.1.3`,
+        title: `Mutasi (Mutations)`,
+        time: `10 mnt`,
+        anchor: `#modul-3`,
+        desc: `Perubahan satu basa DNA (substitusi) yang memicu anemia sel sabit pada gen Hb.`,
+        outcomes: [`Substitusi basa GAG → GTG`, `Glutamat menjadi valin pada HbS`],
+        svg: `<svg viewBox="0 0 140 60" width="120" height="52" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="30" r="18" fill="var(--error-bg)" stroke="var(--error)" stroke-width="2.5"/><path d="M 86 14 C 110 14, 114 46, 86 46 C 98 38, 98 22, 86 14 Z" fill="var(--soft-lavender)" stroke="var(--error)" stroke-width="2.5"/></svg>`
+      },
+      {
+        id: `m4`,
+        code: `3.1.4`,
+        title: `Genom (Genome)`,
+        time: `10 mnt`,
+        anchor: `#modul-4`,
+        desc: `Keseluruhan informasi genetik organisme & teknik sekuensing laser fluoresen.`,
+        outcomes: [`Proyek Genom Manusia`, `Elektroforesis kapiler & detektor optik`],
+        svg: `<svg viewBox="0 0 140 60" width="120" height="52" xmlns="http://www.w3.org/2000/svg"><polyline points="12,46 32,46 42,16 52,46 66,46 76,22 86,46 102,46 112,14 126,46" fill="none" stroke="var(--teal)" stroke-width="2.5"/></svg>`
+      },
+      {
+        id: `m5`,
+        code: `3.1.5`,
+        title: `Kromosom Prokariotik`,
+        time: `7 mnt`,
+        anchor: `#modul-5`,
+        desc: `DNA sirkular telanjang di nukleoid tanpa histon serta keberadaan plasmid.`,
+        outcomes: [`Struktur DNA melingkar tanpa histon`, `Fungsi plasmid pada bakteri`],
+        svg: `<svg viewBox="0 0 140 60" width="120" height="52" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="12" width="100" height="36" rx="18" fill="var(--light-blue)" stroke="var(--navy)" stroke-width="2"/><circle cx="54" cy="30" r="11" fill="none" stroke="var(--deep-blue)" stroke-width="2.5"/><circle cx="96" cy="30" r="6" fill="none" stroke="var(--teal)" stroke-width="2.5"/></svg>`
+      },
+      {
+        id: `m6`,
+        code: `3.1.6`,
+        title: `Kromosom Eukariotik`,
+        time: `10 mnt`,
+        anchor: `#modul-6`,
+        desc: `DNA linear yang berikatan dengan protein histon serta pasangan kromosom homolog.`,
+        outcomes: [`Nukleosom, kromatin & kromatid`, `Perbandingan prokariot vs eukariot`],
+        svg: `<svg viewBox="0 0 140 60" width="120" height="52" xmlns="http://www.w3.org/2000/svg"><rect x="52" y="8" width="14" height="44" rx="7" fill="var(--light-blue)" stroke="var(--deep-blue)" stroke-width="2"/><rect x="74" y="8" width="14" height="44" rx="7" fill="var(--light-blue)" stroke="var(--deep-blue)" stroke-width="2"/><circle cx="70" cy="30" r="6" fill="var(--navy)"/></svg>`
+      },
+      {
+        id: `m7`,
+        code: `3.1.7`,
+        title: `Jumlah Kromosom`,
+        time: `8 mnt`,
+        anchor: `#modul-7`,
+        desc: `Perbedaan sel haploid (n) dan diploid (2n), meiosis reduksi, serta poliploidi 6n.`,
+        outcomes: [`Gamet n=23 vs somatik 2n=46`, `Perhitungan ploidi antarspesies`],
+        svg: `<svg viewBox="0 0 140 60" width="120" height="52" xmlns="http://www.w3.org/2000/svg"><circle cx="38" cy="30" r="16" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/><text x="32" y="34" font-size="11" font-weight="800" fill="var(--navy)">n</text><circle cx="100" cy="30" r="18" fill="var(--light-blue)" stroke="var(--deep-blue)" stroke-width="2"/><text x="90" y="34" font-size="11" font-weight="800" fill="var(--navy)">2n</text></svg>`
+      },
+      {
+        id: `m8`,
+        code: `3.1.8`,
+        title: `Penentuan Jenis Kelamin`,
+        time: `7 mnt`,
+        anchor: `#modul-8`,
+        desc: `Kromosom seks XX dan XY pada pasangan ke-23 serta peran sperma ayah.`,
+        outcomes: [`Autosom 1–22 vs seks ke-23`, `Probabilitas 50:50 XX/XY`],
+        svg: `<svg viewBox="0 0 140 60" width="120" height="52" xmlns="http://www.w3.org/2000/svg"><text x="26" y="37" font-size="18" font-weight="800" fill="var(--deep-blue)">XX</text><text x="86" y="37" font-size="18" font-weight="800" fill="var(--teal-text)">XY</text></svg>`
+      },
+      {
+        id: `m9`,
+        code: `3.1.9`,
+        title: `Kariogram (Karyograms)`,
+        time: `10 mnt`,
+        anchor: `#modul-9`,
+        desc: `Susunan berpasangan kromosom untuk mendeteksi non-disjungsi seperti Trisomi 21.`,
+        outcomes: [`Kariogram vs kariotipe`, `Diagnosis Sindrom Down (47, +21)`],
+        svg: `<svg viewBox="0 0 140 60" width="120" height="52" xmlns="http://www.w3.org/2000/svg"><rect x="34" y="14" width="10" height="32" rx="4" fill="var(--deep-blue)"/><rect x="50" y="14" width="10" height="32" rx="4" fill="var(--deep-blue)"/><rect x="84" y="14" width="10" height="32" rx="4" fill="var(--error)"/><rect x="98" y="14" width="10" height="32" rx="4" fill="var(--error)"/><rect x="112" y="14" width="10" height="32" rx="4" fill="var(--error)"/></svg>`
+      },
+      {
+        id: `m10`,
+        code: `3.1.10`,
+        title: `Keterampilan: Basis Data`,
+        time: `10 mnt`,
+        anchor: `#modul-10`,
+        desc: `Memanfaatkan GenBank® dan BLAST untuk membandingkan gen Cytochrome C.`,
+        outcomes: [`Penjajaran sekuens dengan BLAST`, `Analisis kekerabatan evolusi`],
+        svg: `<svg viewBox="0 0 140 60" width="120" height="52" xmlns="http://www.w3.org/2000/svg"><ellipse cx="70" cy="18" rx="34" ry="8" fill="var(--light-blue)" stroke="var(--deep-blue)" stroke-width="2"/><path d="M 36 18 L 36 42 C 36 47, 104 47, 104 42 L 104 18" fill="none" stroke="var(--deep-blue)" stroke-width="2"/></svg>`
+      }
+    ];
+
+    const FLASHCARDS = [
+      { term: `Gen (Gene)`, mod: `Modul 3.1.1`, def: `Segmen atau panjang DNA yang menyandi polipeptida spesifik dan diwariskan dari induk ke keturunan.` },
+      { term: `Lokus (Locus / Loci)`, mod: `Modul 3.1.1`, def: `Posisi fisik yang spesifik dan tetap dari suatu gen pada kromosom tertentu.` },
+      { term: `Alel (Allele)`, mod: `Modul 3.1.2`, def: `Bentuk-bentuk alternatif dari gen yang sama yang menempati lokus yang sama pada kromosom homolog.` },
+      { term: `SNP (Single Nucleotide Polymorphism)`, mod: `Modul 3.1.2`, def: `Posisi tepat di mana satu basa nukleotida berbeda di antara dua alel dari gen yang sama.` },
+      { term: `Mutasi Substitusi Basa`, mod: `Modul 3.1.3`, def: `Penggantian satu basa nukleotida oleh basa lain pada DNA; contohnya GAG menjadi GTG pada anemia sel sabit.` },
+      { term: `Genom (Genome)`, mod: `Modul 3.1.4`, def: `Keseluruhan informasi genetik lengkap suatu organisme, mencakup gen dan sekuens non-pengkode.` },
+      { term: `Plasmid`, mod: `Modul 3.1.5`, def: `Molekul DNA sirkular kecil tambahan di dalam bakteri yang membawa sedikit gen (misalnya resistensi antibiotik).` },
+      { term: `Kromosom Homolog`, mod: `Modul 3.1.6`, def: `Sepasang kromosom dengan ukuran sama dan lokus gen yang sama (satu maternal, satu paternal), dapat membawa alel berbeda.` },
+      { term: `Haploid (n) & Diploid (2n)`, mod: `Modul 3.1.7`, def: `Haploid memiliki satu set kromosom lengkap (gamet manusia n=23); diploid memiliki dua set lengkap (sel somatik manusia 2n=46).` },
+      { term: `Non-disjungsi & BLAST`, mod: `Modul 3.1.9 & 3.1.10`, def: `Non-disjungsi adalah gagal berpisahnya kromosom saat meiosis (penyebab Trisomi 21); BLAST adalah alat GenBank® untuk menjajarkan sekuens DNA seperti Cytochrome C.` }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `Pernyataan manakah yang paling tepat mengenai hubungan jumlah gen dan kompleksitas organisme?`,
+        opts: [
+          `Semakin kompleks organisme, semakin banyak pula jumlah gennya.`,
+          `Manusia selalu memiliki jumlah gen terbanyak di antara semua hewan.`,
+          `Jumlah gen tidak berkorelasi langsung dengan ukuran atau kompleksitas organisme.`,
+          `Bakteri E. coli memiliki lebih banyak gen dibandingkan kutu air (Daphnia).`
+        ],
+        ans: 2,
+        exp: `Berdasarkan data perbandingan genom, kutu air (~31.000 gen) memiliki lebih banyak gen dibandingkan manusia (~20.000) dan anjing (~19.000).`
+      },
+      {
+        q: `Dua alel dari suatu gen menempati posisi pada kromosom homolog yang disebut...`,
+        opts: [
+          `Sentromer yang berbeda`,
+          `Lokus yang sama`,
+          `Plasmid yang bersebelahan`,
+          `Nukleoid yang identik`
+        ],
+        ans: 1,
+        exp: `Meskipun alel merupakan variasi bentuk suatu gen dengan sedikit perbedaan basa, semuanya selalu menempati lokus (posisi) yang sama pada kromosom.`
+      },
+      {
+        q: `Pada anemia sel sabit, mutasi substitusi basa pada kodon ke-6 gen beta-globin mengubah asam amino yang dihasilkan menjadi...`,
+        opts: [
+          `Valin menjadi Asam Glutamat`,
+          `Asam Glutamat menjadi Valin`,
+          `Glisin menjadi Alanin`,
+          `Lisin menjadi Valin`
+        ],
+        ans: 1,
+        exp: `Mutasi GAG → GTG (mRNA GAG → GUG) menggantikan asam glutamat yang hidrofilik menjadi valin yang hidrofobik pada posisi ke-6.`
+      },
+      {
+        q: `Dalam teknik sekuensing DNA modern, komponen apakah yang berfungsi memisahkan fragmen DNA berdasarkan selisih satu nukleotida?`,
+        opts: [
+          `Elektroforesis kapiler`,
+          `Mikroskop elektron`,
+          `Sentrifugasi gradien`,
+          `Kariogram optik`
+        ],
+        ans: 0,
+        exp: `Mesin elektroforesis kapiler memisahkan fragmen DNA bertanda fluoresen dengan resolusi sangat tinggi hingga membedakan selisih satu basa tunggal.`
+      },
+      {
+        q: `Manakah ciri khas kromosom prokariotik dibandingkan kromosom eukariotik?`,
+        opts: [
+          `Linear dan terlilit rapat pada protein histon`,
+          `Terdiri atas 23 pasang kromosom homolog di nukleus`,
+          `Berbentuk sirkular tunggal dan telanjang tanpa protein histon`,
+          `Selalu mengalami mitosis untuk menghasilkan gamet haploid`
+        ],
+        ans: 2,
+        exp: `Kromosom prokariotik adalah molekul DNA sirkular tunggal di nukleoid yang tidak berikatan dengan protein histon, sering disertai plasmid.`
+      },
+      {
+        q: `Sel tubuh anjing (diploid) memiliki 78 kromosom. Berapakah jumlah kromosom yang terdapat di dalam sel sperma anjing?`,
+        opts: [
+          `156 kromosom`,
+          `78 kromosom`,
+          `39 kromosom`,
+          `23 kromosom`
+        ],
+        ans: 2,
+        exp: `Sel tubuh bersifat diploid (2n = 78), sedangkan gamet (sperma) bersifat haploid (n), sehingga jumlahnya dibagi dua: 78 ÷ 2 = 39 kromosom.`
+      },
+      {
+        q: `Siapakah yang secara genetik menentukan jenis kelamin biologis anak pada manusia, dan mengapa?`,
+        opts: [
+          `Ibu, karena sel telur dapat membawa kromosom X atau Y`,
+          `Ayah, karena separuh spermanya membawa kromosom X dan separuh membawa Y`,
+          `Kedua orang tua secara acak melalui autosom pasangan 1–22`,
+          `Ibu, karena kromosom X lebih panjang dari kromosom Y`
+        ],
+        ans: 1,
+        exp: `Sel telur selalu membawa X. Melalui meiosis, sperma ayah terbagi 50% membawa X dan 50% membawa Y sehingga sperma yang membuahi menentukan XX atau XY.`
+      },
+      {
+        q: `Sindrom Down (Trisomi 21) pada kariogram disebabkan oleh peristiwa...`,
+        opts: [
+          `Substitusi satu basa pada gen Cytochrome C`,
+          `Penambahan plasmid bakteri ke dalam nukleus zigot`,
+          `Non-disjungsi selama meiosis yang menghasilkan gamet dengan kromosom 21 ekstra`,
+          `Penghapusan seluruh kromosom seks pasangan ke-23`
+        ],
+        ans: 2,
+        exp: `Non-disjungsi adalah kegagalan pemisahan kromosom saat meiosis sehingga gamet memiliki satu salinan kromosom ekstra (3 salinan kromosom 21 pada zigot).`
+      }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      { id: `c1`, label: `3.1.1 — Menjelaskan gen sebagai segmen DNA penyandi polipeptida pada lokus spesifik.` },
+      { id: `c2`, label: `3.1.2 — Membedakan alel, homozigot, heterozigot, dan perbedaan basa tunggal (SNP).` },
+      { id: `c3`, label: `3.1.3 — Menjelaskan mutasi substitusi pada anemia sel sabit (GAG → GTG, Glu → Val).` },
+      { id: `c4`, label: `3.1.4 — Menguraikan peran HGP dan mekanisme sekuensing fluoresen & elektroforesis kapiler.` },
+      { id: `c5`, label: `3.1.5 — Mengidentifikasi ciri DNA sirkular telanjang dan plasmid pada prokariotik.` },
+      { id: `c6`, label: `3.1.6 — Membandingkan kromosom eukariotik (DNA linear + histon) & pasangan homolog.` },
+      { id: `c7`, label: `3.1.7 — Menghitung jumlah kromosom haploid (n) dari diploid (2n) dan memahami meiosis.` },
+      { id: `c8`, label: `3.1.8 — Menjelaskan penentuan jenis kelamin XX/XY dan perbedaan dengan autosom 1–22.` },
+      { id: `c9`, label: `3.1.9 — Membaca kariogram manusia dan mendiagnosis Trisomi 21 akibat non-disjungsi.` },
+      { id: `c10`, label: `3.1.10 — Menggunakan GenBank® / BLAST untuk membandingkan sekuens gen Cytochrome C.` }
+    ];
+
+    const BLAST_DATA = {
+      chimp: {
+        name: `Pan troglodytes (Simpanse)`,
+        seq: `ATGGGTGATGTTGAGAAAGGCAAG`,
+        note: `0 perbedaan dari 24 basa pada segmen uji ini — menunjukkan hubungan evolusioner yang sangat dekat dengan manusia.`
+      },
+      mouse: {
+        name: `Mus musculus (Tikus)`,
+        seq: `ATGGGTGATGTCGAGAAGGGCAAA`,
+        note: `2 perbedaan SNP (basa ke-12 C, basa ke-24 A) — memiliki leluhur bersama yang lebih jauh dibandingkan simpanse.`
+      },
+      chicken: {
+        name: `Gallus gallus (Ayam)`,
+        seq: `ATGGGCGATGTTGAGAAGGGCAAA`,
+        note: `2–3 substitusi basa sinonim/non-sinonim yang mencerminkan divergensi vertebrata non-mamalia.`
+      },
+      yeast: {
+        name: `Saccharomyces cerevisiae (Ragi)`,
+        seq: `ATGACTGAATTCAAGACCGGTAAG`,
+        note: `Banyak perbedaan basa karena ragi merupakan fungi uniseluler yang bercabang jauh lebih awal secara evolusioner.`
+      }
+    };
+    const HUMAN_CYTC = `ATGGGTGATGTTGAGAAAGGCAAG`;
+
+    let appState = {
+      completedModules: [],
+      checklistDone: [],
+      flashcardIndex: 0,
+      flashcardFlipped: false,
+      quizIndex: 0,
+      quizScore: 0,
+      quizAnswered: {}
+    };
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Silent safeguard if host limit is hit
+        }
+      }
+    }
+
+    function renderOverviewGrid() {
+      const grid = document.getElementById(`module-overview-grid`);
+      if (!grid) return;
+      grid.innerHTML = MODULE_OVERVIEW.map(mod => {
+        const isDone = appState.completedModules.includes(mod.id);
+        return `
+          <article class="module-card ${isDone ? `is-done` : ``}" data-card-id="${mod.id}">
+            <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+              <div class="module-card-top">
+                <span class="module-badge">${mod.code}</span>
+                <span class="time-chip">
+                  <i data-lucide="clock" style="width:14px;height:14px;" aria-hidden="true"></i>
+                  <span>${mod.time}</span>
+                </span>
+              </div>
+              <div class="module-mini-art" aria-hidden="true">${mod.svg}</div>
+              <h3 style="font-size: 1.08rem; color: var(--navy);">${mod.title}</h3>
+              <p style="font-size: 0.89rem; color: var(--on-surface-variant);">${mod.desc}</p>
+              <ul class="module-outcomes">
+                ${mod.outcomes.map(o => `<li>${o}</li>`).join(``)}
+              </ul>
+            </div>
+            <div class="module-card-actions">
+              <a href="${mod.anchor}" class="btn btn-primary btn-sm">Pelajari →</a>
+              <button type="button" class="done-toggle" data-overview-toggle="${mod.id}" aria-pressed="${isDone ? `true` : `false`}" onclick="toggleModuleDone('${mod.id}')">
+                <i data-lucide="check-circle-2" style="width:16px;height:16px;" aria-hidden="true"></i>
+                <span>${isDone ? `Selesai` : `Tandai`}</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join(``);
+      refreshIcons();
+    }
+
+    function syncProgressUI() {
+      const count = appState.completedModules.length;
+      const pct = Math.round((count / 10) * 100);
+
+      const textEl = document.getElementById(`header-progress-text`);
+      if (textEl) textEl.textContent = `Progres Bab: ${count} / 10 Modul`;
+
+      const fillEl = document.getElementById(`header-progress-fill`);
+      if (fillEl) fillEl.style.width = `${pct}%`;
+
+      const wrapEl = document.getElementById(`header-progress-bar-wrap`);
+      if (wrapEl) wrapEl.setAttribute(`aria-valuenow`, String(count));
+
+      const ovEl = document.getElementById(`overview-counter`);
+      if (ovEl) ovEl.textContent = `${count} / 10 selesai`;
+
+      document.querySelectorAll(`[data-module-toggle]`).forEach(btn => {
+        const id = btn.getAttribute(`data-module-toggle`);
+        const done = appState.completedModules.includes(id);
+        btn.setAttribute(`aria-pressed`, done ? `true` : `false`);
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = done ? `Modul Selesai` : `Tandai Selesai`;
+      });
+
+      renderOverviewGrid();
+    }
+
+    function toggleModuleDone(modId) {
+      const idx = appState.completedModules.indexOf(modId);
+      if (idx === -1) {
+        appState.completedModules.push(modId);
+      } else {
+        appState.completedModules.splice(idx, 1);
+      }
+      syncProgressUI();
+      persistState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Konfirmasi Reset?`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset`;
+      appState = {
+        completedModules: [],
+        checklistDone: [],
+        flashcardIndex: 0,
+        flashcardFlipped: false,
+        quizIndex: 0,
+        quizScore: 0,
+        quizAnswered: {}
+      };
+      syncProgressUI();
+      renderChecklist();
+      renderFlashcard();
+      renderQuizQuestion();
+      persistState();
+    }
+
+    /* Chart.js Gene Count Comparison */
+    function initGeneChart() {
+      const canvas = document.getElementById(`geneCountChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const navy = getCssToken(`--navy`);
+      const deepBlue = getCssToken(`--deep-blue`);
+      const teal = getCssToken(`--teal`);
+      const muted = getCssToken(`--outline`);
+      const gridColor = getCssToken(`--outline-variant`);
+
+      new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: [`Kutu air (Daphnia)`, `Manusia`, `Anjing`, `Bakteri E. coli`],
+          datasets: [{
+            label: `Perkiraan Jumlah Gen`,
+            data: [31000, 20000, 19000, 4300],
+            backgroundColor: [teal, deepBlue, navy, muted],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: `y`,
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.parsed.x.toLocaleString(`id-ID`)} gen`
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              grid: { color: gridColor },
+              ticks: { color: navy }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: navy, font: { weight: `600` } }
+            }
+          }
+        }
+      });
+    }
+
+    /* 3.1.3 Sickle Cell Lab */
+    function setSickleMode(mode) {
+      const btnNorm = document.getElementById(`btn-hb-normal`);
+      const btnSick = document.getElementById(`btn-hb-sickle`);
+      const seqBox = document.getElementById(`hb-seq-display`);
+      const detBox = document.getElementById(`hb-details`);
+      const rbcSvg = document.getElementById(`rbc-svg`);
+      const capEl = document.getElementById(`hb-caption`);
+
+      if (!seqBox || !detBox || !rbcSvg) return;
+
+      if (btnNorm) btnNorm.classList.toggle(`active`, mode === `normal`);
+      if (btnSick) btnSick.classList.toggle(`active`, mode === `sickle`);
+
+      if (mode === `normal`) {
+        seqBox.innerHTML = `DNA Pengkode: 5' ... CCT <span class="base-highlight base-normal">GAG</span> GAG ... 3'<br>mRNA Kodon 6: 5' ... CCU <span class="base-highlight base-normal">GAG</span> GAG ... 3'`;
+        detBox.innerHTML = `
+          <div><strong>Asam Amino ke-6:</strong> Asam Glutamat (Hidrofilik)</div>
+          <div><strong>Bentuk Haemoglobin:</strong> Bulat larut bebas (Hb<sup>A</sup>)</div>
+          <div><strong>Sel Darah Merah:</strong> Bikonkaf lentur, mengalir lancar di kapiler</div>
+        `;
+        rbcSvg.innerHTML = `
+          <circle cx="90" cy="60" r="42" fill="var(--error-bg)" stroke="var(--error)" stroke-width="3"/>
+          <circle cx="90" cy="60" r="18" fill="var(--surface)" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <text x="54" y="114" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="var(--navy)">Eritrosit Normal</text>
+        `;
+        if (capEl) capEl.textContent = `Pada alel normal HbA, asam glutamat bersifat polar sehingga molekul haemoglobin tidak saling menggumpal.`;
+      } else {
+        seqBox.innerHTML = `DNA Pengkode: 5' ... CCT <span class="base-highlight base-mutated">GTG</span> GAG ... 3'<br>mRNA Kodon 6: 5' ... CCU <span class="base-highlight base-mutated">GUG</span> GAG ... 3'`;
+        detBox.innerHTML = `
+          <div><strong>Asam Amino ke-6:</strong> <span style="color:var(--error);font-weight:700;">Valin (Hidrofobik)</span></div>
+          <div><strong>Bentuk Haemoglobin:</strong> Membentuk serat kaku saat O<sub>2</sub> rendah (Hb<sup>S</sup>)</div>
+          <div><strong>Sel Darah Merah:</strong> Melengkung seperti sabit, mudah menyumbat pembuluh darah</div>
+        `;
+        rbcSvg.innerHTML = `
+          <path d="M 60 18 C 122 18, 134 102, 58 102 C 88 86, 90 36, 60 18 Z" fill="var(--error-bg)" stroke="var(--error)" stroke-width="3"/>
+          <text x="48" y="115" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="var(--error)">Sel Sabit (HbS)</text>
+        `;
+        if (capEl) capEl.textContent = `Substitusi basa tunggal A → T mengubah GAG menjadi GTG (mRNA GUG), mengganti asam glutamat menjadi valin.`;
+      }
+    }
+
+    /* 3.1.4 DNA Sequencer Walkthrough */
+    const SEQ_STEPS = [
+      {
+        title: `Tahap 1: Pemotongan Genom Menjadi Fragmen`,
+        desc: `Genom berukuran besar dipecah menjadi potongan DNA yang lebih kecil dan terkelola untuk disekuensing satu per satu.`,
+        svg: `
+          <rect x="20" y="34" width="320" height="16" rx="8" fill="var(--light-blue)" stroke="var(--deep-blue)" stroke-width="2"/>
+          <line x1="110" y1="26" x2="110" y2="58" stroke="var(--error)" stroke-width="2" stroke-dasharray="3 2"/>
+          <line x1="220" y1="26" x2="220" y2="58" stroke="var(--error)" stroke-width="2" stroke-dasharray="3 2"/>
+          <rect x="24" y="84" width="80" height="14" rx="5" fill="var(--teal)"/>
+          <rect x="120" y="84" width="90" height="14" rx="5" fill="var(--deep-blue)"/>
+          <rect x="226" y="84" width="108" height="14" rx="5" fill="var(--navy)"/>
+          <text x="90" y="126" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="var(--navy)">Fragmen DNA Terpisah</text>
+        `
+      },
+      {
+        title: `Tahap 2: Pembuatan Salinan Untai Tunggal`,
+        desc: `Setiap fragmen dipisahkan menjadi salinan untai tunggal sebagai cetakan pemasangan nukleotida.`,
+        svg: `
+          <rect x="40" y="36" width="280" height="10" rx="4" fill="var(--deep-blue)"/>
+          <text x="52" y="26" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--navy)">3' — A T G C C T A A G — 5'</text>
+          <path d="M 180 54 L 180 78" stroke="var(--teal-text)" stroke-width="2"/>
+          <polygon points="175,78 180,86 185,78" fill="var(--teal-text)"/>
+          <rect x="40" y="94" width="280" height="10" rx="4" fill="var(--teal)"/>
+          <text x="52" y="124" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="var(--teal-text)">Cetakan Untai Tunggal Siap Dilabeli</text>
+        `
+      },
+      {
+        title: `Tahap 3: Pelabelan Penanda Fluoresen (A, C, G, T)`,
+        desc: `Keempat jenis nukleotida diberi tag fluoresen warna berbeda untuk identifikasi optik.`,
+        svg: `
+          <circle cx="66" cy="56" r="22" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2.5"/>
+          <text x="61" y="61" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="var(--navy)">A</text>
+          <circle cx="142" cy="56" r="22" fill="var(--light-blue)" stroke="var(--deep-blue)" stroke-width="2.5"/>
+          <text x="137" y="61" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="var(--navy)">C</text>
+          <circle cx="218" cy="56" r="22" fill="var(--soft-lavender)" stroke="var(--lavender-text)" stroke-width="2.5"/>
+          <text x="213" y="61" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="var(--lavender-text)">G</text>
+          <circle cx="294" cy="56" r="22" fill="var(--error-bg)" stroke="var(--error)" stroke-width="2.5"/>
+          <text x="289" y="61" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="var(--error)">T</text>
+          <text x="60" y="110" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface-variant)">Setiap basa memiliki warna fluoresen unik</text>
+        `
+      },
+      {
+        title: `Tahap 4: Pemisahan via Elektroforesis Kapiler`,
+        desc: `Sampel dipisahkan menurut panjang fragmen dalam tabung kapiler dengan resolusi 1 nukleotida.`,
+        svg: `
+          <rect x="28" y="34" width="304" height="58" rx="8" fill="var(--background)" stroke="var(--outline)"/>
+          <rect x="46" y="46" width="12" height="34" rx="4" fill="var(--teal)"/>
+          <rect x="82" y="46" width="12" height="34" rx="4" fill="var(--deep-blue)"/>
+          <rect x="122" y="46" width="12" height="34" rx="4" fill="var(--lavender-text)"/>
+          <rect x="166" y="46" width="12" height="34" rx="4" fill="var(--error)"/>
+          <rect x="218" y="46" width="12" height="34" rx="4" fill="var(--teal)"/>
+          <text x="36" y="116" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="var(--navy)">Fragmen terpendek bergerak paling cepat →</text>
+        `
+      },
+      {
+        title: `Tahap 5: Eksitasi Laser &amp; Detektor Optik`,
+        desc: `Sinar laser memicu pendaran warna dan komputer membaca puncak kromatogram menjadi urutan basa DNA.`,
+        svg: `
+          <line x1="180" y1="6" x2="180" y2="54" stroke="var(--error)" stroke-width="2.5" stroke-dasharray="3 2"/>
+          <polyline points="20,106 46,106 58,56 70,106 96,106 108,62 120,106 150,106 164,46 178,106 212,106 226,58 240,106 280,106 294,68 308,106 340,106" fill="none" stroke="var(--teal)" stroke-width="2.5"/>
+          <text x="53" y="46" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--navy)">A</text>
+          <text x="103" y="52" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--deep-blue)">C</text>
+          <text x="159" y="38" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--lavender-text)">G</text>
+          <text x="221" y="48" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--teal-text)">A</text>
+          <text x="289" y="58" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--error)">T</text>
+          <text x="90" y="132" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="var(--navy)">Pembacaan Komputer: A - C - G - A - T</text>
+        `
+      }
+    ];
+
+    function setSeqStep(idx) {
+      const step = SEQ_STEPS[idx];
+      if (!step) return;
+      document.querySelectorAll(`[data-seq-step]`).forEach(btn => {
+        btn.classList.toggle(`active`, Number(btn.getAttribute(`data-seq-step`)) === idx);
+      });
+      const titleEl = document.getElementById(`seq-viz-title`);
+      const svgEl = document.getElementById(`seq-svg`);
+      const descEl = document.getElementById(`seq-viz-desc`);
+      if (titleEl) titleEl.innerHTML = step.title;
+      if (svgEl) svgEl.innerHTML = step.svg;
+      if (descEl) descEl.textContent = step.desc;
+    }
+
+    /* 3.1.7 Ploidy Calculator (dedicated handlers) */
+    function renderPloidyValues(diploidVal, customNote) {
+      const nValEl = document.getElementById(`ploidy-n-val`);
+      const n2ValEl = document.getElementById(`ploidy-2n-val`);
+      const noteEl = document.getElementById(`ploidy-note`);
+      if (!nValEl || !n2ValEl || !noteEl) return;
+
+      const parsed = Math.max(2, Math.round(Number(diploidVal) || 46));
+      const haploid = parsed % 2 === 0 ? parsed / 2 : (parsed / 2).toFixed(1);
+      nValEl.textContent = String(haploid);
+      n2ValEl.textContent = String(parsed);
+      noteEl.textContent = customNote || `Gamet haploid (n = ${haploid}) melebur saat fertilisasi membentuk zigot diploid viabel (2n = ${parsed}).`;
+    }
+
+    function selectSpeciesPloidy(val) {
+      const inputEl = document.getElementById(`diploid-input`);
+      if (inputEl) inputEl.value = val;
+      if (val === `42`) {
+        renderPloidyValues(42, `Gandum roti (Triticum aestivum) bersifat heksaploid (6n = 42), sehingga gametnya memiliki 3n = 21 kromosom.`);
+      } else {
+        renderPloidyValues(val);
+      }
+    }
+
+    function updateCustomDiploid(val) {
+      renderPloidyValues(val);
+    }
+
+    /* 3.1.8 Sex Determination Simulator */
+    let xxTotal = 0;
+    let xyTotal = 0;
+
+    function simulateFertilization(trials) {
+      let lastOutcome = `XX`;
+      for (let i = 0; i < trials; i++) {
+        if (Math.random() < 0.5) {
+          xxTotal++;
+          lastOutcome = `XX`;
+        } else {
+          xyTotal++;
+          lastOutcome = `XY`;
+        }
+      }
+      const xxEl = document.getElementById(`sex-xx-count`);
+      const xyEl = document.getElementById(`sex-xy-count`);
+      const txtEl = document.getElementById(`sex-result-text`);
+      if (xxEl) xxEl.textContent = String(xxTotal);
+      if (xyEl) xyEl.textContent = String(xyTotal);
+      if (txtEl) {
+        const total = xxTotal + xyTotal;
+        const pctXX = Math.round((xxTotal / total) * 100);
+        const pctXY = 100 - pctXX;
+        if (trials === 1) {
+          txtEl.innerHTML = `Sel telur (<strong>X</strong>) dibuahi oleh sperma pembawa <strong>${lastOutcome === `XX` ? `X` : `Y`}</strong> → zigot <strong>${lastOutcome}</strong> (${lastOutcome === `XX` ? `Perempuan` : `Laki-laki`}). Rasio saat ini: ${pctXX}% XX vs ${pctXY}% XY.`;
+        } else {
+          txtEl.innerHTML = `Setelah ${total} simulasi fertilisasi: <strong>${xxTotal} anak perempuan (XX, ${pctXX}%)</strong> dan <strong>${xyTotal} anak laki-laki (XY, ${pctXY}%)</strong>, mendekati rasio teoretis 1:1.`;
+        }
+      }
+    }
+
+    function resetSexSim() {
+      xxTotal = 0;
+      xyTotal = 0;
+      const xxEl = document.getElementById(`sex-xx-count`);
+      const xyEl = document.getElementById(`sex-xy-count`);
+      const txtEl = document.getElementById(`sex-result-text`);
+      if (xxEl) xxEl.textContent = `0`;
+      if (xyEl) xyEl.textContent = `0`;
+      if (txtEl) txtEl.textContent = `Hitungan simulasi diulang. Klik tombol simulasi untuk menguji peluang 50:50 dari sperma X dan Y.`;
+    }
+
+    /* 3.1.9 Karyogram Inspector */
+    function setKaryoProfile(profile) {
+      const grid = document.getElementById(`karyo-grid`);
+      const titleEl = document.getElementById(`karyo-diag-title`);
+      const descEl = document.getElementById(`karyo-diag-desc`);
+      if (!grid) return;
+
+      const btnXX = document.getElementById(`btn-karyo-xx`);
+      const btnXY = document.getElementById(`btn-karyo-xy`);
+      const btnT21 = document.getElementById(`btn-karyo-t21`);
+      if (btnXX) btnXX.classList.toggle(`active`, profile === `xx`);
+      if (btnXY) btnXY.classList.toggle(`active`, profile === `xy`);
+      if (btnT21) btnT21.classList.toggle(`active`, profile === `t21`);
+
+      let html = ``;
+      for (let i = 1; i <= 22; i++) {
+        const h = Math.max(14, Math.round(42 - i * 1.15));
+        const isTrisomy21 = profile === `t21` && i === 21;
+        html += `
+          <div class="karyo-pair ${isTrisomy21 ? `highlight-trisomy` : ``}">
+            <div class="karyo-bars">
+              <div class="chrom-bar" style="height:${h}px;"></div>
+              <div class="chrom-bar" style="height:${h}px;"></div>
+              ${isTrisomy21 ? `<div class="chrom-bar extra-bar" style="height:${h}px;"></div>` : ``}
+            </div>
+            <span class="karyo-num">Pas. ${i}</span>
+          </div>
+        `;
+      }
+      const hasY = profile === `xy` || profile === `t21`;
+      html += `
+        <div class="karyo-pair highlight-sex">
+          <div class="karyo-bars">
+            <div class="chrom-bar" style="height:28px;"></div>
+            <div class="chrom-bar ${hasY ? `y-bar` : ``}" style="height:${hasY ? `13` : `28`}px;"></div>
+          </div>
+          <span class="karyo-num">${hasY ? `XY (23)` : `XX (23)`}</span>
+        </div>
+      `;
+      grid.innerHTML = html;
+
+      if (titleEl && descEl) {
+        if (profile === `xx`) {
+          titleEl.textContent = `Analisis Kariogram: Normal Wanita (46, XX)`;
+          descEl.textContent = `22 pasang autosom berjumlah tepat dua salinan per pasang, dan pasangan ke-23 adalah XX.`;
+        } else if (profile === `xy`) {
+          titleEl.textContent = `Analisis Kariogram: Normal Pria (46, XY)`;
+          descEl.textContent = `22 pasang autosom normal, dan pasangan ke-23 terdiri atas satu kromosom X besar dan satu kromosom Y kecil.`;
+        } else {
+          titleEl.textContent = `Diagnosis Kariogram: Trisomi 21 / Sindrom Down (47, XY, +21)`;
+          descEl.textContent = `Terdapat tiga salinan kromosom pada pasangan ke-21 akibat non-disjungsi saat meiosis, sehingga total kromosom sel tubuh menjadi 47.`;
+        }
+      }
+    }
+
+    /* 3.1.10 BLAST Cytochrome C Alignment */
+    function updateBlastComparison(speciesKey) {
+      const data = BLAST_DATA[speciesKey];
+      const viewEl = document.getElementById(`blast-alignment-view`);
+      const pctEl = document.getElementById(`blast-identity-pct`);
+      const diffEl = document.getElementById(`blast-diff-count`);
+      const capEl = document.getElementById(`blast-caption`);
+      if (!data || !viewEl) return;
+
+      let matches = 0;
+      let alignedSp = ``;
+      for (let i = 0; i < HUMAN_CYTC.length; i++) {
+        const refB = HUMAN_CYTC[i];
+        const spB = data.seq[i];
+        if (refB === spB) {
+          matches++;
+          alignedSp += `<span>${spB}</span>`;
+        } else {
+          alignedSp += `<span class="base-highlight base-mutated" style="padding:0 2px;">${spB}</span>`;
+        }
+      }
+      const diffs = HUMAN_CYTC.length - matches;
+      const pct = Math.round((matches / HUMAN_CYTC.length) * 100);
+
+      viewEl.innerHTML = `
+        <div style="margin-bottom:4px;"><strong>Manusia:</strong> ${HUMAN_CYTC}</div>
+        <div><strong>Pembanding:</strong> ${alignedSp}</div>
+      `;
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (diffEl) diffEl.textContent = `${diffs} / ${HUMAN_CYTC.length}`;
+      if (capEl) capEl.textContent = `${data.name}: ${data.note}`;
+    }
+
+    /* Flashcards */
+    function renderFlashcard() {
+      const card = FLASHCARDS[appState.flashcardIndex] || FLASHCARDS[0];
+      const cardBtn = document.getElementById(`flashcard-btn`);
+      const labelEl = document.getElementById(`fc-side-label`);
+      const mainEl = document.getElementById(`fc-main-text`);
+      const hintEl = document.getElementById(`fc-sub-hint`);
+      const countEl = document.getElementById(`flashcard-counter`);
+
+      if (countEl) countEl.textContent = `Kartu ${appState.flashcardIndex + 1} / ${FLASHCARDS.length}`;
+      if (cardBtn) cardBtn.classList.toggle(`is-flipped`, appState.flashcardFlipped);
+
+      if (appState.flashcardFlipped) {
+        if (labelEl) labelEl.textContent = `DEFINISI ILMIAH`;
+        if (mainEl) mainEl.textContent = card.def;
+        if (mainEl) mainEl.style.fontSize = `1.08rem`;
+        if (hintEl) hintEl.textContent = `${card.mod} — Klik untuk kembali ke istilah`;
+      } else {
+        if (labelEl) labelEl.textContent = `ISTILAH (KLIK UNTUK MEMBALIK)`;
+        if (mainEl) mainEl.textContent = card.term;
+        if (mainEl) mainEl.style.fontSize = `1.45rem`;
+        if (hintEl) hintEl.textContent = `${card.mod} — Klik untuk melihat definisi ilmiah`;
+      }
+    }
+
+    function flipFlashcard() {
+      appState.flashcardFlipped = !appState.flashcardFlipped;
+      renderFlashcard();
+      persistState();
+    }
+
+    function nextFlashcard() {
+      appState.flashcardIndex = (appState.flashcardIndex + 1) % FLASHCARDS.length;
+      appState.flashcardFlipped = false;
+      renderFlashcard();
+      persistState();
+    }
+
+    function prevFlashcard() {
+      appState.flashcardIndex = (appState.flashcardIndex - 1 + FLASHCARDS.length) % FLASHCARDS.length;
+      appState.flashcardFlipped = false;
+      renderFlashcard();
+      persistState();
+    }
+
+    /* Quiz */
+    function renderQuizQuestion() {
+      const qObj = QUIZ_QUESTIONS[appState.quizIndex] || QUIZ_QUESTIONS[0];
+      const numEl = document.getElementById(`quiz-q-num`);
+      const textEl = document.getElementById(`quiz-q-text`);
+      const optsEl = document.getElementById(`quiz-options`);
+      const fbEl = document.getElementById(`quiz-feedback`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+      const scoreEl = document.getElementById(`quiz-score-badge`);
+
+      if (scoreEl) scoreEl.textContent = `Skor: ${appState.quizScore} / ${QUIZ_QUESTIONS.length}`;
+      if (numEl) numEl.textContent = `Pertanyaan ${appState.quizIndex + 1} dari ${QUIZ_QUESTIONS.length}`;
+      if (textEl) textEl.textContent = qObj.q;
+
+      const chosen = appState.quizAnswered[appState.quizIndex];
+      const hasAnswered = typeof chosen === `number`;
+
+      if (optsEl) {
+        optsEl.innerHTML = qObj.opts.map((opt, idx) => {
+          let cls = `quiz-opt`;
+          if (hasAnswered) {
+            if (idx === qObj.ans) cls += ` correct`;
+            else if (idx === chosen) cls += ` wrong`;
+          }
+          return `<button type="button" class="${cls}" ${hasAnswered ? `disabled` : ``} onclick="answerQuiz(${idx})">${opt}</button>`;
+        }).join(``);
+      }
+
+      if (fbEl) {
+        if (hasAnswered) {
+          const isOk = chosen === qObj.ans;
+          fbEl.className = `quiz-feedback show ${isOk ? `ok` : `bad`}`;
+          fbEl.innerHTML = `<strong>${isOk ? `Benar!` : `Kurang tepat.`}</strong> ${qObj.exp}`;
+        } else {
+          fbEl.className = `quiz-feedback`;
+          fbEl.textContent = ``;
+        }
+      }
+
+      if (nextBtn) {
+        nextBtn.disabled = !hasAnswered || appState.quizIndex >= QUIZ_QUESTIONS.length - 1;
+        const span = nextBtn.querySelector(`span`);
+        if (span) {
+          span.textContent = appState.quizIndex >= QUIZ_QUESTIONS.length - 1 ? `Selesai` : `Pertanyaan Berikutnya`;
+        }
+      }
+    }
+
+    function answerQuiz(optIdx) {
+      if (typeof appState.quizAnswered[appState.quizIndex] === `number`) return;
+      appState.quizAnswered[appState.quizIndex] = optIdx;
+      const qObj = QUIZ_QUESTIONS[appState.quizIndex];
+      if (optIdx === qObj.ans) {
+        appState.quizScore += 1;
+      }
+      renderQuizQuestion();
+      persistState();
+    }
+
+    function nextQuizQuestion() {
+      if (appState.quizIndex < QUIZ_QUESTIONS.length - 1) {
+        appState.quizIndex += 1;
+        renderQuizQuestion();
+        persistState();
+      }
+    }
+
+    function restartQuiz() {
+      appState.quizIndex = 0;
+      appState.quizScore = 0;
+      appState.quizAnswered = {};
+      renderQuizQuestion();
+      persistState();
+    }
+
+    /* Revision Checklist */
+    function renderChecklist() {
+      const container = document.getElementById(`revision-checklist`);
+      const counter = document.getElementById(`checklist-counter`);
+      if (!container) return;
+
+      container.innerHTML = CHECKLIST_ITEMS.map(item => {
+        const checked = appState.checklistDone.includes(item.id);
+        return `
+          <label class="check-item ${checked ? `checked` : ``}">
+            <input type="checkbox" ${checked ? `checked` : ``} onchange="toggleChecklistItem('${item.id}')">
+            <span>${item.label}</span>
+          </label>
+        `;
+      }).join(``);
+
+      if (counter) counter.textContent = `${appState.checklistDone.length} / ${CHECKLIST_ITEMS.length} tercapai`;
+    }
+
+    function toggleChecklistItem(itemId) {
+      const idx = appState.checklistDone.indexOf(itemId);
+      if (idx === -1) appState.checklistDone.push(itemId);
+      else appState.checklistDone.splice(idx, 1);
+      renderChecklist();
+      persistState();
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.completedModules)) appState.completedModules = saved.completedModules;
+            if (Array.isArray(saved.checklistDone)) appState.checklistDone = saved.checklistDone;
+            if (typeof saved.flashcardIndex === `number`) appState.flashcardIndex = saved.flashcardIndex;
+            if (typeof saved.flashcardFlipped === `boolean`) appState.flashcardFlipped = saved.flashcardFlipped;
+            if (typeof saved.quizIndex === `number`) appState.quizIndex = saved.quizIndex;
+            if (typeof saved.quizScore === `number`) appState.quizScore = saved.quizScore;
+            if (saved.quizAnswered && typeof saved.quizAnswered === `object`) appState.quizAnswered = saved.quizAnswered;
+          }
+        } catch (err) {
+          // Fall back cleanly to initial state
+        }
+      }
+
+      syncProgressUI();
+      initGeneChart();
+      setSickleMode(`normal`);
+      setSeqStep(0);
+      renderPloidyValues(46);
+      setKaryoProfile(`xx`);
+      updateBlastComparison(`chimp`);
+      renderFlashcard();
+      renderQuizQuestion();
+      renderChecklist();
+      refreshIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
