@@ -1,0 +1,2935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>IB Biology HL — Topic 3.1: Genes &amp; Chromosomes Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Requested Palette */
+      --navy: #142B4A;
+      --deep-blue: #1E4E79;
+      --teal: #20A89E;
+      --teal-accessible: #157A72;
+      --light-blue: #EAF4FA;
+      --lavender: #F0EDFA;
+      --bg-page: #F8FAFC;
+      --white: #FFFFFF;
+      --main-text: #263445;
+      --muted-text: #4F6073;
+      --lavender-ink: #3E2F75;
+
+      /* Semantic & Surface Tokens */
+      --background: var(--bg-page);
+      --surface: var(--white);
+      --surface-container-low: var(--light-blue);
+      --surface-container: var(--lavender);
+      --surface-container-high: #DCECF6;
+      --on-surface: var(--navy);
+      --on-surface-variant: var(--muted-text);
+
+      --outline: #8FA4B8;
+      --outline-variant: #DCE5EE;
+
+      --primary: var(--deep-blue);
+      --primary-hover: var(--navy);
+      --on-primary: var(--white);
+      --primary-container: var(--light-blue);
+      --on-primary-container: var(--navy);
+
+      --positive: #237A4B;
+      --positive-bg: #E7F5ED;
+      --warning: #9C5A08;
+      --warning-bg: #FDF3E3;
+      --error: #B3261E;
+      --error-bg: #FCECEB;
+      --on-error: var(--white);
+      --focus: var(--teal);
+
+      /* Data Series */
+      --data-1: var(--teal);
+      --data-2: var(--deep-blue);
+      --data-3: var(--navy);
+      --data-4: var(--lavender-ink);
+      --data-context: #C5D3E0;
+
+      /* Typography */
+      --font-headline: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --display-size: clamp(2rem, 1.35rem + 2.5vw, 3.125rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.2vw, 2rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.325rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: 0.78rem;
+
+      /* Shape & Elevation */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.95rem;
+      --rounded-full: 9999px;
+      --top-bar: 6px solid var(--teal);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 2px 6px rgba(20, 43, 74, 0.04), 0 10px 24px rgba(20, 43, 74, 0.06);
+      --card-lift-hover: 0 4px 12px rgba(20, 43, 74, 0.08), 0 14px 32px rgba(20, 43, 74, 0.10);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--main-text);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--navy);
+      margin: 0;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    p { margin: 0; max-width: 68ch; }
+    ul, ol { margin: 0; padding-left: 1.25rem; }
+    li + li { margin-top: var(--space-xs); }
+    strong { color: var(--navy); font-weight: 600; }
+    code, .mono { font-family: var(--font-mono); }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-inline: var(--space-lg);
+    }
+    .container * { min-width: 0; }
+
+    /* Top Accent Bar (Vitals Signature) */
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .site-header {
+      background: var(--white);
+      border-bottom: var(--card-border);
+      padding-block: var(--space-md);
+    }
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded);
+      background: var(--navy);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--navy);
+      letter-spacing: -0.015em;
+    }
+    .brand-subtitle {
+      font-size: var(--label-size);
+      color: var(--teal-accessible);
+      font-weight: 600;
+      font-family: var(--font-label);
+    }
+
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--main-text);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      background: var(--light-blue);
+      color: var(--navy);
+    }
+
+    /* Chapter Progress Strip */
+    .progress-strip {
+      background: var(--white);
+      border-bottom: var(--card-border);
+      padding-block: var(--space-sm);
+    }
+    .progress-strip-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .progress-meter-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex: 1 1 320px;
+    }
+    .progress-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      background: var(--light-blue);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--teal);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .progress-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background: var(--light-blue);
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-pill.lavender {
+      background: var(--lavender);
+      color: var(--lavender-ink);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.625rem 1.25rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--deep-blue);
+      color: var(--white);
+    }
+    .btn-primary:hover {
+      background: var(--navy);
+      box-shadow: var(--card-lift);
+    }
+    .btn-teal {
+      background: var(--teal);
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .btn-teal:hover {
+      background: var(--light-blue);
+      border-color: var(--teal);
+    }
+    .btn-outline {
+      background: var(--white);
+      color: var(--deep-blue);
+      border-color: var(--outline);
+    }
+    .btn-outline:hover {
+      background: var(--light-blue);
+      border-color: var(--deep-blue);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.8125rem;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      padding-block: var(--space-2xl) var(--space-xl);
+      background: var(--white);
+      border-bottom: var(--card-border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal-accessible);
+      margin-bottom: var(--space-sm);
+    }
+    .hero-title {
+      font-size: var(--display-size);
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: var(--space-md);
+    }
+    .hero-lede {
+      font-size: 1.125rem;
+      color: var(--muted-text);
+      margin-bottom: var(--space-lg);
+      max-width: 58ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+    .objectives-box {
+      background: var(--light-blue);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--teal);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .objectives-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: var(--space-sm);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .objectives-list {
+      font-size: 0.925rem;
+      color: var(--main-text);
+    }
+
+    .hero-visual-card {
+      background: var(--bg-page);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .diagram-caption {
+      font-size: 0.85rem;
+      color: var(--muted-text);
+      margin-top: var(--space-sm);
+      line-height: 1.5;
+    }
+
+    /* Section Structure */
+    .section {
+      padding-block: var(--space-2xl);
+    }
+    .section-header {
+      margin-bottom: var(--space-xl);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: var(--space-xs);
+    }
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--muted-text);
+      max-width: 64ch;
+    }
+
+    /* 10 Learning Module Cards Grid */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .module-card {
+      background: var(--white);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--card-lift);
+      transition: transform var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .module-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--card-lift-hover);
+      border-color: var(--teal);
+    }
+    .module-card.completed {
+      border-left: var(--status-bar-width) solid var(--positive);
+    }
+    .module-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .module-badge {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--rounded-full);
+      background: var(--light-blue);
+      color: var(--navy);
+    }
+    .module-time {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted-text);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .module-thumb {
+      background: var(--bg-page);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      height: 112px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .module-card h3 {
+      font-size: 1.175rem;
+      font-weight: 700;
+    }
+    .module-card p {
+      font-size: 0.9375rem;
+      color: var(--main-text);
+    }
+    .outcome-list {
+      font-size: 0.86rem;
+      color: var(--muted-text);
+      padding-left: 1.1rem;
+      flex: 1;
+    }
+    .module-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .complete-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--outline-variant);
+      background: var(--bg-page);
+      color: var(--main-text);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .complete-toggle:hover {
+      background: var(--light-blue);
+      color: var(--navy);
+    }
+    .complete-toggle.is-done {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .explore-link {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--deep-blue);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 36px;
+      padding-inline: var(--space-xs);
+    }
+    .explore-link:hover {
+      color: var(--teal-accessible);
+      text-decoration: underline;
+    }
+
+    /* Deep-Dive Curriculum Modules */
+    .curriculum-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+    .lesson-panel {
+      background: var(--white);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--card-lift);
+      scroll-margin-top: var(--space-lg);
+    }
+    .lesson-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-lg);
+    }
+    .lesson-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .lesson-number {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--teal-accessible);
+    }
+    .lesson-heading {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .lesson-grid.single-col {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .prose-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Educational Callouts (Vitals Status Bars + Requested Palette) */
+    .info-panel {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--teal);
+      background: var(--light-blue);
+    }
+    .info-panel.lavender {
+      background: var(--lavender);
+      border-left-color: var(--lavender-ink);
+    }
+    .info-panel.navy {
+      background: var(--bg-page);
+      border-left-color: var(--navy);
+    }
+    .info-panel.positive {
+      background: var(--positive-bg);
+      border-left-color: var(--positive);
+    }
+    .info-panel-title {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .info-panel.lavender .info-panel-title {
+      color: var(--lavender-ink);
+    }
+
+    /* Key Term Grid */
+    .term-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .term-card {
+      background: var(--bg-page);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .term-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--deep-blue);
+      margin-bottom: var(--space-xs);
+    }
+    .term-def {
+      font-size: 0.91rem;
+      color: var(--main-text);
+    }
+
+    /* Visual & Interactive Box */
+    .diagram-box {
+      background: var(--bg-page);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .diagram-title {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Expandable Details */
+    details.deep-dive {
+      background: var(--bg-page);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.deep-dive summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--deep-blue);
+      padding-block: var(--space-xs);
+      list-style-position: inside;
+    }
+    details.deep-dive[open] summary {
+      margin-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--white);
+    }
+    table.bio-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+      text-align: left;
+    }
+    .bio-table th {
+      background: var(--light-blue);
+      color: var(--navy);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .bio-table td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .bio-table tr:last-child td { border-bottom: none; }
+    .bio-table .num { font-variant-numeric: tabular-nums; font-family: var(--font-mono); }
+
+    /* Process Steps */
+    .steps-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      counter-reset: bio-step;
+    }
+    .step-item {
+      background: var(--white);
+      border: var(--card-border);
+      border-top: 3px solid var(--teal);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      position: relative;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: var(--rounded-full);
+      background: var(--navy);
+      color: var(--white);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Interactive Controls */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .bio-select, .bio-input {
+      min-height: 40px;
+      padding: 0.4rem 0.75rem;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--white);
+      color: var(--navy);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+    }
+    .bio-select { padding-right: 2rem; }
+    .seg-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .seg-btn {
+      min-height: 38px;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--white);
+      color: var(--main-text);
+      font-family: var(--font-label);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg-btn:hover { background: var(--light-blue); }
+    .seg-btn.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    /* Gene Bar Chart */
+    .bar-chart-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .bar-track {
+      height: 16px;
+      background: var(--white);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .bar-val {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--deep-blue);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .bar-val.highlight { background: var(--teal); }
+
+    /* Codon / Base Interactive Simulator */
+    .codon-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+      font-family: var(--font-mono);
+    }
+    .base-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--white);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .base-btn.mutated {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .base-btn.target-base {
+      border-color: var(--teal);
+      background: var(--light-blue);
+    }
+
+    /* Karyogram Interactive Grid */
+    .karyogram-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
+      gap: 8px;
+    }
+    .karyo-pair {
+      background: var(--white);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .karyo-pair:hover {
+      border-color: var(--teal);
+      background: var(--light-blue);
+    }
+    .karyo-pair.selected {
+      border: 2px solid var(--deep-blue);
+      background: var(--light-blue);
+    }
+    .karyo-pair.trisomy {
+      border: 2px solid var(--error);
+      background: var(--error-bg);
+    }
+    .karyo-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    /* BLAST Sequence Alignment */
+    .blast-box {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      overflow-x: auto;
+      line-height: 1.75;
+    }
+    .blast-diff {
+      background: var(--teal);
+      color: var(--navy);
+      font-weight: 700;
+      padding: 0 3px;
+      border-radius: 3px;
+    }
+
+    /* Flashcards Section */
+    .flashcard-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      gap: var(--space-xl);
+      align-items: stretch;
+    }
+    .flashcard {
+      background: var(--white);
+      border: 2px solid var(--outline-variant);
+      border-top: 5px solid var(--teal);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--card-lift);
+      cursor: pointer;
+    }
+    .flashcard.flipped {
+      background: var(--light-blue);
+      border-top-color: var(--deep-blue);
+    }
+    .flashcard-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--teal-accessible);
+    }
+    .flashcard-face {
+      margin-block: var(--space-lg);
+    }
+    .flashcard-term {
+      font-family: var(--font-headline);
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .flashcard-answer {
+      font-size: 1.05rem;
+      color: var(--main-text);
+      line-height: 1.65;
+    }
+    .flashcard-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Quiz Section */
+    .quiz-card {
+      background: var(--white);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--card-lift);
+    }
+    .quiz-q-item {
+      padding-block: var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .quiz-q-item:last-child { border-bottom: none; }
+    .quiz-q-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--navy);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      text-align: left;
+      min-height: 44px;
+      padding: 0.65rem 1rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--bg-page);
+      color: var(--main-text);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--light-blue);
+      border-color: var(--deep-blue);
+    }
+    .quiz-opt-btn.selected-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .quiz-opt-btn.selected-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 600;
+    }
+    .quiz-feedback {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok { background: var(--positive-bg); color: var(--positive); }
+    .quiz-feedback.bad { background: var(--error-bg); color: var(--error); }
+
+    /* Revision Checklist */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      background: var(--white);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--teal-accessible);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--navy);
+      color: var(--white);
+      padding-block: var(--space-xl);
+      margin-top: var(--space-2xl);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-size: 0.9rem;
+    }
+    .footer-muted {
+      color: var(--light-blue);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .hero-grid, .lesson-grid, .flashcard-stage {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .container { padding-inline: var(--space-md); }
+      .lesson-panel, .quiz-card { padding: var(--space-lg); }
+      .hero-section { padding-block: var(--space-xl); }
+      .section { padding-block: var(--space-xl); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand-group">
+          <div class="brand-mark" aria-hidden="true">
+            <i data-lucide="dna"></i>
+          </div>
+          <div>
+            <div class="brand-title">IB Biology HL</div>
+            <div class="brand-subtitle">Topic 3.1 – Genes &amp; Chromosomes</div>
+          </div>
+        </div>
+        <nav class="main-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="#modules-overview">10 Modules</a>
+          <a class="nav-link" href="#curriculum">Core Lessons</a>
+          <a class="nav-link" href="#flashcards">Flashcards</a>
+          <a class="nav-link" href="#quiz">Knowledge Check</a>
+          <a class="nav-link" href="#revision-checklist">Checklist</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Chapter Progress Indicator -->
+    <div class="progress-strip" aria-label="Chapter progress">
+      <div class="container progress-strip-inner">
+        <div class="progress-meter-group">
+          <span class="progress-label">Chapter Progress</span>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-role">
+            <div class="progress-fill" id="chapter-progress-fill"></div>
+          </div>
+          <span class="progress-label" id="progress-pct-text">0%</span>
+        </div>
+        <div class="progress-stats">
+          <span class="stat-pill" id="stat-modules">0 / 10 Modules</span>
+          <span class="stat-pill lavender" id="stat-quiz">Quiz: 0 / 10</span>
+          <span class="stat-pill" id="stat-checklist">Checklist: 0 / 10</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <div class="kicker">
+            <i data-lucide="microscope" style="width:16px;height:16px;" aria-hidden="true"></i>
+            IB Diploma Programme · Genetics Foundation
+          </div>
+          <h1 class="hero-title">Explore the World of Genes &amp; Chromosomes</h1>
+          <p class="hero-lede">
+            Discover how specific lengths of DNA code for polypeptides, why single-base variations create new alleles and SNPs, and how chromosome organisation governs inheritance, sex determination, and evolutionary comparison across species.
+          </p>
+          <div class="hero-actions">
+            <a href="#modules-overview" class="btn btn-primary">
+              <i data-lucide="play" style="width:18px;height:18px;" aria-hidden="true"></i>
+              Start Learning
+            </a>
+            <a href="#quiz" class="btn btn-outline">
+              <i data-lucide="check-circle-2" style="width:18px;height:18px;" aria-hidden="true"></i>
+              Jump to Knowledge Check
+            </a>
+          </div>
+          <div class="objectives-box">
+            <div class="objectives-title">
+              <i data-lucide="target" style="width:16px;height:16px;" aria-hidden="true"></i>
+              Chapter Learning Objectives (3.1.1 – 3.1.10)
+            </div>
+            <ul class="objectives-list">
+              <li>Define <strong>genes</strong>, <strong>loci</strong>, <strong>alleles</strong>, <strong>SNPs</strong>, and <strong>mutations</strong> at the molecular DNA level.</li>
+              <li>Compare <strong>prokaryotic</strong> circular chromosomes and plasmids with <strong>eukaryotic</strong> linear chromatin and histones.</li>
+              <li>Distinguish <strong>haploid (n)</strong> gametes from <strong>diploid (2n)</strong> somatic cells, <strong>autosomes</strong>, and <strong>sex chromosomes (XX/XY)</strong>.</li>
+              <li>Analyse human <strong>karyograms</strong> for non-disjunction and align <strong>cytochrome C</strong> sequences using bioinformatics databases.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="hero-visual-card">
+          <div class="diagram-title">From DNA Double Helix to Condensed Chromosome</div>
+          <svg viewBox="0 0 520 340" width="100%" role="img" aria-label="Scientific illustration of DNA double helix winding around histones into a gene locus on a condensed chromosome">
+            <rect x="0" y="0" width="520" height="340" rx="12" fill="var(--white)"/>
+            <!-- DNA Helix Left -->
+            <path d="M40,60 C70,60 70,115 40,115 C10,115 10,170 40,170 C70,170 70,225 40,225 C10,225 10,280 40,280" fill="none" stroke="var(--deep-blue)" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M85,60 C55,60 55,115 85,115 C115,115 115,170 85,170 C55,170 55,225 85,225 C115,225 115,280 85,280" fill="none" stroke="var(--teal)" stroke-width="4.5" stroke-linecap="round"/>
+            <!-- Base Pairs -->
+            <line x1="48" y1="75" x2="77" y2="75" stroke="var(--navy)" stroke-width="2.5"/>
+            <line x1="56" y1="95" x2="69" y2="95" stroke="var(--navy)" stroke-width="2.5"/>
+            <line x1="40" y1="130" x2="85" y2="130" stroke="var(--teal)" stroke-width="3"/>
+            <line x1="33" y1="150" x2="92" y2="150" stroke="var(--teal)" stroke-width="3"/>
+            <line x1="48" y1="185" x2="77" y2="185" stroke="var(--navy)" stroke-width="2.5"/>
+            <line x1="56" y1="205" x2="69" y2="205" stroke="var(--navy)" stroke-width="2.5"/>
+            <line x1="40" y1="242" x2="85" y2="242" stroke="var(--navy)" stroke-width="2.5"/>
+            <line x1="35" y1="262" x2="90" y2="262" stroke="var(--navy)" stroke-width="2.5"/>
+            <!-- Gene bracket -->
+            <path d="M122,120 L132,120 L132,195 L122,195" fill="none" stroke="var(--teal-accessible)" stroke-width="2"/>
+            <rect x="140" y="138" width="96" height="38" rx="8" fill="var(--light-blue)" stroke="var(--teal)" stroke-width="1.5"/>
+            <text x="188" y="155" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--navy)">Gene</text>
+            <text x="188" y="169" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="var(--muted-text)">Codes polypeptide</text>
+
+            <!-- Histones / Nucleosomes middle -->
+            <path d="M85,280 Q180,310 245,255" fill="none" stroke="var(--deep-blue)" stroke-width="3" stroke-dasharray="5 4"/>
+            <circle cx="265" cy="245" r="18" fill="var(--lavender)" stroke="var(--lavender-ink)" stroke-width="2"/>
+            <circle cx="308" cy="245" r="18" fill="var(--lavender)" stroke="var(--lavender-ink)" stroke-width="2"/>
+            <path d="M244,242 Q265,264 286,242 Q308,264 330,242" fill="none" stroke="var(--deep-blue)" stroke-width="3"/>
+            <text x="286" y="286" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--lavender-ink)">Histone Proteins</text>
+            <text x="286" y="300" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="var(--muted-text)">DNA coils into chromatin</text>
+
+            <!-- Replicated Chromosome Right -->
+            <path d="M385,55 C385,35 412,35 412,55 L412,135 C412,150 403,155 403,165 C403,175 412,180 412,195 L412,270 C412,290 385,290 385,270 L385,195 C385,180 394,175 394,165 C394,155 385,150 385,135 Z" fill="var(--light-blue)" stroke="var(--deep-blue)" stroke-width="2.5"/>
+            <path d="M424,55 C424,35 451,35 451,55 L451,135 C451,150 442,155 442,165 C442,175 451,180 451,195 L451,270 C451,290 424,290 424,270 L424,195 C424,180 433,175 433,165 C433,155 424,150 424,135 Z" fill="var(--light-blue)" stroke="var(--deep-blue)" stroke-width="2.5"/>
+            <!-- Centromere -->
+            <circle cx="418" cy="165" r="10" fill="var(--navy)"/>
+            <!-- Locus Band -->
+            <rect x="386" y="96" width="25" height="12" fill="var(--teal)"/>
+            <rect x="425" y="96" width="25" height="12" fill="var(--teal)"/>
+            <line x1="452" y1="102" x2="472" y2="102" stroke="var(--teal-accessible)" stroke-width="1.5"/>
+            <text x="476" y="99" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="var(--navy)">Locus</text>
+            <text x="476" y="112" font-family="Inter, sans-serif" font-size="9" fill="var(--muted-text)">Gene position</text>
+
+            <text x="476" y="162" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="var(--navy)">Centromere</text>
+            <text x="418" y="314" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--navy)">Sister Chromatids</text>
+            <text x="62" y="38" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--navy)">DNA Molecule</text>
+          </svg>
+          <p class="diagram-caption">
+            Each eukaryotic chromosome contains one very long DNA molecule coiled around histone proteins. Specific base sequences along this DNA act as <strong>genes</strong> occupying fixed positions called <strong>loci</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 Learning Modules Overview Grid -->
+    <section class="section" id="modules-overview">
+      <div class="container">
+        <div class="section-header">
+          <div class="kicker">Curriculum Map</div>
+          <h2 class="section-title">10 Learning Modules in Topic 3.1</h2>
+          <p class="section-subtitle">
+            Track your progress across every IB Biology HL sub-topic. Select a module card to jump directly to its interactive diagrams, comparison tables, and examiner tips.
+          </p>
+        </div>
+
+        <div class="modules-grid" id="modules-grid">
+          <!-- Module 1 -->
+          <article class="module-card" data-module-card="1">
+            <div class="module-card-top">
+              <span class="module-badge">3.1.1 · Module 1</span>
+              <span class="module-time"><i data-lucide="clock" style="width:14px;height:14px;" aria-hidden="true"></i> 5 min</span>
+            </div>
+            <div class="module-thumb">
+              <svg viewBox="0 0 200 84" width="100%" height="84" aria-hidden="true">
+                <line x1="20" y1="42" x2="180" y2="42" stroke="var(--deep-blue)" stroke-width="5" stroke-linecap="round"/>
+                <rect x="65" y="28" width="70" height="28" rx="6" fill="var(--teal)"/>
+                <text x="100" y="46" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--navy)">GENE LOCUS</text>
+              </svg>
+            </div>
+            <h3>1. Genes</h3>
+            <p>Heritable lengths of DNA at fixed chromosomal loci that code for specific polypeptides.</p>
+            <ul class="outcome-list">
+              <li>Link DNA base sequences to polypeptides and traits</li>
+              <li>Compare gene counts across humans, dogs, water fleas, and <em>E. coli</em></li>
+            </ul>
+            <div class="module-card-footer">
+              <button type="button" class="complete-toggle" data-toggle-module="1" onclick="toggleModuleComplete(1)">Mark Complete</button>
+              <a class="explore-link" href="#mod-1">Explore Module <i data-lucide="arrow-right" style="width:15px;height:15px;" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <!-- Module 2 -->
+          <article class="module-card" data-module-card="2">
+            <div class="module-card-top">
+              <span class="module-badge">3.1.2 · Module 2</span>
+              <span class="module-time"><i data-lucide="clock" style="width:14px;height:14px;" aria-hidden="true"></i> 6 min</span>
+            </div>
+            <div class="module-thumb">
+              <svg viewBox="0 0 200 84" width="100%" height="84" aria-hidden="true">
+                <rect x="52" y="10" width="22" height="64" rx="11" fill="var(--light-blue)" stroke="var(--deep-blue)" stroke-width="2"/>
+                <rect x="126" y="10" width="22" height="64" rx="11" fill="var(--light-blue)" stroke="var(--deep-blue)" stroke-width="2"/>
+                <rect x="53" y="34" width="20" height="12" fill="var(--teal)"/>
+                <rect x="127" y="34" width="20" height="12" fill="var(--lavender-ink)"/>
+                <text x="100" y="44" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="var(--navy)">A / a</text>
+              </svg>
+            </div>
+            <h3>2. Alleles</h3>
+            <p>Alternative forms of a gene at the same locus, differing by one or a few bases (SNPs).</p>
+            <ul class="outcome-list">
+              <li>Distinguish homozygous, heterozygous, and multiple alleles</li>
+              <li>Use SNPs to infer evolutionary relationships</li>
+            </ul>
+            <div class="module-card-footer">
+              <button type="button" class="complete-toggle" data-toggle-module="2" onclick="toggleModuleComplete(2)">Mark Complete</button>
+              <a class="explore-link" href="#mod-2">Explore Module <i data-lucide="arrow-right" style="width:15px;height:15px;" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <!-- Module 3 -->
+          <article class="module-card" data-module-card="3">
+            <div class="module-card-top">
+              <span class="module-badge">3.1.3 · Module 3</span>
+              <span class="module-time"><i data-lucide="clock" style="width:14px;height:14px;" aria-hidden="true"></i> 7 min</span>
+            </div>
+            <div class="module-thumb">
+              <svg viewBox="0 0 200 84" width="100%" height="84" aria-hidden="true">
+                <rect x="24" y="24" width="38" height="36" rx="6" fill="var(--light-blue)" stroke="var(--deep-blue)" stroke-width="1.5"/>
+                <rect x="80" y="24" width="38" height="36" rx="6" fill="var(--error-bg)" stroke="var(--error)" stroke-width="2"/>
+                <rect x="136" y="24" width="38" height="36" rx="6" fill="var(--light-blue)" stroke="var(--deep-blue)" stroke-width="1.5"/>
+                <text x="43" y="47" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="var(--navy)">G</text>
+                <text x="99" y="47" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="var(--error)">T</text>
+                <text x="155" y="47" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="var(--navy)">G</text>
+              </svg>
+            </div>
+            <h3>3. Mutations</h3>
+            <p>Random changes in DNA base pairs that generate new alleles and alter polypeptides.</p>
+            <ul class="outcome-list">
+              <li>Trace base substitution (e.g. sickle cell anaemia)</li>
+              <li>Contrast somatic vs. inherited gamete mutations</li>
+            </ul>
+            <div class="module-card-footer">
+              <button type="button" class="complete-toggle" data-toggle-module="3" onclick="toggleModuleComplete(3)">Mark Complete</button>
+              <a class="explore-link" href="#mod-3">Explore Module <i data-lucide="arrow-right" style="width:15px;height:15px;" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <!-- Module 4 -->
+          <article class="module-card" data-module-card="4">
+            <div class="module-card-top">
+              <span class="module-badge">3.1.4 · Module 4</span>
+              <span class="module-time"><i data-lucide="clock" style="width:14px;height:14px;" aria-hidden="true"></i> 5 min</span>
+            </div>
+            <div class="module-thumb">
+              <svg viewBox="0 0 200 84" width="100%" height="84" aria-hidden="true">
+                <rect x="20" y="22" width="160" height="14" rx="7" fill="var(--light-blue)" stroke="var(--deep-blue)" stroke-width="1.5"/>
+                <rect x="35" y="22" width="35" height="14" fill="var(--teal)"/>
+                <rect x="105" y="22" width="45" height="14" fill="var(--navy)"/>
+                <text x="100" y="58" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--navy)">99.9% Shared Human DNA</text>
+              </svg>
+            </div>
+            <h3>4. Genome</h3>
+            <p>The entire genetic information of an organism and the impact of the Human Genome Project.</p>
+            <ul class="outcome-list">
+              <li>Understand bioinformatics, SNPs, and disease gene mapping</li>
+              <li>Evaluate ethical, legal, and social implications</li>
+            </ul>
+            <div class="module-card-footer">
+              <button type="button" class="complete-toggle" data-toggle-module="4" onclick="toggleModuleComplete(4)">Mark Complete</button>
+              <a class="explore-link" href="#mod-4">Explore Module <i data-lucide="arrow-right" style="width:15px;height:15px;" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <!-- Module 5 -->
+          <article class="module-card" data-module-card="5">
+            <div class="module-card-top">
+              <span class="module-badge">3.1.5 · Module 5</span>
+              <span class="module-time"><i data-lucide="clock" style="width:14px;height:14px;" aria-hidden="true"></i> 4 min</span>
+            </div>
+            <div class="module-thumb">
+              <svg viewBox="0 0 200 84" width="100%" height="84" aria-hidden="true">
+                <rect x="28" y="16" width="144" height="52" rx="26" fill="var(--light-blue)" stroke="var(--deep-blue)" stroke-width="2"/>
+                <path d="M58,42 C68,26 95,28 100,42 C105,56 75,58 58,42 Z" fill="none" stroke="var(--navy)" stroke-width="2.5"/>
+                <circle cx="136" cy="42" r="11" fill="none" stroke="var(--teal)" stroke-width="3"/>
+              </svg>
+            </div>
+            <h3>5. Prokaryotic Chromosomes</h3>
+            <p>Single circular naked DNA molecules in the nucleoid alongside small accessory plasmids.</p>
+            <ul class="outcome-list">
+              <li>Identify naked DNA lacking histone proteins</li>
+              <li>Explain the adaptive role of plasmids</li>
+            </ul>
+            <div class="module-card-footer">
+              <button type="button" class="complete-toggle" data-toggle-module="5" onclick="toggleModuleComplete(5)">Mark Complete</button>
+              <a class="explore-link" href="#mod-5">Explore Module <i data-lucide="arrow-right" style="width:15px;height:15px;" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <!-- Module 6 -->
+          <article class="module-card" data-module-card="6">
+            <div class="module-card-top">
+              <span class="module-badge">3.1.6 · Module 6</span>
+              <span class="module-time"><i data-lucide="clock" style="width:14px;height:14px;" aria-hidden="true"></i> 6 min</span>
+            </div>
+            <div class="module-thumb">
+              <svg viewBox="0 0 200 84" width="100%" height="84" aria-hidden="true">
+                <circle cx="62" cy="42" r="14" fill="var(--lavender)" stroke="var(--lavender-ink)" stroke-width="2"/>
+                <circle cx="100" cy="42" r="14" fill="var(--lavender)" stroke="var(--lavender-ink)" stroke-width="2"/>
+                <circle cx="138" cy="42" r="14" fill="var(--lavender)" stroke="var(--lavender-ink)" stroke-width="2"/>
+                <path d="M35,42 Q62,65 88,42 Q100,20 112,42 Q138,65 165,42" fill="none" stroke="var(--deep-blue)" stroke-width="2.5"/>
+              </svg>
+            </div>
+            <h3>6. Eukaryotic Chromosomes</h3>
+            <p>Linear DNA coiled around histone proteins forming chromatin and sister chromatids.</p>
+            <ul class="outcome-list">
+              <li>Describe nucleosomes, chromatin, and S-phase replication</li>
+              <li>Compare prokaryotic vs. eukaryotic DNA packaging</li>
+            </ul>
+            <div class="module-card-footer">
+              <button type="button" class="complete-toggle" data-toggle-module="6" onclick="toggleModuleComplete(6)">Mark Complete</button>
+              <a class="explore-link" href="#mod-6">Explore Module <i data-lucide="arrow-right" style="width:15px;height:15px;" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <!-- Module 7 -->
+          <article class="module-card" data-module-card="7">
+            <div class="module-card-top">
+              <span class="module-badge">3.1.7 · Module 7</span>
+              <span class="module-time"><i data-lucide="clock" style="width:14px;height:14px;" aria-hidden="true"></i> 6 min</span>
+            </div>
+            <div class="module-thumb">
+              <svg viewBox="0 0 200 84" width="100%" height="84" aria-hidden="true">
+                <circle cx="48" cy="42" r="20" fill="var(--light-blue)" stroke="var(--teal)" stroke-width="2"/>
+                <text x="48" y="46" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--navy)">n</text>
+                <text x="80" y="46" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--muted-text)">+</text>
+                <circle cx="112" cy="42" r="20" fill="var(--light-blue)" stroke="var(--teal)" stroke-width="2"/>
+                <text x="112" y="46" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--navy)">n</text>
+                <text x="143" y="46" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--muted-text)">=</text>
+                <circle cx="172" cy="42" r="22" fill="var(--navy)"/>
+                <text x="172" y="47" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--white)">2n</text>
+              </svg>
+            </div>
+            <h3>7. Chromosome Number</h3>
+            <p>Haploid gametes (n) fuse to form diploid zygotes (2n) with species-specific counts.</p>
+            <ul class="outcome-list">
+              <li>Calculate haploid and diploid counts across species</li>
+              <li>Explain hybrid vigour and recessive allele protection</li>
+            </ul>
+            <div class="module-card-footer">
+              <button type="button" class="complete-toggle" data-toggle-module="7" onclick="toggleModuleComplete(7)">Mark Complete</button>
+              <a class="explore-link" href="#mod-7">Explore Module <i data-lucide="arrow-right" style="width:15px;height:15px;" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <!-- Module 8 -->
+          <article class="module-card" data-module-card="8">
+            <div class="module-card-top">
+              <span class="module-badge">3.1.8 · Module 8</span>
+              <span class="module-time"><i data-lucide="clock" style="width:14px;height:14px;" aria-hidden="true"></i> 4 min</span>
+            </div>
+            <div class="module-thumb">
+              <svg viewBox="0 0 200 84" width="100%" height="84" aria-hidden="true">
+                <rect x="48" y="16" width="18" height="52" rx="9" fill="var(--light-blue)" stroke="var(--deep-blue)" stroke-width="2"/>
+                <rect x="74" y="16" width="18" height="52" rx="9" fill="var(--light-blue)" stroke="var(--deep-blue)" stroke-width="2"/>
+                <text x="70" y="79" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="var(--navy)">XX</text>
+                <rect x="118" y="16" width="18" height="52" rx="9" fill="var(--lavender)" stroke="var(--lavender-ink)" stroke-width="2"/>
+                <rect x="144" y="34" width="14" height="28" rx="7" fill="var(--teal)"/>
+                <text x="137" y="79" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="var(--navy)">XY</text>
+              </svg>
+            </div>
+            <h3>8. Sex Determination</h3>
+            <p>Autosomes (pairs 1–22) versus sex chromosomes (pair 23: XX female, XY male).</p>
+            <ul class="outcome-list">
+              <li>Explain why sperm chromosome determines biological sex</li>
+              <li>Distinguish autosomes from sex chromosomes</li>
+            </ul>
+            <div class="module-card-footer">
+              <button type="button" class="complete-toggle" data-toggle-module="8" onclick="toggleModuleComplete(8)">Mark Complete</button>
+              <a class="explore-link" href="#mod-8">Explore Module <i data-lucide="arrow-right" style="width:15px;height:15px;" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <!-- Module 9 -->
+          <article class="module-card" data-module-card="9">
+            <div class="module-card-top">
+              <span class="module-badge">3.1.9 · Module 9</span>
+              <span class="module-time"><i data-lucide="clock" style="width:14px;height:14px;" aria-hidden="true"></i> 6 min</span>
+            </div>
+            <div class="module-thumb">
+              <svg viewBox="0 0 200 84" width="100%" height="84" aria-hidden="true">
+                <rect x="30" y="18" width="10" height="40" rx="5" fill="var(--deep-blue)"/>
+                <rect x="44" y="18" width="10" height="40" rx="5" fill="var(--deep-blue)"/>
+                <rect x="74" y="24" width="10" height="34" rx="5" fill="var(--deep-blue)"/>
+                <rect x="88" y="24" width="10" height="34" rx="5" fill="var(--deep-blue)"/>
+                <rect x="122" y="34" width="10" height="24" rx="5" fill="var(--error)"/>
+                <rect x="135" y="34" width="10" height="24" rx="5" fill="var(--error)"/>
+                <rect x="148" y="34" width="10" height="24" rx="5" fill="var(--error)"/>
+                <text x="140" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="var(--error)">Trisomy 21</text>
+              </svg>
+            </div>
+            <h3>9. Karyograms</h3>
+            <p>Photomicrograph ordering of homologous chromosome pairs to diagnose trisomy and sex.</p>
+            <ul class="outcome-list">
+              <li>Deduce sex and chromosomal abnormalities from karyograms</li>
+              <li>Explain non-disjunction leading to Down syndrome</li>
+            </ul>
+            <div class="module-card-footer">
+              <button type="button" class="complete-toggle" data-toggle-module="9" onclick="toggleModuleComplete(9)">Mark Complete</button>
+              <a class="explore-link" href="#mod-9">Explore Module <i data-lucide="arrow-right" style="width:15px;height:15px;" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <!-- Module 10 -->
+          <article class="module-card" data-module-card="10">
+            <div class="module-card-top">
+              <span class="module-badge">3.1.10 · Module 10</span>
+              <span class="module-time"><i data-lucide="clock" style="width:14px;height:14px;" aria-hidden="true"></i> 5 min</span>
+            </div>
+            <div class="module-thumb">
+              <svg viewBox="0 0 200 84" width="100%" height="84" aria-hidden="true">
+                <rect x="20" y="14" width="160" height="56" rx="8" fill="var(--navy)"/>
+                <text x="32" y="36" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--light-blue)">ATGGGTGATGTTGAG</text>
+                <text x="32" y="56" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--teal)">ATGGGAGATGTTGAG</text>
+              </svg>
+            </div>
+            <h3>10. Skills: Using Databases</h3>
+            <p>Using GenBank and BLAST alignment to compare cytochrome C sequences across domains.</p>
+            <ul class="outcome-list">
+              <li>Compare nucleotide and amino acid sequences in BLAST</li>
+              <li>Infer evolutionary distance from sequence divergence</li>
+            </ul>
+            <div class="module-card-footer">
+              <button type="button" class="complete-toggle" data-toggle-module="10" onclick="toggleModuleComplete(10)">Mark Complete</button>
+              <a class="explore-link" href="#mod-10">Explore Module <i data-lucide="arrow-right" style="width:15px;height:15px;" aria-hidden="true"></i></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Curriculum Lessons -->
+    <section class="section" id="curriculum">
+      <div class="container curriculum-stack">
+
+        <!-- MODULE 1: GENES -->
+        <article class="lesson-panel" id="mod-1">
+          <div class="lesson-header">
+            <div class="lesson-title-group">
+              <span class="lesson-number">TOPIC 3.1.1 · MODULE 1</span>
+              <h2 class="lesson-heading">Genes, Polypeptides, and Chromosomal Loci</h2>
+            </div>
+            <button type="button" class="complete-toggle" data-toggle-module="1" onclick="toggleModuleComplete(1)">Mark Complete</button>
+          </div>
+
+          <div class="lesson-grid">
+            <div class="prose-col">
+              <div class="info-panel">
+                <div class="info-panel-title">Scientific Definition · Gene</div>
+                <p>A <strong>gene</strong> is a heritable factor that consists of a specific <strong>length of DNA</strong> and influences a specific <strong>characteristic</strong> by coding for a <strong>polypeptide</strong>.</p>
+              </div>
+
+              <div class="term-grid">
+                <div class="term-card">
+                  <div class="term-name">Heritable Factor</div>
+                  <div class="term-def">Genes are passed from parent to offspring during reproduction, transmitting traits across generations.</div>
+                </div>
+                <div class="term-card">
+                  <div class="term-name">Characteristic</div>
+                  <div class="term-def">An observable feature of an organism, such as <strong>height</strong> in pea plants or <strong>blood group</strong> in humans, produced via polypeptides.</div>
+                </div>
+                <div class="term-card">
+                  <div class="term-name">Locus (pl. Loci)</div>
+                  <div class="term-def">The exact physical position of a gene on a particular chromosome. A single chromosome holds hundreds to thousands of genes.</div>
+                </div>
+              </div>
+
+              <div class="info-panel lavender">
+                <div class="info-panel-title">Examiner Tip</div>
+                <p>Remember that each chromosome in a human cell nucleus contains <strong>one very long DNA molecule</strong> made up of thousands of specific nucleotide sequences called <strong>genes</strong> that code for specific polypeptides.</p>
+              </div>
+            </div>
+
+            <div class="diagram-box">
+              <div class="diagram-title">Species Gene Count ≠ Organism Complexity</div>
+              <p style="font-size:0.9rem;color:var(--muted-text);margin-bottom:var(--space-md);">
+                Because genes vary in length and counting exact gene numbers is challenging, a species’ gene count does not reflect its physical size or sophistication.
+              </p>
+              <div class="bar-chart-list" aria-label="Comparison of approximate gene counts across four species">
+                <div class="bar-row">
+                  <div class="bar-meta"><span>Water flea (<em>Daphnia</em>)</span><span class="mono">~31,000 genes</span></div>
+                  <div class="bar-track"><div class="bar-val highlight" style="width:100%;"></div></div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-meta"><span>Human (<em>Homo sapiens</em>)</span><span class="mono">~20,000 genes</span></div>
+                  <div class="bar-track"><div class="bar-val" style="width:64.5%;"></div></div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-meta"><span>Dog (<em>Canis lupus familiaris</em>)</span><span class="mono">~19,000 genes</span></div>
+                  <div class="bar-track"><div class="bar-val" style="width:61.3%;"></div></div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-meta"><span>Bacterium (<em>E. coli</em>)</span><span class="mono">~4,300 genes</span></div>
+                  <div class="bar-track"><div class="bar-val" style="width:13.9%;"></div></div>
+                </div>
+              </div>
+              <p class="diagram-caption">
+                Notably, a microscopic <strong>water flea</strong> has roughly 31,000 genes—more than a human (~20,000), while a dog has ~19,000.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- MODULE 2: ALLELES -->
+        <article class="lesson-panel" id="mod-2">
+          <div class="lesson-header">
+            <div class="lesson-title-group">
+              <span class="lesson-number">TOPIC 3.1.2 · MODULE 2</span>
+              <h2 class="lesson-heading">Alleles, Homologous Loci, and SNPs</h2>
+            </div>
+            <button type="button" class="complete-toggle" data-toggle-module="2" onclick="toggleModuleComplete(2)">Mark Complete</button>
+          </div>
+
+          <div class="lesson-grid">
+            <div class="prose-col">
+              <div class="info-panel">
+                <div class="info-panel-title">Scientific Definition · Allele</div>
+                <p><strong>Alleles</strong> are the various specific, alternative forms of a gene. Different alleles of the same gene occupy the <strong>same locus</strong> on homologous chromosomes and arise through <strong>mutation</strong>.</p>
+              </div>
+
+              <ul style="color:var(--main-text);">
+                <li><strong>Multiple alleles:</strong> Several alleles can exist in a population for one trait—for example, human ABO blood types (<strong>A, B, AB, and O</strong>).</li>
+                <li><strong>Two alleles per diploid nucleus:</strong> Eukaryotic cells have homologous pairs (one chromosome from each parent), meaning two copies of every gene.</li>
+                <li><strong>Homozygous vs. Heterozygous:</strong> Identical alleles at a locus are <strong>homozygous</strong>; two different alleles at the same locus are <strong>heterozygous</strong>.</li>
+                <li><strong>SNPs ("snips"):</strong> Alleles usually differ by only <strong>one or a few bases</strong>. The exact positions where bases differ are <strong>Single Nucleotide Polymorphisms (SNPs)</strong>.</li>
+              </ul>
+
+              <div class="info-panel lavender">
+                <div class="info-panel-title">Examiner Tip</div>
+                <p>Use the term <strong>allele</strong> wherever possible in written IB exam answers when discussing variants of a trait—it is always more precise than saying <strong>gene</strong>.</p>
+              </div>
+            </div>
+
+            <div class="diagram-box">
+              <div class="diagram-title">Interactive Homologous Pair &amp; Allele Inspector</div>
+              <div class="seg-group" style="margin-bottom:var(--space-md);">
+                <button type="button" class="seg-btn active" id="allele-mode-het" onclick="setAlleleView('het')">Heterozygous Pair</button>
+                <button type="button" class="seg-btn" id="allele-mode-hom" onclick="setAlleleView('hom')">Homozygous Pair</button>
+              </div>
+              <svg viewBox="0 0 420 220" width="100%" role="img" aria-label="Homologous chromosomes showing gene loci and alleles">
+                <rect x="0" y="0" width="420" height="220" rx="10" fill="var(--white)"/>
+                <!-- Maternal Chromosome -->
+                <rect x="95" y="20" width="38" height="175" rx="19" fill="var(--light-blue)" stroke="var(--deep-blue)" stroke-width="2.5"/>
+                <text x="114" y="212" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="var(--navy)">Maternal</text>
+                <!-- Paternal Chromosome -->
+                <rect x="205" y="20" width="38" height="175" rx="19" fill="var(--light-blue)" stroke="var(--deep-blue)" stroke-width="2.5"/>
+                <text x="224" y="212" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="var(--navy)">Paternal</text>
+
+                <!-- Locus 1: Homozygous dominant always -->
+                <rect x="96" y="48" width="36" height="18" fill="var(--deep-blue)"/>
+                <rect x="206" y="48" width="36" height="18" fill="var(--deep-blue)"/>
+                <text x="114" y="61" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--white)">B</text>
+                <text x="224" y="61" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--white)">B</text>
+                <text x="262" y="61" font-family="Inter, sans-serif" font-size="10.5" fill="var(--navy)">Locus 1: Homozygous (B, B)</text>
+
+                <!-- Locus 2: Interactive -->
+                <rect x="96" y="102" width="36" height="18" fill="var(--teal)"/>
+                <rect id="paternal-locus2-rect" x="206" y="102" width="36" height="18" fill="var(--lavender-ink)"/>
+                <text x="114" y="115" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--navy)">A</text>
+                <text id="paternal-locus2-txt" x="224" y="115" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--white)">a</text>
+                <text id="locus2-label" x="262" y="115" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="var(--navy)">Locus 2: Heterozygous (A, a)</text>
+
+                <!-- Locus 3 -->
+                <rect x="96" y="152" width="36" height="18" fill="var(--navy)"/>
+                <rect x="206" y="152" width="36" height="18" fill="var(--navy)"/>
+                <text x="114" y="165" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--white)">I&#x1D2C;</text>
+                <text x="224" y="165" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--white)">I&#x1D2C;</text>
+                <text x="262" y="165" font-family="Inter, sans-serif" font-size="10.5" fill="var(--navy)">Locus 3: Blood group locus</text>
+              </svg>
+              <p class="diagram-caption" id="allele-caption">
+                In a <strong>heterozygous</strong> pair, the maternal and paternal homologous chromosomes carry the same gene at Locus 2, but different alleles (<strong>A</strong> vs. <strong>a</strong>) differing by one or a few SNPs.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- MODULE 3: MUTATIONS -->
+        <article class="lesson-panel" id="mod-3">
+          <div class="lesson-header">
+            <div class="lesson-title-group">
+              <span class="lesson-number">TOPIC 3.1.3 · MODULE 3</span>
+              <h2 class="lesson-heading">Gene Mutations, Base Substitution &amp; Sickle Cell Anaemia</h2>
+            </div>
+            <button type="button" class="complete-toggle" data-toggle-module="3" onclick="toggleModuleComplete(3)">Mark Complete</button>
+          </div>
+
+          <div class="lesson-grid">
+            <div class="prose-col">
+              <div class="info-panel">
+                <div class="info-panel-title">Scientific Definition · Gene Mutation</div>
+                <p>A <strong>gene mutation</strong> is a random change in the sequence of base pairs in a DNA molecule, which may generate a <strong>new allele</strong> and alter the amino acid sequence of the coded polypeptide.</p>
+              </div>
+
+              <div class="steps-list">
+                <div class="step-item">
+                  <div class="step-badge">1</div>
+                  <h4>S-Phase Copying Error</h4>
+                  <p style="font-size:0.88rem;">Mutations occur randomly at any time, but are most likely during DNA replication in the <strong>S phase of interphase</strong>.</p>
+                </div>
+                <div class="step-item">
+                  <div class="step-badge">2</div>
+                  <h4>Base Substitution</h4>
+                  <p style="font-size:0.88rem;">One nucleotide base is replaced by another (a single-base mutation), changing one mRNA codon.</p>
+                </div>
+                <div class="step-item">
+                  <div class="step-badge">3</div>
+                  <h4>Polypeptide &amp; Phenotype</h4>
+                  <p style="font-size:0.88rem;">Most mutations are <strong>harmful</strong> or <strong>neutral</strong> (no effect), though rare mutations are <strong>beneficial</strong>.</p>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="bio-table">
+                  <thead>
+                    <tr>
+                      <th>Mutation Location</th>
+                      <th>Inherited by Offspring?</th>
+                      <th>Biological Outcome</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Body (Somatic) Cells</strong></td>
+                      <td><strong>No</strong></td>
+                      <td>Not passed to gametes; eliminated from the population when those cells die.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Gametes (Egg / Sperm)</strong></td>
+                      <td><strong>Yes</strong></td>
+                      <td>Passed to the zygote at fertilisation, potentially causing inherited genetic disease or new variation.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="diagram-box">
+              <div class="diagram-title">Interactive Lab: Single-Base Substitution (Sickle Cell Model)</div>
+              <p style="font-size:0.88rem;color:var(--muted-text);margin-bottom:var(--space-md);">
+                In the classic IB Biology example of <strong>sickle cell anaemia</strong>, a single-base substitution in the haemoglobin beta-chain gene converts the normal <strong>Hb<sup>A</sup></strong> allele into the <strong>Hb<sup>S</sup></strong> allele. Select the middle base of the coding strand below to observe the molecular cascade:
+              </p>
+
+              <div class="seg-group" style="margin-bottom:var(--space-md);">
+                <button type="button" class="seg-btn active" id="sub-btn-a" onclick="setSubstitutionBase('A')">Normal HbA (GAG)</button>
+                <button type="button" class="seg-btn" id="sub-btn-t" onclick="setSubstitutionBase('T')">Mutant HbS (GTG)</button>
+                <button type="button" class="seg-btn" id="sub-btn-gaa" onclick="setSubstitutionBase('GAA')">Silent Variant (GAA)</button>
+              </div>
+
+              <div style="background:var(--white);border:1px solid var(--outline-variant);border-radius:var(--rounded);padding:var(--space-md);">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-sm);">
+                  <span style="font-weight:700;font-size:0.85rem;color:var(--navy);">DNA Coding Triplet (Codon 6)</span>
+                  <span class="stat-pill" id="sub-status-pill">Normal Phenotype</span>
+                </div>
+                <div class="codon-strip" id="sub-dna-display" style="margin-bottom:var(--space-md);">
+                  <span class="base-btn" style="display:grid;place-items:center;">G</span>
+                  <span class="base-btn target-base" style="display:grid;place-items:center;" id="sub-mid-base">A</span>
+                  <span class="base-btn" style="display:grid;place-items:center;" id="sub-end-base">G</span>
+                  <span style="margin-inline:var(--space-sm);color:var(--muted-text);">→</span>
+                  <span style="font-weight:700;color:var(--deep-blue);" id="sub-mrna-text">mRNA: GAG</span>
+                  <span style="margin-inline:var(--space-sm);color:var(--muted-text);">→</span>
+                  <span style="font-weight:700;color:var(--navy);" id="sub-aa-text">Glutamic acid (Glu)</span>
+                </div>
+                <p id="sub-outcome-desc" style="font-size:0.9rem;color:var(--main-text);">
+                  Normal haemoglobin forms soluble, flexible biconcave red blood cells capable of efficient oxygen transport.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- MODULE 4: GENOME -->
+        <article class="lesson-panel" id="mod-4">
+          <div class="lesson-header">
+            <div class="lesson-title-group">
+              <span class="lesson-number">TOPIC 3.1.4 · MODULE 4</span>
+              <h2 class="lesson-heading">The Genome &amp; The Human Genome Project</h2>
+            </div>
+            <button type="button" class="complete-toggle" data-toggle-module="4" onclick="toggleModuleComplete(4)">Mark Complete</button>
+          </div>
+
+          <div class="lesson-grid">
+            <div class="prose-col">
+              <div class="info-panel">
+                <div class="info-panel-title">Scientific Definition · Genome</div>
+                <p>The <strong>genome</strong> is the whole of the genetic information of an organism—including all coding genes as well as non-coding regulatory sequences.</p>
+              </div>
+
+              <p>
+                Sequencing the human genome revealed that <strong>all humans share 99.9% of their base sequences</strong>, while numerous <strong>SNPs</strong> account for human diversity. Comparing genomes across individuals and species has reshaped medicine and evolutionary biology.
+              </p>
+
+              <div class="term-grid">
+                <div class="term-card">
+                  <div class="term-name">Gene Count &amp; Function</div>
+                  <div class="term-def">Identified roughly <strong>20,000</strong> protein-coding human genes and mapped how their sequences operate.</div>
+                </div>
+                <div class="term-card">
+                  <div class="term-name">Disease Links</div>
+                  <div class="term-def">Correlated specific gene variants with elevated risk for certain <strong>cancers</strong>, <strong>Alzheimer’s disease</strong>, and inherited disorders.</div>
+                </div>
+                <div class="term-card">
+                  <div class="term-name">Bioinformatics</div>
+                  <div class="term-def">Created a computational discipline dedicated to storing, manipulating, and analysing vast DNA datasets.</div>
+                </div>
+                <div class="term-card">
+                  <div class="term-name">Ethical, Legal &amp; Social</div>
+                  <div class="term-def">Raised critical questions around genetic privacy, insurance discrimination, and informed consent.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="diagram-box">
+              <div class="diagram-title">Human Genome Composition &amp; Sequencing Workflow</div>
+              <svg viewBox="0 0 420 230" width="100%" role="img" aria-label="Genome architecture and DNA sequencing workflow diagram">
+                <rect x="0" y="0" width="420" height="230" rx="10" fill="var(--white)"/>
+                <text x="20" y="28" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="var(--navy)">1. Genome Structure (Coding + Non-Coding DNA)</text>
+                <rect x="20" y="40" width="380" height="26" rx="6" fill="var(--light-blue)" stroke="var(--deep-blue)" stroke-width="1.5"/>
+                <rect x="36" y="40" width="48" height="26" fill="var(--teal)"/>
+                <rect x="148" y="40" width="64" height="26" fill="var(--teal)"/>
+                <rect x="292" y="40" width="42" height="26" fill="var(--teal)"/>
+                <text x="60" y="57" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="var(--navy)">Gene 1</text>
+                <text x="180" y="57" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="var(--navy)">Gene 2</text>
+                <text x="313" y="57" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="var(--navy)">Gene 3</text>
+                <text x="116" y="80" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="var(--muted-text)">Non-coding / regulatory DNA</text>
+
+                <text x="20" y="114" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="var(--navy)">2. Modern DNA Sequencing &amp; SNP Detection</text>
+                <rect x="20" y="126" width="110" height="58" rx="8" fill="var(--bg-page)" stroke="var(--outline-variant)"/>
+                <text x="75" y="148" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="var(--deep-blue)">DNA Fragments</text>
+                <text x="75" y="165" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--navy)">A T G C C A</text>
+
+                <line x1="134" y1="155" x2="152" y2="155" stroke="var(--teal)" stroke-width="2.5"/>
+                <rect x="155" y="126" width="110" height="58" rx="8" fill="var(--lavender)" stroke="var(--lavender-ink)"/>
+                <text x="210" y="148" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="var(--lavender-ink)">Bioinformatics</text>
+                <text x="210" y="165" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="var(--main-text)">Base alignment</text>
+
+                <line x1="269" y1="155" x2="287" y2="155" stroke="var(--teal)" stroke-width="2.5"/>
+                <rect x="290" y="126" width="110" height="58" rx="8" fill="var(--light-blue)" stroke="var(--teal)"/>
+                <text x="345" y="148" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="var(--navy)">SNP Profile</text>
+                <text x="345" y="165" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="var(--main-text)">Disease risk &amp; cures</text>
+
+                <text x="210" y="210" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="var(--muted-text)">Faster, more accurate sequencing now enables rapid individual allele analysis.</text>
+              </svg>
+            </div>
+          </div>
+        </article>
+
+        <!-- MODULE 5 & 6: PROKARYOTIC VS EUKARYOTIC CHROMOSOMES -->
+        <article class="lesson-panel" id="mod-5">
+          <div class="lesson-header">
+            <div class="lesson-title-group">
+              <span class="lesson-number">TOPICS 3.1.5 &amp; 3.1.6 · MODULES 5 &amp; 6</span>
+              <h2 class="lesson-heading" id="mod-6">Prokaryotic vs. Eukaryotic Chromosomes &amp; DNA Packaging</h2>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="complete-toggle" data-toggle-module="5" onclick="toggleModuleComplete(5)">Done: 3.1.5</button>
+              <button type="button" class="complete-toggle" data-toggle-module="6" onclick="toggleModuleComplete(6)">Done: 3.1.6</button>
+            </div>
+          </div>
+
+          <div class="lesson-grid">
+            <div class="prose-col">
+              <div class="info-panel">
+                <div class="info-panel-title">3.1.5 · Prokaryotic Chromosomes</div>
+                <p>Prokaryotes typically contain a <strong>single, circular, naked DNA molecule</strong> (not associated with histone proteins) located in the <strong>nucleoid</strong> region, plus smaller extra-chromosomal DNA rings called <strong>plasmids</strong>.</p>
+              </div>
+
+              <div class="info-panel lavender">
+                <div class="info-panel-title">3.1.6 · Eukaryotic Chromosomes</div>
+                <p>Eukaryotes possess multiple <strong>linear DNA molecules</strong> tightly wound around <strong>histone proteins</strong> to form <strong>nucleosomes</strong> and <strong>chromatin</strong>. Prior to cell division (S phase), each chromosome replicates into two identical <strong>sister chromatids</strong> joined at a <strong>centromere</strong>.</p>
+              </div>
+
+              <div class="table-wrap">
+                <table class="bio-table">
+                  <thead>
+                    <tr>
+                      <th>Feature</th>
+                      <th>Prokaryotic Cells</th>
+                      <th>Eukaryotic Cells</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>DNA Shape</strong></td>
+                      <td>Circular loop</td>
+                      <td>Linear molecules</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Histone Proteins</strong></td>
+                      <td>Absent ("naked" DNA)</td>
+                      <td>Present (forms nucleosomes &amp; chromatin)</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Plasmids</strong></td>
+                      <td>Often present (accessory genes e.g. antibiotic resistance)</td>
+                      <td>Absent (except rare yeast)</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Location</strong></td>
+                      <td>Nucleoid region in cytoplasm</td>
+                      <td>Inside membrane-bound nucleus</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Number</strong></td>
+                      <td>Usually one chromosome</td>
+                      <td>Multiple homologous pairs (e.g. 46 in humans)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="diagram-box">
+              <div class="diagram-title">Prokaryotic Cell vs. Eukaryotic Chromatin Packaging</div>
+              <svg viewBox="0 0 420 270" width="100%" role="img" aria-label="Comparison diagram of prokaryotic circular DNA and plasmids versus eukaryotic chromatin and replicated sister chromatids">
+                <rect x="0" y="0" width="420" height="270" rx="10" fill="var(--white)"/>
+                <!-- Top half: Prokaryote -->
+                <rect x="16" y="14" width="388" height="110" rx="12" fill="var(--bg-page)" stroke="var(--outline-variant)"/>
+                <text x="30" y="34" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--navy)">Prokaryote (e.g. Bacterium)</text>
+                <rect x="34" y="46" width="170" height="62" rx="31" fill="var(--light-blue)" stroke="var(--deep-blue)" stroke-width="2"/>
+                <path d="M65,78 C75,58 115,62 122,78 C128,94 82,98 65,78 Z" fill="none" stroke="var(--navy)" stroke-width="2.5"/>
+                <circle cx="164" cy="77" r="11" fill="none" stroke="var(--teal)" stroke-width="3"/>
+                <text x="220" y="68" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="var(--navy)">• Circular naked DNA (nucleoid)</text>
+                <text x="220" y="88" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="var(--teal-accessible)">• Plasmids (small DNA rings)</text>
+                <text x="220" y="106" font-family="Inter, sans-serif" font-size="9.5" fill="var(--muted-text)">No histone proteins</text>
+
+                <!-- Bottom half: Eukaryote -->
+                <rect x="16" y="138" width="388" height="118" rx="12" fill="var(--bg-page)" stroke="var(--outline-variant)"/>
+                <text x="30" y="158" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--navy)">Eukaryotic Chromatin &amp; Replication</text>
+                <!-- Histone coils -->
+                <circle cx="52" cy="198" r="13" fill="var(--lavender)" stroke="var(--lavender-ink)" stroke-width="2"/>
+                <circle cx="88" cy="198" r="13" fill="var(--lavender)" stroke="var(--lavender-ink)" stroke-width="2"/>
+                <circle cx="124" cy="198" r="13" fill="var(--lavender)" stroke="var(--lavender-ink)" stroke-width="2"/>
+                <path d="M30,198 Q52,218 70,198 Q88,178 106,198 Q124,218 148,198" fill="none" stroke="var(--deep-blue)" stroke-width="2.5"/>
+                <text x="88" y="236" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="var(--lavender-ink)">DNA + Histones = Chromatin</text>
+
+                <!-- Arrow S phase -->
+                <line x1="166" y1="198" x2="210" y2="198" stroke="var(--teal)" stroke-width="2.5"/>
+                <text x="188" y="188" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="var(--teal-accessible)">S Phase</text>
+
+                <!-- Sister chromatids -->
+                <path d="M236,164 C236,154 250,154 250,164 L250,190 C250,196 245,198 245,202 C245,206 250,208 250,214 L250,238 C250,248 236,248 236,238 L236,214 C236,208 241,206 241,202 C241,198 236,196 236,190 Z" fill="var(--light-blue)" stroke="var(--deep-blue)" stroke-width="2"/>
+                <path d="M256,164 C256,154 270,154 270,164 L270,190 C270,196 265,198 265,202 C265,206 270,208 270,214 L270,238 C270,248 256,248 256,238 L256,214 C256,208 261,206 261,202 C261,198 256,196 256,190 Z" fill="var(--light-blue)" stroke="var(--deep-blue)" stroke-width="2"/>
+                <circle cx="253" cy="202" r="5" fill="var(--navy)"/>
+                <text x="284" y="188" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="var(--navy)">Two identical</text>
+                <text x="284" y="203" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="var(--navy)">sister chromatids</text>
+                <text x="284" y="220" font-family="Inter, sans-serif" font-size="9.5" fill="var(--muted-text)">Joined at centromere</text>
+              </svg>
+            </div>
+          </div>
+        </article>
+
+        <!-- MODULE 7: CHROMOSOME NUMBER -->
+        <article class="lesson-panel" id="mod-7">
+          <div class="lesson-header">
+            <div class="lesson-title-group">
+              <span class="lesson-number">TOPIC 3.1.7 · MODULE 7</span>
+              <h2 class="lesson-heading">Chromosome Number: Haploid (n) vs. Diploid (2n)</h2>
+            </div>
+            <button type="button" class="complete-toggle" data-toggle-module="7" onclick="toggleModuleComplete(7)">Mark Complete</button>
+          </div>
+
+          <div class="lesson-grid">
+            <div class="prose-col">
+              <div class="term-grid">
+                <div class="term-card">
+                  <div class="term-name">Haploid Nuclei (n)</div>
+                  <div class="term-def">Contain <strong>one complete set</strong> of chromosomes (half the body cell number). Human gametes (egg and sperm) have <strong>n = 23</strong>, produced by meiosis (reduction division).</div>
+                </div>
+                <div class="term-card">
+                  <div class="term-name">Diploid Nuclei (2n)</div>
+                  <div class="term-def">Contain <strong>two complete sets</strong> (pairs of homologous chromosomes). Nearly all human body cells (except anucleate red blood cells) have <strong>2n = 46</strong>.</div>
+                </div>
+              </div>
+
+              <div class="info-panel positive">
+                <div class="info-panel-title">Advantages of Being Diploid</div>
+                <ul style="font-size:0.93rem;">
+                  <li><strong>Protection against harmful recessive alleles:</strong> Having two alleles means a functioning allele can mask a recessive harmful mutation.</li>
+                  <li><strong>Hybrid vigour:</strong> Heterozygotes with two different alleles often exhibit strong growth and general good health.</li>
+                  <li><strong>Species viability:</strong> Gametes must carry matching haploid sets (n + n = 2n) for the zygote to be viable. Rare polyploidy can occur, such as hexaploid bread wheat (<em>Triticum aestivum</em>, <strong>6n</strong>).</li>
+                </ul>
+              </div>
+
+              <div class="info-panel lavender">
+                <div class="info-panel-title">Examiner Tip</div>
+                <p>To find the haploid chromosome number from a diploid count, divide by 2. For example, dogs have <strong>2n = 78</strong> in somatic cells, so dog gametes have <strong>n = 39</strong> chromosomes.</p>
+              </div>
+            </div>
+
+            <div class="diagram-box">
+              <div class="diagram-title">Interactive Ploidy &amp; Species Chromosome Calculator</div>
+              <div class="control-bar">
+                <div class="field-group" style="flex:1 1 200px;">
+                  <label class="field-label" for="species-select">Choose Reference Species</label>
+                  <select class="bio-select" id="species-select" onchange="updatePloidyFromSpecies(this.value)">
+                    <option value="46">Human (Homo sapiens) — 2n = 46</option>
+                    <option value="78">Dog (Canis lupus familiaris) — 2n = 78</option>
+                    <option value="48">Chimpanzee (Pan troglodytes) — 2n = 48</option>
+                    <option value="24">Rice (Oryza sativa) — 2n = 24</option>
+                    <option value="14">Pea plant (Pisum sativum) — 2n = 14</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="diploid-input">Or Enter Diploid (2n)</label>
+                  <input class="bio-input mono" type="number" id="diploid-input" min="2" max="200" step="2" value="46" oninput="updatePloidyFromInput(this.value)">
+                </div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-md);margin-bottom:var(--space-md);">
+                <div style="background:var(--white);border:1px solid var(--outline-variant);border-radius:var(--rounded);padding:var(--space-md);text-align:center;">
+                  <div style="font-size:0.78rem;font-weight:700;color:var(--muted-text);text-transform:uppercase;">Haploid Gamete (n)</div>
+                  <div class="mono" style="font-size:2rem;font-weight:700;color:var(--teal-accessible);" id="ploidy-n-val">23</div>
+                  <div style="font-size:0.82rem;color:var(--main-text);">Chromosomes in egg / sperm</div>
+                </div>
+                <div style="background:var(--navy);color:var(--white);border-radius:var(--rounded);padding:var(--space-md);text-align:center;">
+                  <div style="font-size:0.78rem;font-weight:700;color:var(--light-blue);text-transform:uppercase;">Diploid Zygote (2n)</div>
+                  <div class="mono" style="font-size:2rem;font-weight:700;color:var(--white);" id="ploidy-2n-val">46</div>
+                  <div style="font-size:0.82rem;color:var(--light-blue);" id="ploidy-pairs-val">23 homologous pairs</div>
+                </div>
+              </div>
+              <p class="diagram-caption" id="ploidy-note">
+                Meiosis halves 2n = 46 into haploid n = 23 gametes; fertilisation restores 2n = 46 in the zygote.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- MODULE 8: SEX DETERMINATION -->
+        <article class="lesson-panel" id="mod-8">
+          <div class="lesson-header">
+            <div class="lesson-title-group">
+              <span class="lesson-number">TOPIC 3.1.8 · MODULE 8</span>
+              <h2 class="lesson-heading">Sex Determination: Autosomes &amp; XX / XY Chromosomes</h2>
+            </div>
+            <button type="button" class="complete-toggle" data-toggle-module="8" onclick="toggleModuleComplete(8)">Mark Complete</button>
+          </div>
+
+          <div class="lesson-grid">
+            <div class="prose-col">
+              <div class="info-panel">
+                <div class="info-panel-title">Entire Chromosome Pair Determines Sex</div>
+                <p>Unlike traits governed by individual genes, biological sex in mammals is determined by an entire pair of sex chromosomes (<strong>pair 23 in humans</strong>): females are <strong>XX</strong> and males are <strong>XY</strong>.</p>
+              </div>
+              <ul>
+                <li><strong>Autosomes (Pairs 1–22):</strong> Carry genes unrelated to sex determination.</li>
+                <li><strong>Role of the Father:</strong> Every egg carries an <strong>X</strong> chromosome. Half of a father’s sperm carry <strong>X</strong> and half carry <strong>Y</strong>—so the sperm that fertilises the egg determines the sex of the child.</li>
+                <li><strong>Species scope:</strong> The XX (female) / XY (male) rule applies to mammals, though not all organisms.</li>
+              </ul>
+            </div>
+
+            <div class="diagram-box">
+              <div class="diagram-title">Interactive Fertilisation Cross (50% Female / 50% Male)</div>
+              <div class="seg-group" style="margin-bottom:var(--space-md);">
+                <button type="button" class="seg-btn active" id="sex-btn-x" onclick="setSpermType('X')">Sperm carries X</button>
+                <button type="button" class="seg-btn" id="sex-btn-y" onclick="setSpermType('Y')">Sperm carries Y</button>
+              </div>
+              <svg viewBox="0 0 400 165" width="100%" role="img" aria-label="XX and XY sex chromosome fertilisation cross diagram">
+                <rect x="0" y="0" width="400" height="165" rx="10" fill="var(--white)"/>
+                <circle cx="70" cy="82" r="36" fill="var(--lavender)" stroke="var(--lavender-ink)" stroke-width="2"/>
+                <text x="70" y="77" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--lavender-ink)">Egg (n)</text>
+                <text x="70" y="96" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="var(--navy)">X</text>
+
+                <text x="128" y="88" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="700" fill="var(--muted-text)">+</text>
+
+                <circle cx="186" cy="82" r="36" fill="var(--light-blue)" stroke="var(--teal)" stroke-width="2"/>
+                <text x="186" y="77" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--navy)">Sperm (n)</text>
+                <text id="sperm-chrom-svg" x="186" y="96" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="var(--deep-blue)">X</text>
+
+                <text x="244" y="88" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="700" fill="var(--muted-text)">=</text>
+
+                <rect x="272" y="34" width="110" height="96" rx="12" fill="var(--navy)"/>
+                <text x="327" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="var(--light-blue)">Zygote Pair 23</text>
+                <text id="zygote-sex-svg" x="327" y="92" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="22" font-weight="700" fill="var(--teal)">XX</text>
+                <text id="zygote-label-svg" x="327" y="114" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--white)">Female Offspring</text>
+              </svg>
+            </div>
+          </div>
+        </article>
+
+        <!-- MODULE 9: KARYOGRAMS -->
+        <article class="lesson-panel" id="mod-9">
+          <div class="lesson-header">
+            <div class="lesson-title-group">
+              <span class="lesson-number">TOPIC 3.1.9 · MODULE 9</span>
+              <h2 class="lesson-heading">Karyograms &amp; Diagnosing Non-Disjunction (Down Syndrome)</h2>
+            </div>
+            <button type="button" class="complete-toggle" data-toggle-module="9" onclick="toggleModuleComplete(9)">Mark Complete</button>
+          </div>
+
+          <div class="lesson-grid">
+            <div class="prose-col">
+              <div class="info-panel">
+                <div class="info-panel-title">Karyograms &amp; Karyotypes</div>
+                <p>A <strong>karyogram</strong> displays an organism’s chromosomes photographed during metaphase and arranged in homologous pairs by decreasing size and banding pattern.</p>
+              </div>
+              <p>
+                <strong>Chromosome mutations</strong> alter chromosome number rather than single DNA bases. During meiosis, <strong>non-disjunction</strong> occurs when homologous chromosomes or sister chromatids fail to separate, producing a gamete with an extra chromosome (<strong>n + 1</strong>) or a missing chromosome (<strong>n − 1</strong>).
+              </p>
+              <div class="info-panel lavender">
+                <div class="info-panel-title">Diagnosing Down Syndrome (Trisomy 21)</div>
+                <p>When a gamete carrying two copies of chromosome 21 fuses with a normal gamete, the resulting zygote has <strong>three copies of chromosome 21</strong> (47 chromosomes total), clearly visible at position 21 on a human karyogram.</p>
+              </div>
+              <div id="karyo-inspector" class="info-panel navy">
+                <div class="info-panel-title" id="karyo-inspect-title">Pair Inspector</div>
+                <p id="karyo-inspect-text">Select any chromosome pair in the interactive karyogram to inspect its classification and copy count.</p>
+              </div>
+            </div>
+
+            <div class="diagram-box">
+              <div class="diagram-title">Interactive Human Karyogram Explorer</div>
+              <div class="seg-group" style="margin-bottom:var(--space-md);">
+                <button type="button" class="seg-btn active" id="karyo-btn-female" onclick="setKaryogramMode('female')">46, XX (Normal Female)</button>
+                <button type="button" class="seg-btn" id="karyo-btn-male" onclick="setKaryogramMode('male')">46, XY (Normal Male)</button>
+                <button type="button" class="seg-btn" id="karyo-btn-t21" onclick="setKaryogramMode('t21')">47, Trisomy 21 (Down Syndrome)</button>
+              </div>
+              <div class="karyogram-grid" id="karyogram-grid" aria-label="Interactive 23-pair human karyogram"></div>
+              <p class="diagram-caption" id="karyo-summary-caption">
+                Showing 22 pairs of autosomes plus sex chromosome pair 23 (XX). Total chromosome count: <strong>46</strong>.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- MODULE 10: DATABASES -->
+        <article class="lesson-panel" id="mod-10">
+          <div class="lesson-header">
+            <div class="lesson-title-group">
+              <span class="lesson-number">TOPIC 3.1.10 · MODULE 10</span>
+              <h2 class="lesson-heading">Skills: Using Bioinformatics Databases (GenBank &amp; BLAST)</h2>
+            </div>
+            <button type="button" class="complete-toggle" data-toggle-module="10" onclick="toggleModuleComplete(10)">Mark Complete</button>
+          </div>
+
+          <div class="lesson-grid">
+            <div class="prose-col">
+              <div class="info-panel">
+                <div class="info-panel-title">Comparing Base Sequences Across Species</div>
+                <p>Online databases such as <strong>GenBank</strong> store DNA and protein sequences from organisms across all three domains. The <strong>BLAST</strong> (Basic Local Alignment Search Tool) algorithm aligns homologous sequences to reveal base differences.</p>
+              </div>
+              <p>
+                <strong>Cytochrome C</strong> is a conserved respiratory protein present in virtually all aerobic organisms, making its gene and amino acid sequence ideal for quantifying <strong>evolutionary relationships</strong>: the more base differences between two species, the further apart they diverged.
+              </p>
+              <details class="deep-dive">
+                <summary>How to Execute a Cytochrome C Comparison in IB Practical Work</summary>
+                <ol style="font-size:0.9rem;color:var(--main-text);">
+                  <li>Search GenBank for the cytochrome C nucleotide or amino acid sequence of a reference species (e.g. <em>Homo sapiens</em>).</li>
+                  <li>Run a BLAST alignment against target species across diverse taxa.</li>
+                  <li>Count exact base or amino acid substitutions to rank evolutionary proximity.</li>
+                </ol>
+              </details>
+            </div>
+
+            <div class="diagram-box">
+              <div class="diagram-title">Interactive Cytochrome C Sequence Alignment (BLAST Simulation)</div>
+              <div class="field-group" style="margin-bottom:var(--space-md);">
+                <label class="field-label" for="blast-species-select">Compare <em>Homo sapiens</em> Reference Against:</label>
+                <select class="bio-select" id="blast-species-select" onchange="updateBlastView(this.value)">
+                  <option value="chimp">Pan troglodytes (Chimpanzee)</option>
+                  <option value="dog">Canis lupus familiaris (Dog)</option>
+                  <option value="yeast">Saccharomyces cerevisiae (Yeast)</option>
+                </select>
+              </div>
+              <div class="blast-box" id="blast-output">
+                <!-- Populated by JS -->
+              </div>
+              <p class="diagram-caption" id="blast-caption"></p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Interactive Flashcards -->
+    <section class="section" id="flashcards">
+      <div class="container">
+        <div class="section-header">
+          <div class="kicker">Active Recall</div>
+          <h2 class="section-title">Topic 3.1 Key Terminology Flashcards</h2>
+          <p class="section-subtitle">Click or press Space/Enter on the card to reveal the IB Biology HL definition, then mark whether you have mastered it.</p>
+        </div>
+
+        <div class="flashcard-stage">
+          <div class="flashcard" id="flashcard-box" tabindex="0" role="button" aria-label="Flip flashcard" onclick="flipFlashcard()" onkeydown="handleFlashcardKey(event)">
+            <div class="flashcard-meta">
+              <span id="fc-counter">Card 1 of 12</span>
+              <span id="fc-side-label">TERM — CLICK TO FLIP</span>
+            </div>
+            <div class="flashcard-face">
+              <div class="flashcard-term" id="fc-content">Gene</div>
+            </div>
+            <div class="flashcard-controls" onclick="event.stopPropagation()">
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="prevFlashcard()">Previous</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="nextFlashcard()">Next</button>
+              </div>
+              <button type="button" class="btn btn-teal btn-sm" id="fc-master-btn" onclick="toggleFlashcardMastered()">Mark Mastered</button>
+            </div>
+          </div>
+
+          <div class="diagram-box" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div class="diagram-title">Deck Mastery</div>
+              <p style="font-size:0.92rem;color:var(--muted-text);margin-bottom:var(--space-md);">
+                Master all 12 core terms from Topic 3.1 to sharpen your Paper 1 and Paper 2 terminology precision.
+              </p>
+              <div style="font-size:2rem;font-weight:800;color:var(--navy);font-family:var(--font-headline);" id="fc-mastered-count">0 / 12</div>
+              <div style="font-size:0.85rem;color:var(--teal-accessible);font-weight:600;margin-bottom:var(--space-md);">Terms Mastered</div>
+            </div>
+            <div class="info-panel lavender">
+              <div class="info-panel-title">Study Tip</div>
+              <p style="font-size:0.88rem;">In IB markschemes, defining <strong>allele</strong> as an <em>alternative form of a gene occupying the same locus</em> consistently earns full terminology marks.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Knowledge Check Quiz -->
+    <section class="section" id="quiz">
+      <div class="container">
+        <div class="section-header" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:var(--space-md);">
+          <div>
+            <div class="kicker">Exam Preparation</div>
+            <h2 class="section-title">IB Biology HL Knowledge Check (10 Questions)</h2>
+            <p class="section-subtitle">Test your understanding across all 10 modules. Immediate feedback includes examiner rationale.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="quiz-reset-btn" onclick="resetQuiz(this)">Reset Quiz</button>
+        </div>
+
+        <div class="quiz-card" id="quiz-container">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Revision Checklist -->
+    <section class="section" id="revision-checklist">
+      <div class="container">
+        <div class="section-header">
+          <div class="kicker">Final Review</div>
+          <h2 class="section-title">Topic 3.1 IB Syllabus Revision Checklist</h2>
+          <p class="section-subtitle">Check off each learning target as you feel confident explaining it without notes. Your progress saves automatically.</p>
+        </div>
+
+        <div class="checklist-grid" id="checklist-container">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>IB Biology HL · Topic 3.1 Learning Hub</strong> — Genes &amp; Chromosomes
+        </div>
+        <div class="footer-muted">
+          Content aligned with IB DP Biology HL Topic 3.1 curriculum standards &amp; source reference <em>3.1 Genes &amp; Chromosomes</em>.
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // Curriculum Data
+    const FLASHCARDS = [
+      { term: `Gene`, def: `A heritable factor consisting of a length of DNA that occupies a specific locus and codes for a specific polypeptide.` },
+      { term: `Locus (pl. Loci)`, def: `The exact physical position of a gene on a particular chromosome.` },
+      { term: `Allele`, def: `An alternative, specific form of a gene occupying the same locus on homologous chromosomes, differing by one or a few bases.` },
+      { term: `SNP (Single Nucleotide Polymorphism)`, def: `An exact position in a DNA sequence where individual bases differ between alleles.` },
+      { term: `Homozygous vs. Heterozygous`, def: `Homozygous: two identical alleles at a locus. Heterozygous: two different alleles at the same locus.` },
+      { term: `Gene Mutation`, def: `A random change in the sequence of base pairs in a DNA molecule (often during S-phase replication), which may form a new allele.` },
+      { term: `Genome`, def: `The whole of the genetic information of an organism (all coding genes and non-coding sequences).` },
+      { term: `Plasmid`, def: `A small, circular, extra-chromosomal DNA molecule found in prokaryotes that often carries genes for adaptability such as antibiotic resistance.` },
+      { term: `Nucleosome / Chromatin`, def: `Eukaryotic linear DNA tightly coiled around histone proteins for compact storage and regulation.` },
+      { term: `Haploid (n) vs. Diploid (2n)`, def: `Haploid nuclei contain one complete set of chromosomes (gametes, n=23 in humans); diploid nuclei contain two homologous sets (somatic cells, 2n=46).` },
+      { term: `Autosomes vs. Sex Chromosomes`, def: `Autosomes (pairs 1–22 in humans) do not determine sex; pair 23 (XX female, XY male) determines biological sex.` },
+      { term: `Non-Disjunction`, def: `Failure of homologous chromosomes or sister chromatids to separate during meiosis, producing gametes with extra or missing chromosomes (e.g. Trisomy 21).` }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `1. Which statement accurately describes the relationship between a gene and a locus?`,
+        opts: [
+          `A gene occupies a specific physical locus on a particular chromosome.`,
+          `Different alleles of the same gene occupy different loci on non-homologous chromosomes.`,
+          `A locus contains only one base pair of DNA.`,
+          `Organisms with larger bodies always have more gene loci.`
+        ],
+        ans: 0,
+        why: `Every gene has a fixed physical position (locus) on a specific chromosome; alleles of that gene always share the same locus.`
+      },
+      {
+        q: `2. Which species comparison best illustrates why gene number does not correlate with organism complexity?`,
+        opts: [
+          `Humans have 46 genes while dogs have 78 genes.`,
+          `A water flea (~31,000 genes) has more genes than a human (~20,000 genes).`,
+          `E. coli has 20,000 genes, matching humans.`,
+          `Dogs have more genes than all multicellular animals.`
+        ],
+        ans: 1,
+        why: `Water fleas have ~31,000 genes compared to ~20,000 in humans and ~19,000 in dogs, showing gene count is unrelated to organism sophistication.`
+      },
+      {
+        q: `3. Two homologous chromosomes carry different alleles at the ABO blood group locus. Which term describes this individual?`,
+        opts: [
+          `Haploid`,
+          `Homozygous`,
+          `Heterozygous`,
+          `Polyploid`
+        ],
+        ans: 2,
+        why: `When the two alleles at a given locus on homologous chromosomes are different, the individual is heterozygous.`
+      },
+      {
+        q: `4. When is a random gene mutation most likely to occur, and when can it be inherited by offspring?`,
+        opts: [
+          `During cytokinesis; inherited if in skin cells`,
+          `During S-phase DNA replication; inherited only if present in gametes`,
+          `During G1 growth; inherited from any somatic cell`,
+          `During translation; inherited via ribosomes`
+        ],
+        ans: 1,
+        why: `Copying errors are most likely during S-phase DNA replication. Only mutations present in gametes are passed to offspring; somatic mutations die with the cell.`
+      },
+      {
+        q: `5. What was a central finding of the Human Genome Project?`,
+        opts: [
+          `Humans share only 50% of their base sequences with one another.`,
+          `Humans share 99.9% of their base sequences, with SNPs driving diversity.`,
+          `Humans contain plasmids inside red blood cell nuclei.`,
+          `All human mutations are lethal before birth.`
+        ],
+        ans: 1,
+        why: `The HGP showed all humans share ~99.9% of base sequences, while SNPs account for individual variation and disease risk links.`
+      },
+      {
+        q: `6. How does prokaryotic chromosomal DNA differ from eukaryotic chromosomal DNA?`,
+        opts: [
+          `Prokaryotic DNA is linear and bound to histones.`,
+          `Prokaryotic DNA is circular, naked (no histones), and often accompanied by plasmids.`,
+          `Eukaryotic DNA lacks centromeres and sister chromatids.`,
+          `Prokaryotes have 23 homologous pairs in a nucleus.`
+        ],
+        ans: 1,
+        why: `Prokaryotes possess circular, naked DNA in the nucleoid and often carry small circular plasmids, whereas eukaryotes have linear DNA wrapped around histones.`
+      },
+      {
+        q: `7. A dog somatic cell has a diploid chromosome number of 2n = 78. How many chromosomes are present in a dog sperm cell?`,
+        opts: [
+          `156`,
+          `78`,
+          `39`,
+          `23`
+        ],
+        ans: 2,
+        why: `Gametes are haploid (n). Dividing the diploid number (2n = 78) by 2 gives n = 39 chromosomes.`
+      },
+      {
+        q: `8. Why does the father determine the biological sex of a human child?`,
+        opts: [
+          `Only male autosomes (pairs 1–22) carry sex genes.`,
+          `Mothers produce equal numbers of X and Y eggs.`,
+          `Half of a father’s sperm carry an X chromosome and half carry a Y chromosome.`,
+          `Red blood cells donate the Y chromosome at fertilisation.`
+        ],
+        ans: 2,
+        why: `Maternal eggs always carry an X chromosome. The fertilising sperm carries either X (producing XX female) or Y (producing XY male).`
+      },
+      {
+        q: `9. On a human karyogram, what visual evidence indicates Down syndrome?`,
+        opts: [
+          `Three copies of chromosome 21 (Trisomy 21) due to non-disjunction`,
+          `Absence of chromosome pair 1`,
+          `Two Y chromosomes at pair 23`,
+          `Presence of circular plasmids beside pair 12`
+        ],
+        ans: 0,
+        why: `Non-disjunction during meiosis can leave a gamete with an extra copy of chromosome 21, resulting in three copies (47 total) visible on a karyogram.`
+      },
+      {
+        q: `10. Why is the cytochrome C gene widely used in GenBank and BLAST database comparisons?`,
+        opts: [
+          `It is only found in bacteria.`,
+          `It is present across organisms in all three domains, allowing evolutionary distance to be measured from sequence differences.`,
+          `It never mutates in any species.`,
+          `It determines human blood group.`
+        ],
+        ans: 1,
+        why: `Cytochrome C is conserved across all three domains; aligning sequences via BLAST reveals base differences proportional to evolutionary distance.`
+      }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      `3.1.1: Define gene, polypeptide, heritable characteristic, and locus.`,
+      `3.1.1: Explain why gene number does not correlate with organism complexity (human vs. water flea).`,
+      `3.1.2: Explain how alleles differ by single bases (SNPs) while sharing the same locus.`,
+      `3.1.3: Trace a base substitution mutation (e.g. sickle cell anaemia) and contrast somatic vs. gamete inheritance.`,
+      `3.1.4: Summarise key outcomes of the Human Genome Project (bioinformatics, disease links, ELSI).`,
+      `3.1.5: Describe prokaryotic circular naked DNA and the role of plasmids.`,
+      `3.1.6: Explain eukaryotic DNA coiling around histones and formation of sister chromatids.`,
+      `3.1.7: Calculate haploid (n) and diploid (2n) chromosome counts and explain advantages of diploidy.`,
+      `3.1.8: Distinguish autosomes (1–22) from sex chromosomes (XX/XY) and explain paternal sex determination.`,
+      `3.1.9 & 3.1.10: Interpret human karyograms for trisomy 21 and compare cytochrome C sequences via BLAST.`
+    ];
+
+    const BLAST_DATA = {
+      chimp: {
+        species: `Pan troglodytes`,
+        ref:  `ATGGGTGATGTTGAGAAAGGCAAGAAGATTTTTATTATGAAGTGTTCCCAG`,
+        comp: `ATGGGTGATGTTGAGAAAGGCAAGAAGATTTTTATTATGAAGTGTTCCCAG`,
+        diffs: 0,
+        note: `0 base differences in this conserved cytochrome C coding segment — indicating extremely close evolutionary divergence between humans and chimpanzees.`
+      },
+      dog: {
+        species: `Canis lupus familiaris`,
+        ref:  `ATGGGTGATGTTGAGAAAGGCAAGAAGATTTTTATTATGAAGTGTTCCCAG`,
+        comp: `ATGGGTGATGTTGAGAAAGGCAAGAAGATTTTTGTTCAGAAGTGTTCCCAG`,
+        diffs: 3,
+        note: `3 base substitutions highlighted in teal — reflecting moderate evolutionary distance between two mammalian lineages.`
+      },
+      yeast: {
+        species: `Saccharomyces cerevisiae`,
+        ref:  `ATGGGTGATGTTGAGAAAGGCAAGAAGATTTTTATTATGAAGTGTTCCCAG`,
+        comp: `ATGGGTGAAGTAGAAAAGGGCAAGAAGATCTTCAAGATGAAGTGTTCCCAA`,
+        diffs: 11,
+        note: `11 base substitutions highlighted — illustrating greater sequence divergence between humans and single-celled eukaryotic yeast.`
+      }
+    };
+
+    // App State
+    let appState = {
+      completedModules: [],
+      quizAnswers: {},
+      masteredFlashcards: [],
+      checklistDone: [],
+      currentFlashcard: 0
+    };
+    let isCardFlipped = false;
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Safe fallback if running outside host
+      }
+    }
+
+    function updateProgressUI() {
+      const modCount = appState.completedModules.length;
+      const quizCorrect = Object.keys(appState.quizAnswers).filter(idx => {
+        const q = QUIZ_QUESTIONS[Number(idx)];
+        return q && appState.quizAnswers[idx] === q.ans;
+      }).length;
+      const checkCount = appState.checklistDone.length;
+
+      // Weighted overall progress: 10 modules (50%) + 10 checklist (30%) + 10 quiz answered (20%)
+      const quizAnswered = Object.keys(appState.quizAnswers).length;
+      const pct = Math.round(((modCount * 5) + (checkCount * 3) + (quizAnswered * 2)));
+
+      const fillEl = document.getElementById('chapter-progress-fill');
+      const pctText = document.getElementById('progress-pct-text');
+      const barRole = document.getElementById('progress-bar-role');
+      const statMods = document.getElementById('stat-modules');
+      const statQuiz = document.getElementById('stat-quiz');
+      const statCheck = document.getElementById('stat-checklist');
+
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (pctText) pctText.textContent = `${pct}%`;
+      if (barRole) barRole.setAttribute('aria-valuenow', String(pct));
+      if (statMods) statMods.textContent = `${modCount} / 10 Modules`;
+      if (statQuiz) statQuiz.textContent = `Quiz: ${quizCorrect} / 10`;
+      if (statCheck) statCheck.textContent = `Checklist: ${checkCount} / 10`;
+
+      // Update module cards and buttons
+      for (let i = 1; i <= 10; i++) {
+        const done = appState.completedModules.includes(i);
+        const card = document.querySelector(`[data-module-card="${i}"]`);
+        if (card) card.classList.toggle('completed', done);
+        const btns = document.querySelectorAll(`[data-toggle-module="${i}"]`);
+        btns.forEach(btn => {
+          btn.classList.toggle('is-done', done);
+          btn.textContent = done ? `Completed` : (btn.closest('.lesson-header') ? `Done: 3.1.${i}` : `Mark Complete`);
+        });
+      }
+    }
+
+    function toggleModuleComplete(num) {
+      const idx = appState.completedModules.indexOf(num);
+      if (idx >= 0) {
+        appState.completedModules.splice(idx, 1);
+      } else {
+        appState.completedModules.push(num);
+      }
+      updateProgressUI();
+      persistState();
+    }
+
+    // Module 2: Allele View
+    function setAlleleView(mode) {
+      const btnHet = document.getElementById('allele-mode-het');
+      const btnHom = document.getElementById('allele-mode-hom');
+      const rect = document.getElementById('paternal-locus2-rect');
+      const txt = document.getElementById('paternal-locus2-txt');
+      const lbl = document.getElementById('locus2-label');
+      const cap = document.getElementById('allele-caption');
+
+      if (btnHet) btnHet.classList.toggle('active', mode === 'het');
+      if (btnHom) btnHom.classList.toggle('active', mode === 'hom');
+
+      if (mode === 'het') {
+        if (rect) rect.setAttribute('fill', 'var(--lavender-ink)');
+        if (txt) { txt.textContent = `a`; txt.setAttribute('fill', 'var(--white)'); }
+        if (lbl) lbl.textContent = `Locus 2: Heterozygous (A, a)`;
+        if (cap) cap.innerHTML = `In a <strong>heterozygous</strong> pair, the maternal and paternal homologous chromosomes carry the same gene at Locus 2, but different alleles (<strong>A</strong> vs. <strong>a</strong>) differing by one or a few SNPs.`;
+      } else {
+        if (rect) rect.setAttribute('fill', 'var(--teal)');
+        if (txt) { txt.textContent = `A`; txt.setAttribute('fill', 'var(--navy)'); }
+        if (lbl) lbl.textContent = `Locus 2: Homozygous (A, A)`;
+        if (cap) cap.innerHTML = `In a <strong>homozygous</strong> pair, both homologous chromosomes carry the <strong>identical allele</strong> (<strong>A</strong> and <strong>A</strong>) at Locus 2.`;
+      }
+    }
+
+    // Module 3: Substitution Simulator
+    function setSubstitutionBase(variant) {
+      const btnA = document.getElementById('sub-btn-a');
+      const btnT = document.getElementById('sub-btn-t');
+      const btnGaa = document.getElementById('sub-btn-gaa');
+      const midBase = document.getElementById('sub-mid-base');
+      const endBase = document.getElementById('sub-end-base');
+      const mrna = document.getElementById('sub-mrna-text');
+      const aa = document.getElementById('sub-aa-text');
+      const pill = document.getElementById('sub-status-pill');
+      const desc = document.getElementById('sub-outcome-desc');
+
+      if (btnA) btnA.classList.toggle('active', variant === 'A');
+      if (btnT) btnT.classList.toggle('active', variant === 'T');
+      if (btnGaa) btnGaa.classList.toggle('active', variant === 'GAA');
+
+      if (variant === 'A') {
+        if (midBase) { midBase.textContent = `A`; midBase.className = `base-btn target-base`; }
+        if (endBase) { endBase.textContent = `G`; endBase.className = `base-btn`; }
+        if (mrna) mrna.textContent = `mRNA: GAG`;
+        if (aa) aa.textContent = `Glutamic acid (Glu)`;
+        if (pill) { pill.textContent = `Normal Phenotype`; pill.style.background = `var(--light-blue)`; pill.style.color = `var(--navy)`; }
+        if (desc) desc.textContent = `Normal haemoglobin forms soluble, flexible biconcave red blood cells capable of efficient oxygen transport.`;
+      } else if (variant === 'T') {
+        if (midBase) { midBase.textContent = `T`; midBase.className = `base-btn mutated`; }
+        if (endBase) { endBase.textContent = `G`; endBase.className = `base-btn`; }
+        if (mrna) mrna.textContent = `mRNA: GUG`;
+        if (aa) aa.textContent = `Valine (Val)`;
+        if (pill) { pill.textContent = `Harmful Mutation (HbS)`; pill.style.background = `var(--error-bg)`; pill.style.color = `var(--error)`; }
+        if (desc) desc.textContent = `Substituting A → T replaces polar glutamic acid with hydrophobic valine, causing haemoglobin molecules to stick together and distort red blood cells into sickle shapes.`;
+      } else {
+        if (midBase) { midBase.textContent = `A`; midBase.className = `base-btn target-base`; }
+        if (endBase) { endBase.textContent = `A`; endBase.className = `base-btn mutated`; }
+        if (mrna) mrna.textContent = `mRNA: GAA`;
+        if (aa) aa.textContent = `Glutamic acid (Glu)`;
+        if (pill) { pill.textContent = `Neutral (Silent) Mutation`; pill.style.background = `var(--positive-bg)`; pill.style.color = `var(--positive)`; }
+        if (desc) desc.textContent = `Because the genetic code is degenerate, changing GAG to GAA still codes for glutamic acid—leaving the polypeptide and phenotype unaffected.`;
+      }
+    }
+
+    // Module 7: Ploidy Calculator (dedicated dual handlers)
+    function renderPloidy(diploidVal) {
+      let n2 = parseInt(diploidVal, 10);
+      if (isNaN(n2) || n2 < 2) n2 = 2;
+      if (n2 % 2 !== 0) n2 = n2 + 1;
+      const n = n2 / 2;
+
+      const elN = document.getElementById('ploidy-n-val');
+      const el2N = document.getElementById('ploidy-2n-val');
+      const elPairs = document.getElementById('ploidy-pairs-val');
+      const elNote = document.getElementById('ploidy-note');
+
+      if (elN) elN.textContent = String(n);
+      if (el2N) el2N.textContent = String(n2);
+      if (elPairs) elPairs.textContent = `${n} homologous pairs`;
+      if (elNote) elNote.textContent = `Meiosis halves 2n = ${n2} into haploid n = ${n} gametes; fertilisation restores 2n = ${n2} in the zygote.`;
+    }
+
+    function updatePloidyFromSpecies(val) {
+      const inp = document.getElementById('diploid-input');
+      if (inp) inp.value = val;
+      renderPloidy(val);
+    }
+
+    function updatePloidyFromInput(val) {
+      renderPloidy(val);
+    }
+
+    // Module 8: Sex Determination
+    function setSpermType(type) {
+      const btnX = document.getElementById('sex-btn-x');
+      const btnY = document.getElementById('sex-btn-y');
+      const spermTxt = document.getElementById('sperm-chrom-svg');
+      const zygoteTxt = document.getElementById('zygote-sex-svg');
+      const labelTxt = document.getElementById('zygote-label-svg');
+
+      if (btnX) btnX.classList.toggle('active', type === 'X');
+      if (btnY) btnY.classList.toggle('active', type === 'Y');
+
+      if (type === 'X') {
+        if (spermTxt) spermTxt.textContent = `X`;
+        if (zygoteTxt) zygoteTxt.textContent = `XX`;
+        if (labelTxt) labelTxt.textContent = `Female Offspring`;
+      } else {
+        if (spermTxt) spermTxt.textContent = `Y`;
+        if (zygoteTxt) zygoteTxt.textContent = `XY`;
+        if (labelTxt) labelTxt.textContent = `Male Offspring`;
+      }
+    }
+
+    // Module 9: Karyogram Explorer
+    let currentKaryoMode = 'female';
+    let selectedKaryoPair = 21;
+
+    function inspectKaryoPair(pairNum) {
+      selectedKaryoPair = pairNum;
+      renderKaryogram();
+      const titleEl = document.getElementById('karyo-inspect-title');
+      const textEl = document.getElementById('karyo-inspect-text');
+      if (!titleEl || !textEl) return;
+
+      if (pairNum === 23) {
+        titleEl.textContent = `Pair 23 — Sex Chromosomes`;
+        if (currentKaryoMode === 'male') {
+          textEl.textContent = `XY configuration (one larger X chromosome and one smaller Y chromosome) — determines biological male sex.`;
+        } else {
+          textEl.textContent = `XX configuration (two homologous X chromosomes) — determines biological female sex.`;
+        }
+      } else if (pairNum === 21 && currentKaryoMode === 't21') {
+        titleEl.textContent = `Pair 21 — Trisomy 21 (Non-Disjunction)`;
+        textEl.textContent = `Three copies of chromosome 21 are present instead of two, diagnosing Down syndrome (47 chromosomes total).`;
+      } else {
+        titleEl.textContent = `Pair ${pairNum} — Autosome Pair`;
+        textEl.textContent = `Homologous autosomes carrying the same genes at the same loci (one inherited maternally, one paternally). Autosomes have no role in sex determination.`;
+      }
+    }
+
+    function renderKaryogram() {
+      const grid = document.getElementById('karyogram-grid');
+      if (!grid) return;
+
+      let html = ``;
+      for (let i = 1; i <= 23; i++) {
+        const isTrisomy = (i === 21 && currentKaryoMode === 't21');
+        const isSex = (i === 23);
+        const h = Math.max(14, 34 - Math.floor(i * 0.8));
+        const selectedClass = selectedKaryoPair === i ? ` selected` : ``;
+        const trisomyClass = isTrisomy ? ` trisomy` : ``;
+
+        let bars = ``;
+        if (isSex) {
+          const yHeight = currentKaryoMode === 'male' ? 14 : 26;
+          bars = `
+            <svg width="28" height="36" viewBox="0 0 28 36" aria-hidden="true">
+              <rect x="4" y="6" width="7" height="26" rx="3.5" fill="var(--teal-accessible)"/>
+              <rect x="17" y="${32 - yHeight}" width="7" height="${yHeight}" rx="3.5" fill="${currentKaryoMode === 'male' ? 'var(--lavender-ink)' : 'var(--teal-accessible)'}"/>
+            </svg>`;
+        } else if (isTrisomy) {
+          bars = `
+            <svg width="34" height="36" viewBox="0 0 34 36" aria-hidden="true">
+              <rect x="3" y="${34 - h}" width="7" height="${h}" rx="3.5" fill="var(--error)"/>
+              <rect x="13" y="${34 - h}" width="7" height="${h}" rx="3.5" fill="var(--error)"/>
+              <rect x="23" y="${34 - h}" width="7" height="${h}" rx="3.5" fill="var(--error)"/>
+            </svg>`;
+        } else {
+          bars = `
+            <svg width="26" height="36" viewBox="0 0 26 36" aria-hidden="true">
+              <rect x="4" y="${34 - h}" width="7" height="${h}" rx="3.5" fill="var(--deep-blue)"/>
+              <rect x="15" y="${34 - h}" width="7" height="${h}" rx="3.5" fill="var(--deep-blue)"/>
+            </svg>`;
+        }
+
+        const label = isSex ? (currentKaryoMode === 'male' ? `23 (XY)` : `23 (XX)`) : String(i);
+        html += `<button type="button" class="karyo-pair${selectedClass}${trisomyClass}" onclick="inspectKaryoPair(${i})" aria-label="Chromosome pair ${label}">
+          ${bars}
+          <span class="karyo-label">${label}</span>
+        </button>`;
+      }
+      grid.innerHTML = html;
+    }
+
+    function setKaryogramMode(mode) {
+      currentKaryoMode = mode;
+      const bF = document.getElementById('karyo-btn-female');
+      const bM = document.getElementById('karyo-btn-male');
+      const bT = document.getElementById('karyo-btn-t21');
+      const cap = document.getElementById('karyo-summary-caption');
+
+      if (bF) bF.classList.toggle('active', mode === 'female');
+      if (bM) bM.classList.toggle('active', mode === 'male');
+      if (bT) bT.classList.toggle('active', mode === 't21');
+
+      if (cap) {
+        if (mode === 'female') cap.innerHTML = `Showing 22 pairs of autosomes plus sex chromosome pair 23 (XX). Total chromosome count: <strong>46</strong>.`;
+        else if (mode === 'male') cap.innerHTML = `Showing 22 pairs of autosomes plus sex chromosome pair 23 (XY). Total chromosome count: <strong>46</strong>.`;
+        else cap.innerHTML = `Non-disjunction left an extra chromosome at position 21 (<strong>Trisomy 21</strong>). Total chromosome count: <strong>47</strong>.`;
+      }
+      inspectKaryoPair(mode === 't21' ? 21 : (mode === 'male' ? 23 : selectedKaryoPair));
+    }
+
+    // Module 10: BLAST Alignment
+    function updateBlastView(key) {
+      const data = BLAST_DATA[key];
+      const box = document.getElementById('blast-output');
+      const cap = document.getElementById('blast-caption');
+      if (!data || !box) return;
+
+      let compHtml = ``;
+      let matchLine = ``;
+      for (let i = 0; i < data.ref.length; i++) {
+        const r = data.ref[i];
+        const c = data.comp[i];
+        if (r === c) {
+          compHtml += c;
+          matchLine += `|`;
+        } else {
+          compHtml += `<span class="blast-diff">${c}</span>`;
+          matchLine += ` `;
+        }
+      }
+
+      box.innerHTML = `
+        <div><strong>Human (Ref):</strong> ${data.ref}</div>
+        <div style="color:var(--light-blue);"><strong>Alignment:  </strong> ${matchLine}</div>
+        <div><strong>${data.species.slice(0,10).padEnd(11,' ')}:</strong> ${compHtml}</div>
+        <div style="margin-top:8px;color:var(--teal);"><strong>Base Substitutions Detected:</strong> ${data.diffs} / ${data.ref.length} bases</div>
+      `;
+      if (cap) cap.textContent = data.note;
+    }
+
+    // Flashcards
+    function renderFlashcard() {
+      const idx = appState.currentFlashcard;
+      const card = FLASHCARDS[idx];
+      const box = document.getElementById('flashcard-box');
+      const counter = document.getElementById('fc-counter');
+      const sideLbl = document.getElementById('fc-side-label');
+      const content = document.getElementById('fc-content');
+      const masterBtn = document.getElementById('fc-master-btn');
+      const masterCount = document.getElementById('fc-mastered-count');
+
+      if (!card || !content) return;
+      if (counter) counter.textContent = `Card ${idx + 1} of ${FLASHCARDS.length}`;
+      if (box) box.classList.toggle('flipped', isCardFlipped);
+      if (sideLbl) sideLbl.textContent = isCardFlipped ? `DEFINITION — CLICK TO RETURN` : `TERM — CLICK TO FLIP`;
+
+      if (isCardFlipped) {
+        content.className = `flashcard-answer`;
+        content.textContent = card.def;
+      } else {
+        content.className = `flashcard-term`;
+        content.textContent = card.term;
+      }
+
+      const isMastered = appState.masteredFlashcards.includes(idx);
+      if (masterBtn) {
+        masterBtn.textContent = isMastered ? `Mastered` : `Mark Mastered`;
+      }
+      if (masterCount) {
+        masterCount.textContent = `${appState.masteredFlashcards.length} / ${FLASHCARDS.length}`;
+      }
+    }
+
+    function flipFlashcard() {
+      isCardFlipped = !isCardFlipped;
+      renderFlashcard();
+    }
+
+    function handleFlashcardKey(e) {
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        flipFlashcard();
+      }
+    }
+
+    function nextFlashcard() {
+      appState.currentFlashcard = (appState.currentFlashcard + 1) % FLASHCARDS.length;
+      isCardFlipped = false;
+      renderFlashcard();
+      persistState();
+    }
+
+    function prevFlashcard() {
+      appState.currentFlashcard = (appState.currentFlashcard - 1 + FLASHCARDS.length) % FLASHCARDS.length;
+      isCardFlipped = false;
+      renderFlashcard();
+      persistState();
+    }
+
+    function toggleFlashcardMastered() {
+      const idx = appState.currentFlashcard;
+      const pos = appState.masteredFlashcards.indexOf(idx);
+      if (pos >= 0) appState.masteredFlashcards.splice(pos, 1);
+      else appState.masteredFlashcards.push(idx);
+      renderFlashcard();
+      persistState();
+    }
+
+    // Quiz
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      let html = ``;
+      QUIZ_QUESTIONS.forEach((item, qIdx) => {
+        const chosen = appState.quizAnswers[String(qIdx)];
+        const hasChosen = chosen !== undefined;
+        const isRight = hasChosen && chosen === item.ans;
+
+        let optsHtml = ``;
+        item.opts.forEach((optText, oIdx) => {
+          let cls = `quiz-opt-btn`;
+          if (hasChosen) {
+            if (oIdx === item.ans) cls += ` selected-correct`;
+            else if (oIdx === chosen) cls += ` selected-wrong`;
+          }
+          optsHtml += `<button type="button" class="${cls}" onclick="selectQuizOption(${qIdx}, ${oIdx})">${optText}</button>`;
+        });
+
+        const fbClass = hasChosen ? (isRight ? `quiz-feedback show ok` : `quiz-feedback show bad`) : `quiz-feedback`;
+        const fbPrefix = isRight ? `Correct: ` : `Review: `;
+
+        html += `<div class="quiz-q-item">
+          <div class="quiz-q-title">${item.q}</div>
+          <div class="quiz-options">${optsHtml}</div>
+          <div class="${fbClass}">${hasChosen ? `${fbPrefix}${item.why}` : ``}</div>
+        </div>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function selectQuizOption(qIdx, oIdx) {
+      appState.quizAnswers[String(qIdx)] = oIdx;
+      renderQuiz();
+      updateProgressUI();
+      persistState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Click again to confirm reset`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Reset Quiz`;
+      }
+      appState.quizAnswers = {};
+      renderQuiz();
+      updateProgressUI();
+      persistState();
+    }
+
+    // Revision Checklist
+    function renderChecklist() {
+      const container = document.getElementById('checklist-container');
+      if (!container) return;
+
+      let html = ``;
+      CHECKLIST_ITEMS.forEach((text, idx) => {
+        const checked = appState.checklistDone.includes(idx) ? `checked` : ``;
+        html += `<label class="check-item">
+          <input type="checkbox" ${checked} onchange="toggleChecklistItem(${idx}, this.checked)">
+          <span style="font-size:0.93rem;">${text}</span>
+        </label>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function toggleChecklistItem(idx, isChecked) {
+      const pos = appState.checklistDone.indexOf(idx);
+      if (isChecked && pos === -1) appState.checklistDone.push(idx);
+      if (!isChecked && pos >= 0) appState.checklistDone.splice(pos, 1);
+      updateProgressUI();
+      persistState();
+    }
+
+    // Initialize Application
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.completedModules)) appState.completedModules = saved.completedModules;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+            if (Array.isArray(saved.masteredFlashcards)) appState.masteredFlashcards = saved.masteredFlashcards;
+            if (Array.isArray(saved.checklistDone)) appState.checklistDone = saved.checklistDone;
+            if (typeof saved.currentFlashcard === 'number') appState.currentFlashcard = saved.currentFlashcard;
+          }
+        }
+      } catch (e) {
+        // Proceed with defaults
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      renderKaryogram();
+      inspectKaryoPair(21);
+      updateBlastView('chimp');
+      renderFlashcard();
+      renderQuiz();
+      renderChecklist();
+      updateProgressUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
