@@ -1,0 +1,2462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>Goldearn Institute — IBDP Biology HL | Topic 3.4: Genetic Modification &amp; Biotechnology</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Brand & Vitals Surface Tokens */
+      --navy: #142B4A;
+      --deep-blue: #1E4E79;
+      --teal: #20A89E;
+      --teal-text: #146C65;
+      --light-blue: #EAF4FA;
+      --soft-lavender: #F0EDFA;
+      --background: #F8FAFC;
+      --surface: #FFFFFF;
+      --on-surface: #263445;
+      --on-surface-variant: #4A5B6E;
+
+      /* Semantic & Rules */
+      --primary: var(--deep-blue);
+      --on-primary: #FFFFFF;
+      --primary-container: var(--light-blue);
+      --on-primary-container: var(--navy);
+      --secondary-container: var(--soft-lavender);
+      --outline: #8FA3B8;
+      --outline-variant: #D9E4EE;
+
+      --positive: #1B6B46;
+      --positive-bg: #E6F4EC;
+      --warning: #8C5200;
+      --warning-bg: #FEF4E4;
+      --error: #B3261E;
+      --error-bg: #FCECEB;
+      --focus: #20A89E;
+
+      /* Gel & Lab Visualization Tokens */
+      --uv-chamber: #0D1B2A;
+      --uv-chamber-grid: #1E334A;
+      --uv-band: #3EF2C8;
+      --uv-ladder: #9CECE0;
+      --xray-film: #EAEFF5;
+      --xray-band: #142B4A;
+      --gel-matrix: #D7ECF5;
+      --gel-well: #1E4E79;
+      --plasmid-ring: #20A89E;
+      --insert-gene: #D97706;
+      --nucleus-donor: #1E4E79;
+      --enucleated-egg: #6D5BD0;
+
+      /* Typography */
+      --font-headline: 'Figtree', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --display-size: clamp(2.125rem, 1.4rem + 2.6vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.05rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: 0.78rem;
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Shape & Elevation */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+      --top-bar: 6px solid var(--teal);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 2px 6px rgba(20, 43, 74, 0.05), 0 8px 20px rgba(20, 43, 74, 0.04);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--navy);
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+    p:last-child { margin-bottom: 0; }
+    ul, ol {
+      margin: 0 0 var(--space-md) 0;
+      padding-left: var(--space-lg);
+      max-width: 68ch;
+    }
+    li { margin-bottom: var(--space-xs); }
+    button, input, select {
+      font-family: inherit;
+    }
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Top Brand Header (Vitals 6px top bar) */
+    .site-header {
+      background: var(--surface);
+      border-top: var(--top-bar);
+      border-bottom: var(--card-border);
+      padding: var(--space-lg) var(--space-lg) var(--space-md);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .brand-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .brand-seal {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--rounded);
+      background: var(--navy);
+      color: var(--surface);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+      border-bottom: 3px solid var(--teal);
+      flex-shrink: 0;
+    }
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-institute {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+    .brand-course {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--teal-text);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+    .progress-pill-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--light-blue);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+    }
+    .progress-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+    .progress-track {
+      width: 110px;
+      height: 8px;
+      background: var(--surface);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--teal);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+    .hero-kicker {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--teal-text);
+      margin-bottom: var(--space-sm);
+    }
+    .hero-title {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.07;
+      color: var(--navy);
+    }
+    .hero-lede {
+      font-size: 1.125rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-md);
+      max-width: 60ch;
+    }
+    .hero-summary-card {
+      background: var(--light-blue);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--teal);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .hero-summary-title {
+      font-family: var(--font-headline);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .hero-stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .hero-stat {
+      background: var(--surface);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      border: 1px solid var(--outline-variant);
+    }
+    .hero-stat-num {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--deep-blue);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .hero-stat-label {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-top: var(--space-xs);
+    }
+
+    /* Module Anchor Navigation */
+    .module-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      color: var(--navy);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--light-blue);
+      border-color: var(--teal);
+    }
+    .nav-index {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--teal-text);
+    }
+
+    /* Main Layout */
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Module Section Shell */
+    .module-section {
+      display: grid;
+      gap: var(--space-lg);
+      scroll-margin-top: var(--space-lg);
+    }
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 2px solid var(--navy);
+    }
+    .module-kicker {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal-text);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .module-title {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.12;
+    }
+    .module-complete-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--deep-blue);
+      background: var(--surface);
+      color: var(--deep-blue);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .module-complete-btn:hover {
+      background: var(--light-blue);
+    }
+    .module-complete-btn[aria-pressed="true"] {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    /* Subsection & Content Cards */
+    .subhead {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--deep-blue);
+      margin-bottom: var(--space-sm);
+    }
+    .card {
+      background: var(--surface);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .status-card {
+      background: var(--surface);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--teal);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .status-card--info {
+      background: var(--light-blue);
+      border-left-color: var(--deep-blue);
+    }
+    .status-card--lavender {
+      background: var(--soft-lavender);
+      border-left-color: var(--navy);
+    }
+    .status-card--positive {
+      background: var(--positive-bg);
+      border-left-color: var(--positive);
+    }
+    .status-card--error {
+      background: var(--error-bg);
+      border-left-color: var(--error);
+    }
+
+    .callout-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+      margin-bottom: var(--space-xs);
+    }
+    .term {
+      color: var(--teal-text);
+      font-weight: 700;
+    }
+    .mono-val {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Grids */
+    .split-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-even {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Step List */
+    .step-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .step-item {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: start;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+    .step-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded);
+      background: var(--deep-blue);
+      color: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--light-blue);
+      color: var(--navy);
+      border: 1px solid var(--outline-variant);
+    }
+    .chip--teal {
+      background: var(--light-blue);
+      color: var(--teal-text);
+      border-color: var(--teal);
+    }
+    .chip--positive {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .chip--error {
+      background: var(--error-bg);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    /* Interactive Controls */
+    .lab-panel {
+      background: var(--surface);
+      border: 1px solid var(--outline-variant);
+      border-top: 4px solid var(--deep-blue);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .lab-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .lab-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+      min-width: 160px;
+      flex: 1 1 180px;
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .select-input, .number-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--deep-blue);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--deep-blue);
+      color: var(--surface);
+    }
+    .btn-primary:hover {
+      background: var(--navy);
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--deep-blue);
+      border-color: var(--deep-blue);
+    }
+    .btn-secondary:hover {
+      background: var(--light-blue);
+    }
+    .btn-toggle[aria-pressed="true"] {
+      background: var(--navy);
+      color: var(--surface);
+      border-color: var(--navy);
+    }
+
+    /* SVG Diagram Frames */
+    .diagram-frame {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .diagram-frame--dark {
+      background: var(--uv-chamber);
+      border-color: var(--uv-chamber-grid);
+      color: var(--surface);
+    }
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .diagram-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+    }
+
+    /* PCR Stage Selector */
+    .stage-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .stage-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--navy);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .stage-btn:hover { background: var(--light-blue); }
+    .stage-btn[aria-pressed="true"] {
+      background: var(--light-blue);
+      border-color: var(--teal);
+      box-shadow: inset 0 0 0 1px var(--teal);
+    }
+    .stage-temp {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--teal-text);
+    }
+
+    /* DNA Profile Matrix */
+    .gel-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface);
+    }
+    .profile-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .profile-table th, .profile-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      text-align: center;
+    }
+    .profile-table th {
+      background: var(--light-blue);
+      color: var(--navy);
+      font-family: var(--font-label);
+      font-weight: 700;
+    }
+    .profile-table td:first-child, .profile-table th:first-child {
+      text-align: left;
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+    .band-mark {
+      display: inline-block;
+      width: 34px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--navy);
+    }
+    .band-mark--match {
+      background: var(--teal);
+      box-shadow: 0 0 0 2px var(--light-blue);
+    }
+    .band-mark--empty {
+      background: transparent;
+      border: 1px dashed var(--outline-variant);
+    }
+    .row-highlight {
+      background: var(--light-blue);
+    }
+    .col-eliminated {
+      opacity: 0.45;
+    }
+
+    /* Stepper Strip for Insulin & SCNT */
+    .stepper-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .stepper-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--navy);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .stepper-btn:hover { background: var(--light-blue); }
+    .stepper-btn[aria-pressed="true"] {
+      background: var(--deep-blue);
+      color: var(--surface);
+      border-color: var(--deep-blue);
+    }
+
+    /* Comparison Table */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .data-table th {
+      background: var(--light-blue);
+      color: var(--navy);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 2px solid var(--navy);
+    }
+    .data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+
+    /* Quiz Styling */
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .quiz-opt {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .quiz-opt:hover { background: var(--light-blue); border-color: var(--deep-blue); }
+    .quiz-opt[data-state="correct"] {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .quiz-opt[data-state="incorrect"] {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      display: none;
+    }
+    .quiz-feedback.is-visible { display: block; }
+    .quiz-feedback--correct {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-left: 4px solid var(--positive);
+    }
+    .quiz-feedback--incorrect {
+      background: var(--error-bg);
+      color: var(--error);
+      border-left: 4px solid var(--error);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--navy);
+      color: var(--surface);
+      padding: var(--space-xl) var(--space-lg);
+      border-top: 4px solid var(--teal);
+    }
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .footer-note {
+      font-size: 0.9rem;
+      color: var(--light-blue);
+      max-width: 65ch;
+    }
+    .btn-reset {
+      background: transparent;
+      color: var(--surface);
+      border: 1px solid var(--light-blue);
+    }
+    .btn-reset:hover {
+      background: var(--deep-blue);
+    }
+
+    /* Container Queries for Card Grids */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 440px) {
+      .hero-stat-row { grid-template-columns: 1fr; }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .hero-grid, .split-2, .split-even {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .site-header { padding: var(--space-md); }
+      .page-grid { padding: var(--space-md); gap: var(--space-xl); }
+      .stage-tabs { grid-template-columns: 1fr; }
+      .hero-stat-row { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-bar">
+        <div class="brand-mark">
+          <div class="brand-seal" aria-hidden="true">GI</div>
+          <div class="brand-titles">
+            <span class="brand-institute">Goldearn Institute</span>
+            <span class="brand-course">IBDP Biology HL · Topic 3.4</span>
+          </div>
+        </div>
+        <div class="progress-pill-wrap" aria-live="polite">
+          <span class="progress-label" id="header-progress-text">0 / 5 Modules Reviewed · Quiz 0 / 5</span>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="header-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <span class="hero-kicker">Molecular Genetics &amp; Applied Biotechnology Hub</span>
+          <h1 class="hero-title">Genetic Modification &amp; Biotechnology</h1>
+          <p class="hero-lede">
+            An interactive IB Biology HL learning guide covering DNA separation, PCR amplification, forensic and paternity DNA profiling, recombinant DNA engineering, animal cloning, and experimental design.
+          </p>
+        </div>
+        <div class="hero-summary-card card-wrapper">
+          <span class="hero-summary-title">IB HL Topic 3.4 Scope</span>
+          <div class="hero-stat-row">
+            <div class="hero-stat">
+              <div class="hero-stat-num">5</div>
+              <span class="hero-stat-label">Syllabus Modules</span>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-num">2^20</div>
+              <span class="hero-stat-label">1M+ Copies in 20 PCR Cycles</span>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-num">20–50</div>
+              <span class="hero-stat-label">Base Repeats in DNA Profiles</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="module-nav" aria-label="Topic 3.4 Learning Modules">
+        <a class="nav-pill" href="#module-1"><span class="nav-index">01</span> Electrophoresis &amp; PCR</a>
+        <a class="nav-pill" href="#module-2"><span class="nav-index">02</span> DNA Profiling</a>
+        <a class="nav-pill" href="#module-3"><span class="nav-index">03</span> Genetic Modification</a>
+        <a class="nav-pill" href="#module-4"><span class="nav-index">04</span> Cloning</a>
+        <a class="nav-pill" href="#module-5"><span class="nav-index">05</span> Skills &amp; Exam Check</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <!-- ==================== MODULE 1 ==================== -->
+    <section class="module-section" id="module-1" aria-labelledby="m1-title">
+      <div class="module-header">
+        <div>
+          <span class="module-kicker">Module 01 · Subtopic 3.4.1</span>
+          <h2 class="module-title" id="m1-title">Electrophoresis &amp; Polymerase Chain Reaction (PCR)</h2>
+        </div>
+        <button type="button" class="module-complete-btn" data-module-btn="1" aria-pressed="false" onclick="toggleModuleComplete(1)">
+          <i data-lucide="check-circle-2" width="18" height="18" aria-hidden="true"></i>
+          <span>Mark Module Reviewed</span>
+        </button>
+      </div>
+
+      <!-- 1A: Gel Electrophoresis -->
+      <div class="split-2">
+        <div class="card">
+          <h3 class="subhead">A. Gel Electrophoresis: Separating Molecules by Size &amp; Charge</h3>
+          <p>
+            <span class="term">Gel electrophoresis</span> is a laboratory technique used to separate <span class="term">DNA, RNA, or proteins</span> inside an electric field according to two physical properties: their <span class="term">size (mass)</span> and their <span class="term">net electrical charge</span>.
+          </p>
+          <ul>
+            <li><strong>Negative DNA Charge:</strong> DNA carries a uniform negative charge due to the <span class="term">phosphate groups</span> in its sugar-phosphate backbone. When current is applied, DNA fragments always migrate toward the positive electrode (<span class="term">anode</span>), away from the negative <span class="term">cathode</span>.</li>
+            <li><strong>Molecular Sieving in Agarose Gel:</strong> DNA is separated in <span class="term">agarose gel</span> (while proteins use polyacrylamide gel). Tiny pores in the gel slow down large fragments, so <span class="term">smaller (shorter) DNA fragments travel faster and further</span> from the wells than larger fragments.</li>
+            <li><strong>Preparation:</strong> DNA collected from hair roots or saliva is first amplified by <span class="term">PCR</span> and then cleaved into distinct fragments using <span class="term">restriction endonucleases</span>.</li>
+          </ul>
+          <div class="status-card status-card--lavender">
+            <span class="callout-label"><i data-lucide="graduation-cap" width="16" height="16" aria-hidden="true"></i> IB Examiner Tip</span>
+            <p>
+              Examiners frequently test both the direction of travel and the mechanism of separation: always state that <strong>negatively charged DNA (due to phosphate groups) moves toward the positive anode</strong>, and that <strong>shorter fragments pass more easily through gel pores and travel further</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="subhead">Seven-Step Gel Electrophoresis Procedure</h3>
+          <ol class="step-list">
+            <li class="step-item"><span class="step-badge">1</span><span>Cast an <strong>agarose gel plate</strong> in a tank and cut rectangular <strong>wells</strong> at one end.</span></li>
+            <li class="step-item"><span class="step-badge">2</span><span>Submerge the gel in an <strong>electrolyte buffer</strong> (a salt solution that conducts electricity).</span></li>
+            <li class="step-item"><span class="step-badge">3</span><span>Load prepared DNA fragment samples into the wells using a <strong>micropipette</strong>.</span></li>
+            <li class="step-item"><span class="step-badge">4</span><span>Apply electrical current with the <strong>negative electrode (cathode)</strong> at the wells end so DNA moves toward the positive <strong>anode</strong>.</span></li>
+            <li class="step-item"><span class="step-badge">5</span><span>Shorter, lower-mass DNA fragments migrate faster and further down the gel than longer fragments.</span></li>
+            <li class="step-item"><span class="step-badge">6</span><span>Because DNA bands are invisible, blot them onto <strong>absorbent paper or nitrocellulose</strong> and heat to separate the double strands.</span></li>
+            <li class="step-item"><span class="step-badge">7</span><span>Visualize with <strong>probes</strong>: either a <strong>radioactive label</strong> (phosphorus isotope darkening X-ray film) or a <strong>fluorescent dye</strong> (e.g., ethidium bromide glowing under UV light).</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Interactive Gel Electrophoresis Lab -->
+      <div class="lab-panel" aria-labelledby="gel-lab-title">
+        <div class="lab-head">
+          <div>
+            <h3 class="lab-title" id="gel-lab-title">Interactive Gel Electrophoresis Tank Simulator</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">Adjust electrophoresis run progress and switch between UV fluorescence and radioactive X-ray film visualization.</p>
+          </div>
+          <span class="chip chip--teal" id="gel-status-chip">Ready in Wells (0 min)</span>
+        </div>
+
+        <div class="controls-row">
+          <div class="control-group">
+            <label class="control-label" for="gel-time-slider">Electrophoresis Run Time: <span class="mono-val" id="gel-time-readout">65%</span></label>
+            <input type="range" id="gel-time-slider" min="0" max="100" value="65" oninput="updateGelSimulation(this.value)">
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="gel-viz-select">Visualization Output Method</label>
+            <select id="gel-viz-select" class="select-input" onchange="changeGelVisualization(this.value)">
+              <option value="uv">Fluorescent Dye (Ethidium Bromide + UV Light)</option>
+              <option value="xray">Radioactive Probe (Phosphorus Isotope + X-ray Film)</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="animateGelRun()">Run Full Separation</button>
+          <button type="button" class="btn btn-secondary" onclick="resetGelRun()">Reset to Wells</button>
+        </div>
+
+        <div class="diagram-frame diagram-frame--dark" id="gel-diagram-frame">
+          <svg class="diagram-svg" id="gel-svg" viewBox="0 0 820 310" role="img" aria-label="Labeled gel electrophoresis chamber showing DNA ladder and sample fragment separation from cathode wells toward positive anode">
+            <rect x="0" y="0" width="820" height="310" rx="10" fill="var(--uv-chamber)" id="gel-bg-rect"></rect>
+            <!-- Tank Outline & Electrolyte Buffer -->
+            <rect x="45" y="34" width="690" height="236" rx="8" fill="none" stroke="var(--outline)" stroke-width="2"></rect>
+            <text x="60" y="24" fill="var(--light-blue)" font-family="Figtree, sans-serif" font-size="13" font-weight="700" id="gel-tank-title">ELECTROLYTE TANK + AGAROSE GEL MATRIX (UV FLUORESCENCE VIEW)</text>
+
+            <!-- Cathode (-) and Anode (+) Terminals -->
+            <rect x="65" y="54" width="38" height="196" rx="4" fill="var(--navy)" stroke="var(--outline)" stroke-width="1.5"></rect>
+            <text x="84" y="138" text-anchor="middle" fill="var(--surface)" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700">−</text>
+            <text x="84" y="160" text-anchor="middle" fill="var(--light-blue)" font-family="Figtree, sans-serif" font-size="10" font-weight="700">CATHODE</text>
+            <text x="84" y="174" text-anchor="middle" fill="var(--light-blue)" font-family="Figtree, sans-serif" font-size="9">Negative</text>
+
+            <rect x="678" y="54" width="38" height="196" rx="4" fill="var(--error)" stroke="var(--outline)" stroke-width="1.5"></rect>
+            <text x="697" y="138" text-anchor="middle" fill="var(--surface)" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700">+</text>
+            <text x="697" y="160" text-anchor="middle" fill="var(--surface)" font-family="Figtree, sans-serif" font-size="10" font-weight="700">ANODE</text>
+            <text x="697" y="174" text-anchor="middle" fill="var(--surface)" font-family="Figtree, sans-serif" font-size="9">Positive</text>
+
+            <!-- Agarose Gel Plate -->
+            <rect x="122" y="56" width="538" height="192" rx="6" fill="var(--uv-chamber-grid)" stroke="var(--teal)" stroke-width="1.5" id="gel-plate-rect"></rect>
+
+            <!-- Lane Guides & Wells -->
+            <g font-family="JetBrains Mono, monospace" font-size="11" fill="var(--light-blue)" id="gel-lane-labels">
+              <text x="148" y="75" text-anchor="middle">WELLS</text>
+              <text x="148" y="96" text-anchor="end">Ladder</text>
+              <text x="148" y="146" text-anchor="end">Sample A</text>
+              <text x="148" y="196" text-anchor="end">Sample B</text>
+              <text x="148" y="236" text-anchor="end">Control</text>
+            </g>
+
+            <!-- Wells -->
+            <rect x="158" y="84" width="12" height="20" rx="2" fill="var(--gel-well)" stroke="var(--outline)" stroke-width="1"></rect>
+            <rect x="158" y="134" width="12" height="20" rx="2" fill="var(--gel-well)" stroke="var(--outline)" stroke-width="1"></rect>
+            <rect x="158" y="184" width="12" height="20" rx="2" fill="var(--gel-well)" stroke="var(--outline)" stroke-width="1"></rect>
+            <rect x="158" y="224" width="12" height="20" rx="2" fill="var(--gel-well)" stroke="var(--outline)" stroke-width="1"></rect>
+
+            <!-- Migration Direction Arrow -->
+            <line x1="210" y1="262" x2="625" y2="262" stroke="var(--teal)" stroke-width="2"></line>
+            <polygon points="625,257 637,262 625,267" fill="var(--teal)"></polygon>
+            <text x="420" y="285" text-anchor="middle" fill="var(--light-blue)" font-family="Figtree, sans-serif" font-size="12" font-weight="600" id="gel-arrow-text">Negatively charged phosphate backbone attracted to positive anode — shorter bp fragments migrate further</text>
+
+            <!-- Dynamic DNA Bands Group (updated by JS) -->
+            <g id="gel-bands-layer"></g>
+
+            <!-- Size Labels -->
+            <g font-family="JetBrains Mono, monospace" font-size="10" fill="var(--light-blue)" id="gel-size-legend">
+              <text x="235" y="72">Large fragments (slow)</text>
+              <text x="530" y="72">Small fragments (fast)</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 1B: PCR -->
+      <div class="split-2">
+        <div class="card">
+          <h3 class="subhead">B. Polymerase Chain Reaction (PCR): Exponential Amplification</h3>
+          <p>
+            <span class="term">PCR</span> is an <em>in vitro</em> technique used to amplify tiny samples of DNA or RNA—even a single molecule—into <span class="term">billions of identical copies</span> within a few hours. Only specific variable target sections are copied rather than the entire genome.
+          </p>
+          <p>
+            <strong>Applications:</strong> DNA profiling (criminal suspect identification and paternity testing), genetic engineering, and <span class="term">COVID-19 diagnostic testing</span> to amplify small amounts of viral RNA.
+          </p>
+          <h4 style="font-size:0.98rem; margin-bottom:var(--space-xs); color:var(--navy);">Five Essential PCR Reaction Components</h4>
+          <ul>
+            <li><strong>Target DNA (or RNA):</strong> The template sequence to be amplified.</li>
+            <li><strong>Primers:</strong> Short sequences that bind to and define the start/end of the specific target region.</li>
+            <li><strong><em>Taq</em> Polymerase:</strong> Heat-tolerant DNA polymerase from the thermophilic bacterium <em>Thermus aquaticus</em>; it <span class="term">does not denature at 95°C</span>.</li>
+            <li><strong>Free Nucleotides:</strong> dNTP building blocks used to synthesize new complementary strands.</li>
+            <li><strong>Buffer Solution:</strong> Maintains the optimum pH for enzyme activity.</li>
+          </ul>
+        </div>
+
+        <div class="status-card status-card--info">
+          <span class="callout-label"><i data-lucide="thermometer" width="16" height="16" aria-hidden="true"></i> Role of the Thermal Cycler</span>
+          <p>
+            A <span class="term">thermal cycler</span> automatically regulates temperature and time across three repeating stages. Each cycle doubles the target DNA (<span class="mono-val">2^n</span>), yielding over <strong>1 million copies after 20 cycles</strong>.
+          </p>
+          <div class="status-card status-card--lavender" style="margin-top:var(--space-md);">
+            <span class="callout-label">Examiner Tip — Taq Polymerase</span>
+            <p>
+              You do not need to memorize exact stage temperatures for every exam question, but you <strong>must know why <em>Taq</em> polymerase is used</strong>: it comes from <em>Thermus aquaticus</em> and resists denaturation during the high-temperature denaturation step.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive PCR Thermal Cycler -->
+      <div class="lab-panel" aria-labelledby="pcr-lab-title">
+        <div class="lab-head">
+          <div>
+            <h3 class="lab-title" id="pcr-lab-title">Interactive PCR Thermal Cycler &amp; Exponential Copy Counter</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">Select a PCR stage to inspect molecular events, and adjust cycles (0–30) to observe exponential doubling.</p>
+          </div>
+          <span class="chip chip--teal mono-val" id="pcr-copy-chip">Cycle 10 → 1,024 copies</span>
+        </div>
+
+        <div class="stage-tabs" role="group" aria-label="PCR Stages">
+          <button type="button" class="stage-btn" data-pcr-stage="1" aria-pressed="true" onclick="selectPcrStage(1)">
+            <span class="stage-temp">Stage 1 · 95°C</span>
+            <strong>Denaturation</strong>
+            <span style="font-size:0.82rem; color:var(--on-surface-variant);">Hydrogen bonds break</span>
+          </button>
+          <button type="button" class="stage-btn" data-pcr-stage="2" aria-pressed="false" onclick="selectPcrStage(2)">
+            <span class="stage-temp">Stage 2 · ~55°C</span>
+            <strong>Annealing</strong>
+            <span style="font-size:0.82rem; color:var(--on-surface-variant);">Primers bind target DNA</span>
+          </button>
+          <button type="button" class="stage-btn" data-pcr-stage="3" aria-pressed="false" onclick="selectPcrStage(3)">
+            <span class="stage-temp">Stage 3 · ~72°C</span>
+            <strong>Elongation / Extension</strong>
+            <span style="font-size:0.82rem; color:var(--on-surface-variant);">Taq builds new strands</span>
+          </button>
+        </div>
+
+        <div class="split-2">
+          <div class="diagram-frame">
+            <svg class="diagram-svg" id="pcr-stage-svg" viewBox="0 0 540 230" role="img" aria-label="PCR cycle molecular mechanism diagram"></svg>
+            <div class="diagram-caption" id="pcr-stage-caption">
+              <strong>Denaturation (95°C):</strong> Heating breaks the hydrogen bonds holding the two complementary DNA strands together, separating the double helix into single-stranded templates.
+            </div>
+          </div>
+
+          <div class="diagram-frame">
+            <div class="control-group">
+              <label class="control-label" for="pcr-cycle-slider">Number of PCR Cycles (<span class="mono-val" id="pcr-cycle-num">10</span> cycles)</label>
+              <input type="range" id="pcr-cycle-slider" min="0" max="30" value="10" oninput="updatePcrCycles(this.value)">
+            </div>
+            <svg class="diagram-svg" id="pcr-curve-svg" viewBox="0 0 420 185" role="img" aria-label="Exponential PCR DNA amplification chart across 30 cycles"></svg>
+            <div class="diagram-caption" id="pcr-cycle-summary">
+              Starting from <strong>1 DNA molecule</strong>, <span class="mono-val">10</span> cycles produce <strong class="mono-val">1,024</strong> identical target copies (<span class="mono-val">2^10</span>).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 2 ==================== -->
+    <section class="module-section" id="module-2" aria-labelledby="m2-title">
+      <div class="module-header">
+        <div>
+          <span class="module-kicker">Module 02 · Subtopic 3.4.2</span>
+          <h2 class="module-title" id="m2-title">DNA Profiling: Paternity &amp; Forensic Investigations</h2>
+        </div>
+        <button type="button" class="module-complete-btn" data-module-btn="2" aria-pressed="false" onclick="toggleModuleComplete(2)">
+          <i data-lucide="check-circle-2" width="18" height="18" aria-hidden="true"></i>
+          <span>Mark Module Reviewed</span>
+        </button>
+      </div>
+
+      <div class="split-2">
+        <div class="card">
+          <h3 class="subhead">A. Creating a DNA Profile (Genetic Fingerprint)</h3>
+          <p>
+            Every human (apart from <span class="term">identical twins</span>) possesses <span class="term">short, repeating, non-coding regions of DNA (20 to 50 bases long)</span> whose repeat lengths are unique to the individual. Comparing these regions allows scientists to establish identity and biological relationships.
+          </p>
+          <ol class="step-list">
+            <li class="step-item"><span class="step-badge">1</span><span><strong>Collect DNA</strong> from hair root, blood spot, semen, or saliva.</span></li>
+            <li class="step-item"><span class="step-badge">2</span><span><strong>Amplify via PCR</strong> to generate millions of copies from tiny samples.</span></li>
+            <li class="step-item"><span class="step-badge">3</span><span><strong>Cut DNA</strong> into fragments using <strong>restriction endonucleases</strong>.</span></li>
+            <li class="step-item"><span class="step-badge">4</span><span><strong>Separate fragments</strong> by size using <strong>gel electrophoresis</strong>.</span></li>
+            <li class="step-item"><span class="step-badge">5</span><span><strong>Add complementary probes</strong> (radioactive or fluorescent) that bind specific sequences.</span></li>
+            <li class="step-item"><span class="step-badge">6</span><span><strong>Develop visual image</strong> using X-ray film or UV light.</span></li>
+            <li class="step-item"><span class="step-badge">7</span><span><strong>Analyse and compare</strong> the resulting pattern of bars (DNA profile).</span></li>
+          </ol>
+        </div>
+
+        <div class="split-2" style="grid-template-columns: 1fr; gap:var(--space-md);">
+          <div class="status-card status-card--info">
+            <span class="callout-label"><i data-lucide="users" width="16" height="16" aria-hidden="true"></i> B. Paternity Investigations</span>
+            <p>
+              DNA profiles from the <strong>mother, child, and alleged father</strong> (all three are required) are compared. Because a child inherits half of its DNA from each parent, <strong>every band in the child’s profile must appear in either the mother’s or the biological father’s profile</strong>.
+            </p>
+            <p>
+              If a child has a band absent from the mother, the biological father <em>must</em> possess that band. Any man lacking a non-maternal child band is eliminated.
+            </p>
+          </div>
+
+          <div class="status-card status-card--lavender">
+            <span class="callout-label"><i data-lucide="shield-alert" width="16" height="16" aria-hidden="true"></i> C. Forensic Investigations &amp; Contamination</span>
+            <p>
+              Crime-scene samples (blood, saliva, hair, semen) are compared with the <strong>victim</strong>, <strong>suspects</strong> (or criminal database), and <strong>unconnected control samples</strong>. DNA profiling can convict a matching suspect, eliminate innocent bystanders, or identify decomposed/burned remains.
+            </p>
+            <p>
+              <strong>Sampling Integrity:</strong> Strict anti-contamination protocols are mandatory. Defence lawyers scrutinize sampling accuracy because proven contamination can invalidate DNA evidence and cause an <strong>acquittal</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Worked DNA Profile Analyzer -->
+      <div class="lab-panel" aria-labelledby="dna-profile-lab-title">
+        <div class="lab-head">
+          <div>
+            <h3 class="lab-title" id="dna-profile-lab-title">Worked DNA Profile Comparison Lab</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">Step through the IB paternity band-elimination method or inspect a forensic crime-scene match.</p>
+          </div>
+          <div style="display:flex; gap:var(--space-xs); flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-toggle" data-case-btn="paternity" aria-pressed="true" onclick="switchProfileCase('paternity')">Paternity Case (Bands 1–6)</button>
+            <button type="button" class="btn btn-secondary btn-toggle" data-case-btn="forensic" aria-pressed="false" onclick="switchProfileCase('forensic')">Forensic Crime Scene</button>
+          </div>
+        </div>
+
+        <div id="paternity-controls" class="stepper-buttons" role="group" aria-label="Paternity Analysis Steps">
+          <button type="button" class="stepper-btn" data-pat-step="0" aria-pressed="true" onclick="setPaternityStep(0)">All Bands</button>
+          <button type="button" class="stepper-btn" data-pat-step="1" aria-pressed="false" onclick="setPaternityStep(1)">Step 1: Band 1 (Mother)</button>
+          <button type="button" class="stepper-btn" data-pat-step="2" aria-pressed="false" onclick="setPaternityStep(2)">Step 2: Band 2 (Eliminate A &amp; C)</button>
+          <button type="button" class="stepper-btn" data-pat-step="3" aria-pressed="false" onclick="setPaternityStep(3)">Step 3: Band 3 (Mother)</button>
+          <button type="button" class="stepper-btn" data-pat-step="4" aria-pressed="false" onclick="setPaternityStep(4)">Step 4: Band 4 (Eliminate D)</button>
+          <button type="button" class="stepper-btn" data-pat-step="5" aria-pressed="false" onclick="setPaternityStep(5)">Step 5–6: Band 6 Confirms Man B</button>
+        </div>
+
+        <div class="gel-table-wrap" id="profile-table-container"></div>
+
+        <div class="status-card status-card--positive" id="profile-explanation-box">
+          <span class="callout-label" id="profile-exp-label">Paternity Analysis Overview</span>
+          <p id="profile-exp-text">
+            Compare the child’s 6 DNA bands against the Mother and four alleged fathers (Men A, B, C, D). Click each step above to isolate maternal bands and eliminate men missing paternal bands.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 3 ==================== -->
+    <section class="module-section" id="module-3" aria-labelledby="m3-title">
+      <div class="module-header">
+        <div>
+          <span class="module-kicker">Module 03 · Subtopic 3.4.3</span>
+          <h2 class="module-title" id="m3-title">Genetic Modification &amp; Recombinant DNA Technology</h2>
+        </div>
+        <button type="button" class="module-complete-btn" data-module-btn="3" aria-pressed="false" onclick="toggleModuleComplete(3)">
+          <i data-lucide="check-circle-2" width="18" height="18" aria-hidden="true"></i>
+          <span>Mark Module Reviewed</span>
+        </button>
+      </div>
+
+      <!-- 3A & 3B & 3C -->
+      <div class="split-2">
+        <div class="card">
+          <h3 class="subhead">A. Why Gene Transfer Works Across Species</h3>
+          <p>
+            <span class="term">Genetic modification (GM)</span> transfers DNA sequences from one species into another. This is biologically possible because the <span class="term">genetic code is universal</span>: nearly all organisms share the same four nitrogenous bases (<strong>A, T, C, G</strong>), the <strong>same codons specify the same amino acids</strong>, and the mechanisms of <strong>transcription and translation</strong> are universal.
+          </p>
+          <ul>
+            <li><strong>Transgenic organism:</strong> An organism containing nucleotide sequences from a different species.</li>
+            <li><strong>Recombinant DNA (rDNA):</strong> DNA molecules formed by artificially combining DNA fragments from different sources.</li>
+            <li><strong>Genetically Modified Organism (GMO):</strong> Any organism carrying introduced genetic material.</li>
+          </ul>
+          <div class="status-card status-card--info" style="margin-top:var(--space-md);">
+            <span class="callout-label">B. Recombinant DNA Example: Bt Maize</span>
+            <p>
+              A gene from the soil bacterium <em>Bacillus thuringiensis</em> (<em>Bt</em>) codes for an insecticidal toxin. Transferring this gene into commercial maize (<em>Zea mays</em>) produces <strong>transgenic <em>Bt</em> maize</strong> resistant to insect pests, improving agricultural yield.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="subhead">C. Major Applications of Genetic Modification</h3>
+          <div style="display:grid; gap:var(--space-sm);">
+            <div class="status-card">
+              <span class="callout-label">Agricultural Crops</span>
+              <p>Higher yields via resistance to pests, drought, frost, disease, and herbicides; enriched nutritional value (e.g., <strong>Golden Rice</strong> with vitamin A precursors) and extended shelf life.</p>
+            </div>
+            <div class="status-card">
+              <span class="callout-label">Livestock</span>
+              <p>Disease and pest resistance, improved productivity, and novel biomaterials—such as transgenic <strong>goats producing milk containing spider silk</strong>.</p>
+            </div>
+            <div class="status-card">
+              <span class="callout-label">Bacteria &amp; Industry</span>
+              <p>Mass production of human medicines such as <strong>human insulin</strong>, decomposition of toxic environmental pollutants, and large-scale chemical manufacturing.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D: Molecular Toolkit -->
+      <div>
+        <h3 class="subhead">D. Molecular Toolkit: Enzymes, Vectors &amp; Markers</h3>
+        <div class="card-grid">
+          <div class="status-card">
+            <span class="callout-label">Enzyme · Cutting</span>
+            <h4 style="margin-bottom:var(--space-xs);">Restriction Endonucleases</h4>
+            <p>Cut DNA at specific base sequences (<strong>restriction sites</strong>), often leaving complementary overhanging <strong>sticky ends</strong>.</p>
+          </div>
+          <div class="status-card">
+            <span class="callout-label">Enzyme · Joining</span>
+            <h4 style="margin-bottom:var(--space-xs);">DNA Ligase</h4>
+            <p>Joins cut DNA fragments by forming <strong>covalent bonds</strong> in the sugar-phosphate backbone and sealing nicks.</p>
+          </div>
+          <div class="status-card">
+            <span class="callout-label">Enzyme · mRNA to DNA</span>
+            <h4 style="margin-bottom:var(--space-xs);">Reverse Transcriptase</h4>
+            <p>Builds double-stranded <strong>complementary DNA (cDNA)</strong> from a single-stranded RNA template.</p>
+          </div>
+          <div class="status-card status-card--info">
+            <span class="callout-label">Vector · Bacterial</span>
+            <h4 style="margin-bottom:var(--space-xs);">Plasmids</h4>
+            <p>Small circular DNA loops in bacterial cytoplasm, separate from the main chromosome; easily manipulated to transfer DNA into bacteria or yeast.</p>
+          </div>
+          <div class="status-card status-card--info">
+            <span class="callout-label">Vector · Viral &amp; Lipid</span>
+            <h4 style="margin-bottom:var(--space-xs);">Viruses &amp; Liposomes</h4>
+            <p><strong>Viruses</strong> deliver DNA into human cells or bacteria; <strong>liposomes</strong> fuse directly with cell membranes to deliver DNA.</p>
+          </div>
+          <div class="status-card status-card--positive">
+            <span class="callout-label">Marker · Selection</span>
+            <h4 style="margin-bottom:var(--space-xs);">Marker Genes &amp; GFP</h4>
+            <p>Identify successfully modified cells—such as <strong>Green Fluorescent Protein (GFP)</strong>, which fluoresces green under UV light.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3E: Interactive Human Insulin Process -->
+      <div class="lab-panel" aria-labelledby="insulin-lab-title">
+        <div class="lab-head">
+          <div>
+            <h3 class="lab-title" id="insulin-lab-title">E. Step-by-Step GM Process: Human Insulin Production in Bacteria</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">Inspect all six stages of gene transfer using plasmids, restriction endonucleases, DNA ligase, and GFP markers.</p>
+          </div>
+          <span class="chip chip--teal mono-val" id="insulin-step-badge">Stage 1 of 6</span>
+        </div>
+
+        <div class="stepper-buttons" role="group" aria-label="Genetic Modification Stages">
+          <button type="button" class="stepper-btn" data-gm-step="1" aria-pressed="true" onclick="setGmStep(1)">1. Identify Gene</button>
+          <button type="button" class="stepper-btn" data-gm-step="2" aria-pressed="false" onclick="setGmStep(2)">2. Isolate Fragment</button>
+          <button type="button" class="stepper-btn" data-gm-step="3" aria-pressed="false" onclick="setGmStep(3)">3. Multiply (PCR)</button>
+          <button type="button" class="stepper-btn" data-gm-step="4" aria-pressed="false" onclick="setGmStep(4)">4. Plasmid + Ligase</button>
+          <button type="button" class="stepper-btn" data-gm-step="5" aria-pressed="false" onclick="setGmStep(5)">5. Marker Selection</button>
+          <button type="button" class="stepper-btn" data-gm-step="6" aria-pressed="false" onclick="setGmStep(6)">6. Clone &amp; Harvest</button>
+        </div>
+
+        <div class="split-2">
+          <div class="diagram-frame">
+            <svg class="diagram-svg" id="gm-svg" viewBox="0 0 560 250" role="img" aria-label="Recombinant plasmid human insulin production schematic"></svg>
+          </div>
+          <div style="display:grid; gap:var(--space-md);">
+            <div class="status-card status-card--info" id="gm-detail-card">
+              <span class="callout-label" id="gm-detail-kicker">Stage 1 · Identification</span>
+              <h4 id="gm-detail-title" style="margin-bottom:var(--space-xs);">Identify the Human Insulin Gene</h4>
+              <p id="gm-detail-desc">Scientists locate the DNA sequence on human chromosome 11 (or isolate mature insulin mRNA from pancreatic beta cells) that codes for the human insulin polypeptide.</p>
+            </div>
+            <div class="status-card status-card--lavender">
+              <span class="callout-label"><i data-lucide="graduation-cap" width="16" height="16" aria-hidden="true"></i> IB Examiner Tip</span>
+              <p>In exam responses on genetic modification, explicitly name the enzymes (<strong>restriction endonucleases, reverse transcriptase, DNA ligase</strong>) and state that a <strong>vector (e.g., plasmid)</strong> transfers the gene.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3F: Benefits vs Risks + Precautionary Principle -->
+      <div class="split-even">
+        <div class="status-card status-card--positive">
+          <span class="callout-label"><i data-lucide="sprout" width="16" height="16" aria-hidden="true"></i> F. Potential Benefits of GM Crops</span>
+          <ul>
+            <li><strong>Faster &amp; Guaranteed Traits:</strong> Desired characteristics appear faster than selective breeding, in 100% of organisms (no recessive alleles), and can cross species/kingdoms.</li>
+            <li><strong>Pest Resistance &amp; Lower Chemical Use:</strong> Toxin-producing crops reduce insecticide spraying, protecting non-pest pollinators like bees nearby.</li>
+            <li><strong>Lower Fuel &amp; Machinery Use:</strong> Less ploughing and spraying lowers fuel consumption.</li>
+            <li><strong>Extended Shelf Life:</strong> Reduces supply-chain food waste and increases land productivity.</li>
+            <li><strong>Abiotic Stress Tolerance:</strong> Frost- and drought-resistant varieties allow farming on marginal agricultural land.</li>
+            <li><strong>Nutritional Enrichment:</strong> Vitamin-enriched crops (e.g., Golden Rice) combat deficiencies.</li>
+            <li><strong>Herbicide &amp; Disease Resistance:</strong> Eliminates weed competition for light, space, and soil nutrients while boosting yields.</li>
+          </ul>
+        </div>
+
+        <div class="status-card status-card--error">
+          <span class="callout-label"><i data-lucide="alert-triangle" width="16" height="16" aria-hidden="true"></i> Potential Risks of GM Crops</span>
+          <ul>
+            <li><strong>Long-Term Health Unknowns:</strong> Possible allergies or chronic toxicity over time due to limited long-term human studies (no confirmed evidence to date).</li>
+            <li><strong>Organic Cross-Contamination:</strong> Pollen from GM crops may contaminate nearby certified organic non-GM crops.</li>
+            <li><strong>Reduced Biodiversity:</strong> Large GM monocultures lower genetic diversity, increase extinction vulnerability, and may require heavy fertilisers.</li>
+            <li><strong>Invasive Weeds &amp; “Superweeds”:</strong> GM crops may invade natural habitats, or herbicide-resistance genes may transfer to wild weeds.</li>
+            <li><strong>Non-Target Species Harm:</strong> <em>Bt</em> toxin-containing maize pollen can harm non-target insects such as <strong>Monarch butterfly larvae</strong>.</li>
+            <li><strong>Antibiotic “Superbugs” &amp; Mutations:</strong> Antibiotic-resistance marker genes could transfer to pathogens; viral genome tampering risks novel viruses; inserted genes may mutate unexpectedly.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="status-card status-card--lavender">
+        <span class="callout-label"><i data-lucide="scale" width="16" height="16" aria-hidden="true"></i> Nature of Science (NOS): Assessing Risks &amp; The Precautionary Principle</span>
+        <p>
+          When a scientific discovery raises a significant threat of harm to human health or the environment, the <strong>Precautionary Principle</strong> states there should be an <strong>assumption that harm will be caused</strong> until controlled, reliable, repeatable experimental evidence proves otherwise—for example, controlled testing of <em>Bt</em> maize pollen impacts on Monarch butterfly larvae.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 4 ==================== -->
+    <section class="module-section" id="module-4" aria-labelledby="m4-title">
+      <div class="module-header">
+        <div>
+          <span class="module-kicker">Module 04 · Subtopic 3.4.4</span>
+          <h2 class="module-title" id="m4-title">Cloning: Natural Twins, Plant Cuttings &amp; Animal SCNT</h2>
+        </div>
+        <button type="button" class="module-complete-btn" data-module-btn="4" aria-pressed="false" onclick="toggleModuleComplete(4)">
+          <i data-lucide="check-circle-2" width="18" height="18" aria-hidden="true"></i>
+          <span>Mark Module Reviewed</span>
+        </button>
+      </div>
+
+      <div class="split-2">
+        <div class="card">
+          <h3 class="subhead">Natural vs. Artificial Cloning</h3>
+          <p>
+            <span class="term">Clones</span> are groups of <span class="term">genetically identical organisms</span> derived from a single original parent cell. Cloning occurs both naturally and artificially:
+          </p>
+          <ul>
+            <li><strong>Natural Cloning (Identical Twins):</strong> Sexual reproduction forms a single zygote; identical twins arise naturally when that early zygote splits into two parts that each develop into an embryo.</li>
+            <li><strong>Artificial Plant Cloning:</strong> Taking <span class="term">stem cuttings</span> is a classic gardening cloning method. Commercially, plants are cloned on a large scale to guarantee uniform crops, high yields, and desirable phenotypes in every organism.</li>
+          </ul>
+        </div>
+
+        <div class="status-card status-card--info">
+          <span class="callout-label"><i data-lucide="dna" width="16" height="16" aria-hidden="true"></i> Reproductive Animal Cloning (SCNT)</span>
+          <p>
+            <strong>Somatic Cell Nuclear Transfer (SCNT)</strong> creates an animal clone from an adult differentiated body cell. Because the diploid nucleus comes from the somatic cell donor, the resulting offspring shares the nuclear genome of the adult donor—while its mitochondrial DNA comes from the enucleated egg donor.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive SCNT Walkthrough -->
+      <div class="lab-panel" aria-labelledby="scnt-lab-title">
+        <div class="lab-head">
+          <div>
+            <h3 class="lab-title" id="scnt-lab-title">Interactive Somatic Cell Nuclear Transfer (SCNT) Walkthrough</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">Trace how Donor A’s diploid somatic nucleus and Donor B’s enucleated egg produce a cloned animal.</p>
+          </div>
+          <span class="chip chip--teal mono-val" id="scnt-step-chip">Step 1 of 5</span>
+        </div>
+
+        <div class="stepper-buttons" role="group" aria-label="SCNT Cloning Steps">
+          <button type="button" class="stepper-btn" data-scnt-step="1" aria-pressed="true" onclick="setScntStep(1)">1. Somatic Cell</button>
+          <button type="button" class="stepper-btn" data-scnt-step="2" aria-pressed="false" onclick="setScntStep(2)">2. Enucleate Egg</button>
+          <button type="button" class="stepper-btn" data-scnt-step="3" aria-pressed="false" onclick="setScntStep(3)">3. Electric Fusion</button>
+          <button type="button" class="stepper-btn" data-scnt-step="4" aria-pressed="false" onclick="setScntStep(4)">4. Embryo Division</button>
+          <button type="button" class="stepper-btn" data-scnt-step="5" aria-pressed="false" onclick="setScntStep(5)">5. Surrogate Birth</button>
+        </div>
+
+        <div class="split-2">
+          <div class="diagram-frame">
+            <svg class="diagram-svg" id="scnt-svg" viewBox="0 0 560 230" role="img" aria-label="Somatic cell nuclear transfer cloning diagram"></svg>
+          </div>
+          <div class="status-card status-card--info">
+            <span class="callout-label" id="scnt-kicker">Step 1 · Somatic Cell Extraction</span>
+            <h4 id="scnt-title" style="margin-bottom:var(--space-xs);">Isolate Diploid Somatic Cell from Donor A</h4>
+            <p id="scnt-desc">A differentiated body cell (such as a mammary or skin cell) containing the full diploid (2n) nuclear genome of the organism to be cloned is extracted from Donor A.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 5 ==================== -->
+    <section class="module-section" id="module-5" aria-labelledby="m5-title">
+      <div class="module-header">
+        <div>
+          <span class="module-kicker">Module 05 · Subtopic 3.4.5</span>
+          <h2 class="module-title" id="m5-title">IB Practical Skills &amp; Examination Mastery</h2>
+        </div>
+        <button type="button" class="module-complete-btn" data-module-btn="5" aria-pressed="false" onclick="toggleModuleComplete(5)">
+          <i data-lucide="check-circle-2" width="18" height="18" aria-hidden="true"></i>
+          <span>Mark Module Reviewed</span>
+        </button>
+      </div>
+
+      <!-- Stem Cutting Experiment Designer -->
+      <div class="lab-panel" aria-labelledby="stem-lab-title">
+        <div class="lab-head">
+          <div>
+            <h3 class="lab-title" id="stem-lab-title">Skill 3.4.5: Stem-Cutting Rooting Experiment Designer</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">Design a controlled experiment to test one factor affecting the rooting success of stem cuttings.</p>
+          </div>
+          <span class="chip chip--teal">Experimental Design</span>
+        </div>
+
+        <div class="split-2">
+          <div style="display:grid; gap:var(--space-md);">
+            <div class="control-group">
+              <label class="control-label" for="stem-iv-select">Select Independent Variable to Test</label>
+              <select id="stem-iv-select" class="select-input" onchange="updateStemExperiment(this.value)">
+                <option value="hormone">Hormone Rooting Powder (Present vs Absent / Brands)</option>
+                <option value="humidity">Perforated Plastic Bag Cover (Water Loss Prevention)</option>
+                <option value="medium">Rooting Medium (Sterilised Aerated Compost vs Water)</option>
+                <option value="node">Cut Position (Below Node vs Internode)</option>
+              </select>
+            </div>
+            <div class="status-card status-card--info" id="stem-plan-box">
+              <span class="callout-label" id="stem-plan-label">Experimental Protocol · Hormone Rooting Powder</span>
+              <p id="stem-plan-text"></p>
+            </div>
+          </div>
+
+          <div class="card" style="padding:var(--space-md);">
+            <h4 style="margin-bottom:var(--space-sm);">Standard Controlled Variables &amp; Method</h4>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Protocol Step</th>
+                  <th>Scientific Rationale</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Cut stem <strong>below a node</strong> &amp; remove lower leaves</td>
+                  <td>Meristematic tissue at nodes promotes root initiation; removing lower leaves stops rot and lowers water loss.</td>
+                </tr>
+                <tr>
+                  <td>Use <strong>heat-sterilised, watered, aerated compost</strong></td>
+                  <td>Heat kills pathogens; aeration supplies O2 for root cell respiration.</td>
+                </tr>
+                <tr>
+                  <td>Cover with a <strong>perforated plastic bag</strong></td>
+                  <td>Traps humidity to prevent excessive transpiration while holes allow gas exchange.</td>
+                </tr>
+                <tr>
+                  <td>Measure after <strong>several weeks</strong></td>
+                  <td>Quantify % of cuttings rooted, total root length, or root count.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- IB HL Exam Practice Check -->
+      <div class="lab-panel" aria-labelledby="quiz-title">
+        <div class="lab-head">
+          <div>
+            <h3 class="lab-title" id="quiz-title">IB Biology HL Topic 3.4 Exam Check</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">Test your understanding with five IB-style questions. Your answers and module progress are saved automatically.</p>
+          </div>
+          <span class="chip chip--positive mono-val" id="quiz-score-chip">Score: 0 / 5</span>
+        </div>
+
+        <div id="quiz-container" style="display:grid; gap:var(--space-md);"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-note">
+        <strong>Goldearn Institute — IBDP Biology HL Learning Hub</strong><br>
+        Grounded in DP IB Biology HL Topic 3.4: Genetic Modification &amp; Biotechnology (Electrophoresis &amp; PCR, DNA Profiling, Genetic Modification, Cloning, and Practical Skills).
+      </div>
+      <button type="button" class="btn btn-reset" id="reset-progress-btn" onclick="handleResetProgress(this)">Reset Saved Progress</button>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    // ---------- Application State ----------
+    const appState = {
+      completedModules: [],
+      quizAnswers: {},
+      gelTime: 65,
+      gelMode: `uv`,
+      pcrStage: 1,
+      pcrCycles: 10,
+      profileCase: `paternity`,
+      paternityStep: 0,
+      gmStep: 1,
+      scntStep: 1,
+      stemIv: `hormone`
+    };
+
+    const pcrStageData = {
+      1: {
+        title: `Denaturation (95°C)`,
+        caption: `Denaturation (95°C): Heating breaks the hydrogen bonds between complementary bases, separating double-stranded DNA into two single strands.`
+      },
+      2: {
+        title: `Annealing (~55°C)`,
+        caption: `Annealing (~55°C): Cooling allows short primer sequences to bind to complementary bases flanking the target DNA region.`
+      },
+      3: {
+        title: `Elongation / Extension (~72°C)`,
+        caption: `Elongation (~72°C): Heat-stable Taq polymerase (from Thermus aquaticus) adds free nucleotides to synthesize new complementary DNA strands.`
+      }
+    };
+
+    const paternityBands = [
+      { band: `Band 1`, mother: true,  child: true,  A: false, B: false, C: true,  D: false, source: `mother` },
+      { band: `Band 2`, mother: false, child: true,  A: false, B: true,  C: false, D: true,  source: `father` },
+      { band: `Band 3`, mother: true,  child: true,  A: true,  B: false, C: false, D: true,  source: `mother` },
+      { band: `Band 4`, mother: false, child: true,  A: true,  B: true,  C: true,  D: false, source: `father` },
+      { band: `Band 5`, mother: true,  child: false, A: false, B: true,  C: true,  D: false, source: `none` },
+      { band: `Band 6`, mother: false, child: true,  A: false, B: true,  C: false, D: false, source: `father` }
+    ];
+
+    const paternityExplanations = {
+      0: {
+        label: `Overview · All 6 Child Bands`,
+        text: `Every band in the Child's DNA profile must appear in either the Mother or the biological Father. Select Step 1 through Step 5–6 above to apply the systematic elimination method.`
+      },
+      1: {
+        label: `Step 1 · Band 1 (Maternal)`,
+        text: `The Mother possesses Band 1, so the child could have inherited Band 1 from the Mother. Checking the men at Band 1 does not eliminate anyone.`
+      },
+      2: {
+        label: `Step 2 · Band 2 (Eliminates Men A & C)`,
+        text: `The Mother lacks Band 2, so the child must have inherited it from the father. Only Men B and D possess Band 2—therefore Men A and C are eliminated.`
+      },
+      3: {
+        label: `Step 3 · Band 3 (Maternal)`,
+        text: `Just like Band 1, the Mother possesses Band 3. It offers no diagnostic value for determining paternity.`
+      },
+      4: {
+        label: `Step 4 · Band 4 (Eliminates Man D → Concludes Man B)`,
+        text: `The Mother lacks Band 4, so the father must carry it. Men A, B, and C carry Band 4, while Man D lacks it. Since A and C were already eliminated at Band 2, Man D is eliminated—leaving Man B.`
+      },
+      5: {
+        label: `Steps 5 & 6 · Band 6 Reinforces Man B as Biological Father`,
+        text: `Conclude Man B is the child's biological father. Band 6 provides supporting evidence: the Mother lacks Band 6 and ONLY Man B possesses it.`
+      }
+    };
+
+    const forensicBands = [
+      { band: `Locus 1 (220 bp)`, scene: true,  victim: false, control: false, s1: false, s2: true,  s3: false },
+      { band: `Locus 2 (310 bp)`, scene: false, victim: true,  control: true,  s1: true,  s2: false, s3: true  },
+      { band: `Locus 3 (415 bp)`, scene: true,  victim: false, control: false, s1: true,  s2: true,  s3: false },
+      { band: `Locus 4 (540 bp)`, scene: true,  victim: false, control: true,  s1: false, s2: true,  s3: true  },
+      { band: `Locus 5 (690 bp)`, scene: false, victim: true,  control: false, s1: false, s2: false, s3: true  }
+    ];
+
+    const gmStepsData = {
+      1: {
+        kicker: `Stage 1 · Identification`,
+        title: `Identify the Desired Gene (Human Insulin)`,
+        desc: `Locate the human insulin gene sequence on chromosome 11 (or extract insulin mRNA directly from pancreatic beta cells, which contains no introns).`
+      },
+      2: {
+        kicker: `Stage 2 · Isolation`,
+        title: `Isolate DNA via Restriction Endonucleases or Reverse Transcriptase`,
+        desc: `Use restriction endonucleases to cut out the gene at specific restriction sites (leaving sticky ends), or use reverse transcriptase to synthesize cDNA from isolated insulin mRNA.`
+      },
+      3: {
+        kicker: `Stage 3 · Multiplication`,
+        title: `Amplify the Isolated Gene Using PCR`,
+        desc: `Use Polymerase Chain Reaction (PCR) with primers and Taq polymerase to rapidly multiply the isolated human insulin gene fragment into millions of copies.`
+      },
+      4: {
+        kicker: `Stage 4 · Transfer via Vector`,
+        title: `Cut Bacterial Plasmid & Join with DNA Ligase`,
+        desc: `Cut a bacterial plasmid vector using the SAME restriction endonuclease so sticky ends are complementary. DNA ligase forms covalent bonds to seal the insulin gene into the plasmid, creating recombinant DNA (rDNA), then introduces it into bacteria.`
+      },
+      5: {
+        kicker: `Stage 5 · Identification`,
+        title: `Identify Transformed Cells Using Marker Genes`,
+        desc: `Because not every bacterium takes up the plasmid, researchers use a marker gene—such as Green Fluorescent Protein (GFP)—which fluoresces bright green under UV light to identify successfully modified cells.`
+      },
+      6: {
+        kicker: `Stage 6 · Cloning & Production`,
+        title: `Clone Transgenic Bacteria to Harvest Human Insulin`,
+        desc: `Successfully modified bacteria are cultured and cloned in industrial fermenters. Because the genetic code is universal, bacterial ribosomes translate the human gene into pure human insulin.`
+      }
+    };
+
+    const scntStepsData = {
+      1: {
+        kicker: `Step 1 · Somatic Cell Extraction`,
+        title: `Isolate Diploid Somatic Cell from Donor A`,
+        desc: `A differentiated somatic (body) cell containing the full diploid (2n) nuclear genome of the animal to be cloned is taken from Donor A.`
+      },
+      2: {
+        kicker: `Step 2 · Egg Enucleation`,
+        title: `Obtain Ovum from Donor B & Remove Its Nucleus`,
+        desc: `An unfertilized egg cell (ovum) is collected from Donor B and enucleated—its haploid nucleus is removed using a micropipette, leaving cytoplasm and mitochondria.`
+      },
+      3: {
+        kicker: `Step 3 · Nuclear Transfer & Fusion`,
+        title: `Fuse Somatic Nucleus with Enucleated Egg`,
+        desc: `An electric pulse fuses Donor A's somatic cell (or transfers its diploid nucleus) into Donor B's enucleated egg cell, creating a diploid reconstructed cell.`
+      },
+      4: {
+        kicker: `Step 4 · In Vitro Mitosis`,
+        title: `Stimulate Cell Division into an Embryo`,
+        desc: `The fused cell is stimulated to divide by mitosis in vitro until it develops into a multicellular early embryo.`
+      },
+      5: {
+        kicker: `Step 5 · Implantation & Birth`,
+        title: `Implant into Surrogate Mother → Cloned Offspring`,
+        desc: `The embryo is implanted into the uterus of a surrogate mother. The offspring born is a clone genetically identical (in nuclear DNA) to Donor A.`
+      }
+    };
+
+    const stemIvData = {
+      hormone: {
+        label: `Protocol · Independent Variable: Rooting Hormone Powder`,
+        text: `Prepare 20 identical stem cuttings (same plant species, cut below a node, lower leaves removed). Dip 10 in hormone rooting powder and leave 10 untreated (control). Plant all in heat-sterilised, watered, aerated compost covered with perforated plastic bags. Measure root count and % rooting success after 4 weeks.`
+      },
+      humidity: {
+        label: `Protocol · Independent Variable: Humidity Cover (Transpiration Control)`,
+        text: `Compare 10 stem cuttings covered with a perforated plastic bag (retains moisture while permitting gas exchange) against 10 uncovered cuttings under identical light, temperature, and compost moisture. Measure wilting rate and percentage of cuttings successfully rooted after 4 weeks.`
+      },
+      medium: {
+        label: `Protocol · Independent Variable: Rooting Medium`,
+        text: `Test cuttings placed in heat-sterilised, well-aerated moist compost versus plain aerated water (or unsterilised soil). Sterilised aerated compost prevents fungal decay while providing oxygen for root cell respiration. Record root length and survival percentage.`
+      },
+      node: {
+        label: `Protocol · Independent Variable: Stem Cut Position`,
+        text: `Compare cuttings sliced cleanly just below a node (where leaves branch off and meristematic cells concentrate) against cuttings made midway along an internode. Keep hormone powder, sterilised compost, and perforated bag covers constant.`
+      }
+    };
+
+    const quizQuestions = [
+      {
+        id: `q1`,
+        prompt: `1. During gel electrophoresis, why do DNA fragments migrate toward the positive anode, and which fragments travel furthest?`,
+        options: [
+          `Positively charged bases attract the anode; larger fragments push through faster.`,
+          `Negatively charged phosphate groups attract the anode; smaller fragments pass through gel pores faster.`,
+          `Negatively charged deoxyribose sugars attract the cathode; smaller fragments travel furthest.`,
+          `Neutral hydrogen bonds allow equal migration speed regardless of base-pair length.`
+        ],
+        correct: 1,
+        explanation: `DNA has a net negative charge from its phosphate groups, pulling it toward the positive anode. Tiny pores in the agarose gel impede large molecules, so smaller fragments move faster and further.`
+      },
+      {
+        id: `q2`,
+        prompt: `2. Why is Taq polymerase from Thermus aquaticus specifically used in PCR rather than human DNA polymerase?`,
+        options: [
+          `It cuts DNA at restriction sites to produce sticky ends before annealing.`,
+          `It synthesizes cDNA directly from single-stranded viral RNA.`,
+          `It is thermostable and does not denature at the 95°C denaturation step.`,
+          `It carries a fluorescent GFP tag that glows under UV light.`
+        ],
+        correct: 2,
+        explanation: `Thermus aquaticus lives in hot springs, so Taq polymerase remains active and does not denature during the high-temperature (95°C) DNA denaturation stage of each cycle.`
+      },
+      {
+        id: `q3`,
+        prompt: `3. In a paternity DNA profile, a child shows Band X, which is absent in the mother's profile. What must be true?`,
+        options: [
+          `Band X is an artifact caused by Taq polymerase mutation.`,
+          `The biological father must possess Band X, eliminating any man who lacks it.`,
+          `Both the mother and father must lack Band X.`,
+          `Band X proves the child and mother are identical twins.`
+        ],
+        correct: 1,
+        explanation: `Every band in a child's DNA profile comes from either the mother or the biological father. Any child band absent in the mother must have been inherited from the biological father.`
+      },
+      {
+        id: `q4`,
+        prompt: `4. Which pair of enzymes is required to cut a human gene and plasmid with matching sticky ends and seal them into recombinant DNA?`,
+        options: [
+          `DNA polymerase and RNA primase`,
+          `Reverse transcriptase and helicase`,
+          `Restriction endonuclease and DNA ligase`,
+          `Amylase and Taq polymerase`
+        ],
+        correct: 2,
+        explanation: `Restriction endonucleases cut both the target gene and the plasmid vector at specific restriction sites to leave complementary sticky ends; DNA ligase then forms covalent bonds to join them.`
+      },
+      {
+        id: `q5`,
+        prompt: `5. Under the Nature of Science (NOS) Precautionary Principle, how should scientists treat a GM crop that may harm non-target Monarch butterfly larvae?`,
+        options: [
+          `Release the crop commercially until harm is observed in farm fields.`,
+          `Assume harm will be caused until controlled, reliable, repeatable experiments prove otherwise.`,
+          `Replace all biodiversity monitoring with antibiotic-resistance marker genes.`,
+          `Use somatic cell nuclear transfer to clone the butterfly larvae instead.`
+        ],
+        correct: 1,
+        explanation: `The Precautionary Principle states that when a discovery raises a significant threat of harm to the environment or human health, harm should be assumed until controlled, repeatable experimental evidence demonstrates safety.`
+      }
+    ];
+
+    // ---------- Persistence Helpers ----------
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Non-fatal in preview environments without host shim
+      }
+    }
+
+    async function loadState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.completedModules)) appState.completedModules = saved.completedModules;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+            if (typeof saved.gelTime === `number`) appState.gelTime = saved.gelTime;
+            if (typeof saved.gelMode === `string`) appState.gelMode = saved.gelMode;
+            if (typeof saved.pcrStage === `number`) appState.pcrStage = saved.pcrStage;
+            if (typeof saved.pcrCycles === `number`) appState.pcrCycles = saved.pcrCycles;
+            if (typeof saved.profileCase === `string`) appState.profileCase = saved.profileCase;
+            if (typeof saved.paternityStep === `number`) appState.paternityStep = saved.paternityStep;
+            if (typeof saved.gmStep === `number`) appState.gmStep = saved.gmStep;
+            if (typeof saved.scntStep === `number`) appState.scntStep = saved.scntStep;
+            if (typeof saved.stemIv === `string`) appState.stemIv = saved.stemIv;
+          }
+        }
+      } catch (err) {
+        // Use defaults
+      }
+    }
+
+    function updateHeaderProgress() {
+      const reviewed = appState.completedModules.length;
+      let score = 0;
+      quizQuestions.forEach((q) => {
+        if (appState.quizAnswers[q.id] === q.correct) score += 1;
+      });
+
+      const progressText = document.getElementById(`header-progress-text`);
+      if (progressText) {
+        progressText.textContent = `${reviewed} / 5 Modules Reviewed · Quiz ${score} / 5`;
+      }
+      const fill = document.getElementById(`header-progress-fill`);
+      if (fill) {
+        const pct = Math.round(((reviewed + score) / 10) * 100);
+        fill.style.width = `${pct}%`;
+      }
+      const quizChip = document.getElementById(`quiz-score-chip`);
+      if (quizChip) {
+        quizChip.textContent = `Score: ${score} / 5`;
+      }
+
+      document.querySelectorAll(`[data-module-btn]`).forEach((btn) => {
+        const id = Number(btn.getAttribute(`data-module-btn`));
+        const done = appState.completedModules.includes(id);
+        btn.setAttribute(`aria-pressed`, done ? `true` : `false`);
+        const span = btn.querySelector(`span`);
+        if (span) {
+          span.textContent = done ? `Module Reviewed` : `Mark Module Reviewed`;
+        }
+      });
+    }
+
+    function toggleModuleComplete(modNum) {
+      const idx = appState.completedModules.indexOf(modNum);
+      if (idx === -1) {
+        appState.completedModules.push(modNum);
+      } else {
+        appState.completedModules.splice(idx, 1);
+      }
+      updateHeaderProgress();
+      saveState();
+    }
+
+    // ---------- Module 1: Gel Electrophoresis Simulation ----------
+    const gelLanes = [
+      { y: 84,  bands: [0.16, 0.30, 0.46, 0.64, 0.84], labels: [`5000bp`, `3000bp`, `1500bp`, `800bp`, `300bp`], isLadder: true },
+      { y: 134, bands: [0.16, 0.46, 0.84], labels: [`5000`, `1500`, `300`], isLadder: false },
+      { y: 184, bands: [0.30, 0.64, 0.84], labels: [`3000`, `800`, `300`], isLadder: false },
+      { y: 224, bands: [0.46], labels: [`1500`], isLadder: false }
+    ];
+
+    function renderGelSvg() {
+      const layer = document.getElementById(`gel-bands-layer`);
+      const bgRect = document.getElementById(`gel-bg-rect`);
+      const plateRect = document.getElementById(`gel-plate-rect`);
+      const titleEl = document.getElementById(`gel-tank-title`);
+      const arrowText = document.getElementById(`gel-arrow-text`);
+      const laneLabels = document.getElementById(`gel-lane-labels`);
+      const sizeLegend = document.getElementById(`gel-size-legend`);
+      const frame = document.getElementById(`gel-diagram-frame`);
+      if (!layer) return;
+
+      const isUv = appState.gelMode === `uv`;
+      if (bgRect) bgRect.setAttribute(`fill`, isUv ? `var(--uv-chamber)` : `var(--xray-film)`);
+      if (plateRect) plateRect.setAttribute(`fill`, isUv ? `var(--uv-chamber-grid)` : `var(--surface)`);
+      if (titleEl) {
+        titleEl.setAttribute(`fill`, isUv ? `var(--light-blue)` : `var(--navy)`);
+        titleEl.textContent = isUv
+          ? `ELECTROLYTE TANK + AGAROSE GEL MATRIX (UV FLUORESCENCE VIEW)`
+          : `NITROCELLULOSE BLOT + X-RAY FILM (RADIOACTIVE PROBE AUTORADIOGRAPH)`;
+      }
+      if (arrowText) arrowText.setAttribute(`fill`, isUv ? `var(--light-blue)` : `var(--navy)`);
+      if (laneLabels) laneLabels.setAttribute(`fill`, isUv ? `var(--light-blue)` : `var(--navy)`);
+      if (sizeLegend) sizeLegend.setAttribute(`fill`, isUv ? `var(--light-blue)` : `var(--navy)`);
+      if (frame) {
+        frame.className = isUv ? `diagram-frame diagram-frame--dark` : `diagram-frame`;
+      }
+
+      const t = appState.gelTime / 100;
+      const startX = 176;
+      const maxSpan = 460;
+      let svgMarkup = ``;
+
+      gelLanes.forEach((lane) => {
+        lane.bands.forEach((distFactor, idx) => {
+          const x = Math.round(startX + distFactor * maxSpan * t);
+          const bandFill = isUv
+            ? (lane.isLadder ? `var(--uv-ladder)` : `var(--uv-band)`)
+            : `var(--xray-band)`;
+          svgMarkup += `<rect x="${x}" y="${lane.y + 2}" width="8" height="16" rx="2" fill="${bandFill}" opacity="${t < 0.03 ? 0.55 : 0.95}"></rect>`;
+          if (lane.isLadder && t > 0.35) {
+            svgMarkup += `<text x="${x + 4}" y="${lane.y + 30}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="${isUv ? `var(--uv-ladder)` : `var(--navy)`}">${lane.labels[idx]}</text>`;
+          }
+        });
+      });
+      layer.innerHTML = svgMarkup;
+
+      const readout = document.getElementById(`gel-time-readout`);
+      if (readout) readout.textContent = `${appState.gelTime}%`;
+      const chip = document.getElementById(`gel-status-chip`);
+      if (chip) {
+        if (appState.gelTime === 0) {
+          chip.textContent = `Loaded in Wells (0 min)`;
+        } else if (appState.gelTime < 100) {
+          chip.textContent = `Migrating Toward Anode (${appState.gelTime}%)`;
+        } else {
+          chip.textContent = `Separation Complete (100%)`;
+        }
+      }
+      const slider = document.getElementById(`gel-time-slider`);
+      if (slider && Number(slider.value) !== appState.gelTime) slider.value = appState.gelTime;
+      const select = document.getElementById(`gel-viz-select`);
+      if (select && select.value !== appState.gelMode) select.value = appState.gelMode;
+    }
+
+    function updateGelSimulation(val) {
+      appState.gelTime = Number(val);
+      renderGelSvg();
+      saveState();
+    }
+
+    function changeGelVisualization(mode) {
+      appState.gelMode = mode;
+      renderGelSvg();
+      saveState();
+    }
+
+    let gelAnimTimer = null;
+    function animateGelRun() {
+      if (gelAnimTimer) clearInterval(gelAnimTimer);
+      if (appState.gelTime >= 100) appState.gelTime = 0;
+      gelAnimTimer = setInterval(() => {
+        if (appState.gelTime >= 100) {
+          clearInterval(gelAnimTimer);
+          gelAnimTimer = null;
+          saveState();
+          return;
+        }
+        appState.gelTime = Math.min(100, appState.gelTime + 5);
+        renderGelSvg();
+      }, 45);
+    }
+
+    function resetGelRun() {
+      if (gelAnimTimer) {
+        clearInterval(gelAnimTimer);
+        gelAnimTimer = null;
+      }
+      appState.gelTime = 0;
+      renderGelSvg();
+      saveState();
+    }
+
+    // ---------- Module 1: PCR Thermal Cycler ----------
+    function renderPcrStageDiagram() {
+      const svg = document.getElementById(`pcr-stage-svg`);
+      const caption = document.getElementById(`pcr-stage-caption`);
+      if (!svg || !caption) return;
+
+      const s = appState.pcrStage;
+      document.querySelectorAll(`[data-pcr-stage]`).forEach((btn) => {
+        btn.setAttribute(`aria-pressed`, Number(btn.getAttribute(`data-pcr-stage`)) === s ? `true` : `false`);
+      });
+
+      let content = `<rect x="0" y="0" width="540" height="230" rx="8" fill="var(--surface)"></rect>`;
+      content += `<text x="20" y="26" font-family="Figtree, sans-serif" font-size="14" font-weight="800" fill="var(--navy)">${pcrStageData[s].title}</text>`;
+
+      if (s === 1) {
+        // Separated strands with broken H-bonds
+        content += `<line x1="60" y1="68" x2="480" y2="68" stroke="var(--deep-blue)" stroke-width="5" stroke-linecap="round"></line>`;
+        content += `<text x="45" y="72" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--navy)">5'</text>`;
+        content += `<text x="492" y="72" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--navy)">3'</text>`;
+
+        content += `<line x1="60" y1="168" x2="480" y2="168" stroke="var(--deep-blue)" stroke-width="5" stroke-linecap="round"></line>`;
+        content += `<text x="45" y="172" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--navy)">3'</text>`;
+        content += `<text x="492" y="172" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--navy)">5'</text>`;
+
+        for (let x = 100; x <= 440; x += 38) {
+          content += `<line x1="${x}" y1="78" x2="${x}" y2="96" stroke="var(--error)" stroke-width="2" stroke-dasharray="3 3"></line>`;
+          content += `<line x1="${x}" y1="140" x2="${x}" y2="158" stroke="var(--error)" stroke-width="2" stroke-dasharray="3 3"></line>`;
+        }
+        content += `<rect x="165" y="103" width="210" height="28" rx="14" fill="var(--error-bg)" stroke="var(--error)" stroke-width="1.5"></rect>`;
+        content += `<text x="270" y="121" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" font-weight="700" fill="var(--error)">95°C Breaks Hydrogen Bonds</text>`;
+      } else if (s === 2) {
+        content += `<line x1="60" y1="68" x2="480" y2="68" stroke="var(--deep-blue)" stroke-width="5" stroke-linecap="round"></line>`;
+        content += `<line x1="60" y1="168" x2="480" y2="168" stroke="var(--deep-blue)" stroke-width="5" stroke-linecap="round"></line>`;
+        // Primers annealed
+        content += `<rect x="82" y="80" width="90" height="14" rx="4" fill="var(--teal)"></rect>`;
+        content += `<text x="127" y="112" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--teal-text)">Forward Primer</text>`;
+
+        content += `<rect x="368" y="142" width="90" height="14" rx="4" fill="var(--teal)"></rect>`;
+        content += `<text x="413" y="132" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--teal-text)">Reverse Primer</text>`;
+
+        content += `<rect x="195" y="104" width="150" height="26" rx="13" fill="var(--light-blue)" stroke="var(--deep-blue)" stroke-width="1"></rect>`;
+        content += `<text x="270" y="121" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" font-weight="700" fill="var(--navy)">~55°C Primers Anneal</text>`;
+      } else {
+        content += `<line x1="60" y1="68" x2="480" y2="68" stroke="var(--deep-blue)" stroke-width="5" stroke-linecap="round"></line>`;
+        content += `<line x1="60" y1="168" x2="480" y2="168" stroke="var(--deep-blue)" stroke-width="5" stroke-linecap="round"></line>`;
+        // Synthesizing new strands
+        content += `<rect x="82" y="80" width="90" height="12" rx="3" fill="var(--teal)"></rect>`;
+        content += `<line x1="172" y1="86" x2="430" y2="86" stroke="var(--positive)" stroke-width="5" stroke-dasharray="8 4"></line>`;
+        content += `<circle cx="435" cy="86" r="14" fill="var(--navy)"></circle>`;
+        content += `<text x="435" y="90" text-anchor="middle" font-family="Figtree, sans-serif" font-size="10" font-weight="700" fill="var(--surface)">Taq</text>`;
+
+        content += `<rect x="368" y="144" width="90" height="12" rx="3" fill="var(--teal)"></rect>`;
+        content += `<line x1="110" y1="150" x2="368" y2="150" stroke="var(--positive)" stroke-width="5" stroke-dasharray="8 4"></line>`;
+        content += `<circle cx="105" cy="150" r="14" fill="var(--navy)"></circle>`;
+        content += `<text x="105" y="154" text-anchor="middle" font-family="Figtree, sans-serif" font-size="10" font-weight="700" fill="var(--surface)">Taq</text>`;
+
+        content += `<text x="270" y="122" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" font-weight="700" fill="var(--positive)">72°C Taq Polymerase Adds Free Nucleotides → 2× DNA</text>`;
+      }
+
+      svg.innerHTML = content;
+      caption.textContent = pcrStageData[s].caption;
+    }
+
+    function selectPcrStage(stage) {
+      appState.pcrStage = Number(stage);
+      renderPcrStageDiagram();
+      saveState();
+    }
+
+    function renderPcrExponentialChart() {
+      const svg = document.getElementById(`pcr-curve-svg`);
+      const cycleNum = document.getElementById(`pcr-cycle-num`);
+      const copyChip = document.getElementById(`pcr-copy-chip`);
+      const summary = document.getElementById(`pcr-cycle-summary`);
+      const slider = document.getElementById(`pcr-cycle-slider`);
+      if (!svg) return;
+
+      const n = appState.pcrCycles;
+      const copies = Math.pow(2, n);
+      const formattedCopies = copies.toLocaleString(`en-US`);
+
+      if (cycleNum) cycleNum.textContent = `${n}`;
+      if (copyChip) copyChip.textContent = `Cycle ${n} → ${formattedCopies} copies`;
+      if (summary) {
+        summary.innerHTML = `Starting from <strong>1 DNA molecule</strong>, <span class="mono-val">${n}</span> cycles produce <strong class="mono-val">${formattedCopies}</strong> identical target copies (<span class="mono-val">2^${n}</span>).`;
+      }
+      if (slider && Number(slider.value) !== n) slider.value = n;
+
+      // Plot log-scaled / bar height representation across 0..30 cycles
+      const w = 420;
+      const h = 185;
+      const padL = 46;
+      const padR = 18;
+      const padT = 22;
+      const padB = 30;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      let markup = `<rect x="0" y="0" width="${w}" height="${h}" rx="6" fill="var(--surface)"></rect>`;
+      // Grid lines (log10 scale from 1 to 10^9)
+      const ticks = [
+        { exp: 0, label: `1` },
+        { exp: 3, label: `10^3` },
+        { exp: 6, label: `10^6` },
+        { exp: 9, label: `10^9` }
+      ];
+      ticks.forEach((tk) => {
+        const y = padT + plotH - (tk.exp / 9.2) * plotH;
+        markup += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="var(--outline-variant)" stroke-width="1"></line>`;
+        markup += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--on-surface-variant)">${tk.label}</text>`;
+      });
+
+      // Polyline of log10(2^c) up to 30
+      let allPts = ``;
+      let activePts = ``;
+      for (let c = 0; c <= 30; c += 1) {
+        const x = padL + (c / 30) * plotW;
+        const logVal = Math.log10(Math.pow(2, c));
+        const y = padT + plotH - (logVal / 9.2) * plotH;
+        allPts += `${x.toFixed(1)},${y.toFixed(1)} `;
+        if (c <= n) activePts += `${x.toFixed(1)},${y.toFixed(1)} `;
+      }
+
+      markup += `<polyline points="${allPts.trim()}" fill="none" stroke="var(--outline-variant)" stroke-width="2.5"></polyline>`;
+      markup += `<polyline points="${activePts.trim()}" fill="none" stroke="var(--teal)" stroke-width="3"></polyline>`;
+
+      const curX = padL + (n / 30) * plotW;
+      const curLog = Math.log10(copies);
+      const curY = padT + plotH - (curLog / 9.2) * plotH;
+      markup += `<circle cx="${curX.toFixed(1)}" cy="${curY.toFixed(1)}" r="5.5" fill="var(--deep-blue)" stroke="var(--surface)" stroke-width="2"></circle>`;
+      markup += `<text x="${padL + plotW / 2}" y="${h - 6}" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface-variant)">PCR Thermal Cycles (0–30, log scale)</text>`;
+
+      svg.innerHTML = markup;
+    }
+
+    function updatePcrCycles(val) {
+      appState.pcrCycles = Number(val);
+      renderPcrExponentialChart();
+      saveState();
+    }
+
+    // ---------- Module 2: DNA Profiling ----------
+    function renderProfileTable() {
+      const container = document.getElementById(`profile-table-container`);
+      const patControls = document.getElementById(`paternity-controls`);
+      const expBox = document.getElementById(`profile-explanation-box`);
+      const expLabel = document.getElementById(`profile-exp-label`);
+      const expText = document.getElementById(`profile-exp-text`);
+      if (!container) return;
+
+      document.querySelectorAll(`[data-case-btn]`).forEach((btn) => {
+        btn.setAttribute(`aria-pressed`, btn.getAttribute(`data-case-btn`) === appState.profileCase ? `true` : `false`);
+      });
+
+      if (appState.profileCase === `paternity`) {
+        if (patControls) patControls.style.display = `flex`;
+        document.querySelectorAll(`[data-pat-step]`).forEach((btn) => {
+          btn.setAttribute(`aria-pressed`, Number(btn.getAttribute(`data-pat-step`)) === appState.paternityStep ? `true` : `false`);
+        });
+
+        const st = appState.paternityStep;
+        const elimA = st >= 2;
+        const elimC = st >= 2;
+        const elimD = st >= 4;
+
+        let html = `<table class="profile-table"><thead><tr>`;
+        html += `<th>DNA Band</th><th>Mother</th><th>Child</th>`;
+        html += `<th class="${elimA ? `col-eliminated` : ``}">Man A ${elimA ? `(Eliminated)` : ``}</th>`;
+        html += `<th>Man B ${st >= 4 ? `(Match)` : ``}</th>`;
+        html += `<th class="${elimC ? `col-eliminated` : ``}">Man C ${elimC ? `(Eliminated)` : ``}</th>`;
+        html += `<th class="${elimD ? `col-eliminated` : ``}">Man D ${elimD ? `(Eliminated)` : ``}</th>`;
+        html += `</tr></thead><tbody>`;
+
+        const activeBandIdx = st === 1 ? 0 : st === 2 ? 1 : st === 3 ? 2 : st === 4 ? 3 : st === 5 ? 5 : -1;
+
+        paternityBands.forEach((row, idx) => {
+          const isRowActive = idx === activeBandIdx;
+          html += `<tr class="${isRowActive ? `row-highlight` : ``}">`;
+          html += `<td>${row.band}</td>`;
+          html += `<td><span class="band-mark ${row.mother ? (isRowActive ? `band-mark--match` : ``) : `band-mark--empty`}" aria-label="${row.mother ? `Present` : `Absent`}"></span></td>`;
+          html += `<td><span class="band-mark ${row.child ? (isRowActive ? `band-mark--match` : ``) : `band-mark--empty`}" aria-label="${row.child ? `Present` : `Absent`}"></span></td>`;
+          html += `<td class="${elimA ? `col-eliminated` : ``}"><span class="band-mark ${row.A ? `` : `band-mark--empty`}" aria-label="${row.A ? `Present` : `Absent`}"></span></td>`;
+          html += `<td><span class="band-mark ${row.B ? (isRowActive ? `band-mark--match` : ``) : `band-mark--empty`}" aria-label="${row.B ? `Present` : `Absent`}"></span></td>`;
+          html += `<td class="${elimC ? `col-eliminated` : ``}"><span class="band-mark ${row.C ? `` : `band-mark--empty`}" aria-label="${row.C ? `Present` : `Absent`}"></span></td>`;
+          html += `<td class="${elimD ? `col-eliminated` : ``}"><span class="band-mark ${row.D ? `` : `band-mark--empty`}" aria-label="${row.D ? `Present` : `Absent`}"></span></td>`;
+          html += `</tr>`;
+        });
+        html += `</tbody></table>`;
+        container.innerHTML = html;
+
+        if (expLabel) expLabel.textContent = paternityExplanations[st].label;
+        if (expText) expText.textContent = paternityExplanations[st].text;
+        if (expBox) expBox.className = st >= 4 ? `status-card status-card--positive` : `status-card status-card--info`;
+      } else {
+        if (patControls) patControls.style.display = `none`;
+        let html = `<table class="profile-table"><thead><tr>`;
+        html += `<th>DNA Locus</th><th>Crime Scene</th><th>Victim</th><th>Control (Unrelated)</th><th class="col-eliminated">Suspect 1</th><th>Suspect 2 (Match)</th><th class="col-eliminated">Suspect 3</th>`;
+        html += `</tr></thead><tbody>`;
+        forensicBands.forEach((row) => {
+          html += `<tr class="${row.scene ? `row-highlight` : ``}">`;
+          html += `<td>${row.band}</td>`;
+          html += `<td><span class="band-mark ${row.scene ? `band-mark--match` : `band-mark--empty`}"></span></td>`;
+          html += `<td><span class="band-mark ${row.victim ? `` : `band-mark--empty`}"></span></td>`;
+          html += `<td><span class="band-mark ${row.control ? `` : `band-mark--empty`}"></span></td>`;
+          html += `<td class="col-eliminated"><span class="band-mark ${row.s1 ? `` : `band-mark--empty`}"></span></td>`;
+          html += `<td><span class="band-mark ${row.s2 ? `band-mark--match` : `band-mark--empty`}"></span></td>`;
+          html += `<td class="col-eliminated"><span class="band-mark ${row.s3 ? `` : `band-mark--empty`}"></span></td>`;
+          html += `</tr>`;
+        });
+        html += `</tbody></table>`;
+        container.innerHTML = html;
+
+        if (expLabel) expLabel.textContent = `Forensic Investigation · Exact Profile Match`;
+        if (expText) expText.textContent = `Unlike paternity cases (where bands split between two parents), forensic matching requires ALL crime-scene bands (Loci 1, 3, and 4) to match the suspect exactly. Suspect 2 matches 100% of crime-scene bands, whereas Suspects 1 and 3 are eliminated as innocent.`;
+        if (expBox) expBox.className = `status-card status-card--positive`;
+      }
+    }
+
+    function switchProfileCase(caseName) {
+      appState.profileCase = caseName;
+      renderProfileTable();
+      saveState();
+    }
+
+    function setPaternityStep(step) {
+      appState.paternityStep = Number(step);
+      renderProfileTable();
+      saveState();
+    }
+
+    // ---------- Module 3: Genetic Modification Visual ----------
+    function renderGmStep() {
+      const s = appState.gmStep;
+      const badge = document.getElementById(`insulin-step-badge`);
+      const kicker = document.getElementById(`gm-detail-kicker`);
+      const title = document.getElementById(`gm-detail-title`);
+      const desc = document.getElementById(`gm-detail-desc`);
+      const svg = document.getElementById(`gm-svg`);
+      if (!svg) return;
+
+      document.querySelectorAll(`[data-gm-step]`).forEach((btn) => {
+        btn.setAttribute(`aria-pressed`, Number(btn.getAttribute(`data-gm-step`)) === s ? `true` : `false`);
+      });
+
+      if (badge) badge.textContent = `Stage ${s} of 6`;
+      if (kicker) kicker.textContent = gmStepsData[s].kicker;
+      if (title) title.textContent = gmStepsData[s].title;
+      if (desc) desc.textContent = gmStepsData[s].desc;
+
+      let m = `<rect x="0" y="0" width="560" height="250" rx="8" fill="var(--surface)"></rect>`;
+      // Left: Human Cell / Gene Source
+      m += `<rect x="20" y="24" width="145" height="200" rx="10" fill="var(--light-blue)" stroke="${s <= 3 ? `var(--teal)` : `var(--outline-variant)`}" stroke-width="${s <= 3 ? `2.5` : `1`}"></rect>`;
+      m += `<text x="92" y="46" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" font-weight="800" fill="var(--navy)">HUMAN SOURCE</text>`;
+      m += `<line x1="40" y1="88" x2="145" y2="88" stroke="var(--deep-blue)" stroke-width="5"></line>`;
+      m += `<rect x="70" y="81" width="44" height="14" rx="3" fill="var(--insert-gene)"></rect>`;
+      m += `<text x="92" y="114" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--navy)">Insulin Gene</text>`;
+      if (s === 2) {
+        m += `<text x="92" y="148" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--teal-text)">Restriction Enzyme</text>`;
+        m += `<text x="92" y="164" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--teal-text)">or Reverse Transc.</text>`;
+      } else if (s === 3) {
+        m += `<rect x="42" y="138" width="100" height="44" rx="6" fill="var(--surface)" stroke="var(--teal)"></rect>`;
+        m += `<text x="92" y="157" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--teal-text)">PCR × 10^6</text>`;
+        m += `<text x="92" y="173" text-anchor="middle" font-family="Figtree, sans-serif" font-size="10" fill="var(--on-surface-variant)">Copies amplified</text>`;
+      }
+
+      // Middle: Plasmid Vector & Ligase
+      m += `<rect x="195" y="24" width="165" height="200" rx="10" fill="${s === 4 ? `var(--light-blue)` : `var(--background)`}" stroke="${s === 4 ? `var(--teal)` : `var(--outline-variant)`}" stroke-width="${s === 4 ? `2.5` : `1`}"></rect>`;
+      m += `<text x="277" y="46" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" font-weight="800" fill="var(--navy)">PLASMID VECTOR</text>`;
+      m += `<circle cx="277" cy="126" r="46" fill="none" stroke="var(--plasmid-ring)" stroke-width="6"></circle>`;
+      if (s >= 4) {
+        m += `<path d="M 277 80 A 46 46 0 0 1 320 110" fill="none" stroke="var(--insert-gene)" stroke-width="8"></path>`;
+        m += `<text x="277" y="194" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--navy)">Recombinant Plasmid</text>`;
+        m += `<text x="277" y="209" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--teal-text)">Sealed by DNA Ligase</text>`;
+      } else {
+        m += `<text x="277" y="194" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" fill="var(--on-surface-variant)">Circular Bacterial DNA</text>`;
+      }
+
+      // Right: Host Bacterium & Fermenter
+      m += `<rect x="390" y="24" width="150" height="200" rx="10" fill="${s >= 5 ? `var(--positive-bg)` : `var(--background)`}" stroke="${s >= 5 ? `var(--positive)` : `var(--outline-variant)`}" stroke-width="${s >= 5 ? `2.5` : `1`}"></rect>`;
+      m += `<text x="465" y="46" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" font-weight="800" fill="var(--navy)">TRANSGENIC HOST</text>`;
+      m += `<rect x="415" y="84" width="100" height="62" rx="31" fill="${s >= 5 ? `var(--uv-band)` : `var(--surface)`}" stroke="var(--navy)" stroke-width="2"></rect>`;
+      m += `<circle cx="465" cy="115" r="14" fill="none" stroke="var(--deep-blue)" stroke-width="3"></circle>`;
+      if (s === 5) {
+        m += `<text x="465" y="170" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--positive)">GFP Fluoresces Green</text>`;
+        m += `<text x="465" y="186" text-anchor="middle" font-family="Figtree, sans-serif" font-size="10" fill="var(--on-surface)">Modified cells selected</text>`;
+      } else if (s === 6) {
+        m += `<text x="465" y="170" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--positive)">Cloned in Fermenter</text>`;
+        m += `<text x="465" y="186" text-anchor="middle" font-family="Figtree, sans-serif" font-size="10" fill="var(--on-surface)">Human Insulin Harvested</text>`;
+      } else {
+        m += `<text x="465" y="170" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" fill="var(--on-surface-variant)">Host Bacterium</text>`;
+      }
+
+      svg.innerHTML = m;
+    }
+
+    function setGmStep(step) {
+      appState.gmStep = Number(step);
+      renderGmStep();
+      saveState();
+    }
+
+    // ---------- Module 4: SCNT Walkthrough ----------
+    function renderScntStep() {
+      const s = appState.scntStep;
+      const chip = document.getElementById(`scnt-step-chip`);
+      const kicker = document.getElementById(`scnt-kicker`);
+      const title = document.getElementById(`scnt-title`);
+      const desc = document.getElementById(`scnt-desc`);
+      const svg = document.getElementById(`scnt-svg`);
+      if (!svg) return;
+
+      document.querySelectorAll(`[data-scnt-step]`).forEach((btn) => {
+        btn.setAttribute(`aria-pressed`, Number(btn.getAttribute(`data-scnt-step`)) === s ? `true` : `false`);
+      });
+
+      if (chip) chip.textContent = `Step ${s} of 5`;
+      if (kicker) kicker.textContent = scntStepsData[s].kicker;
+      if (title) title.textContent = scntStepsData[s].title;
+      if (desc) desc.textContent = scntStepsData[s].desc;
+
+      let m = `<rect x="0" y="0" width="560" height="230" rx="8" fill="var(--surface)"></rect>`;
+      // Donor A Somatic Cell
+      m += `<circle cx="95" cy="70" r="34" fill="var(--light-blue)" stroke="${s === 1 ? `var(--teal)` : `var(--deep-blue)`}" stroke-width="${s === 1 ? `3` : `1.5`}"></circle>`;
+      m += `<circle cx="95" cy="70" r="14" fill="var(--nucleus-donor)"></circle>`;
+      m += `<text x="95" y="122" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--navy)">Donor A Somatic (2n)</text>`;
+
+      // Donor B Egg
+      m += `<circle cx="95" cy="172" r="30" fill="var(--soft-lavender)" stroke="${s === 2 ? `var(--teal)` : `var(--enucleated-egg)`}" stroke-width="${s === 2 ? `3` : `1.5`}"></circle>`;
+      if (s === 1) {
+        m += `<circle cx="95" cy="172" r="9" fill="var(--enucleated-egg)"></circle>`;
+      } else {
+        m += `<circle cx="95" cy="172" r="9" fill="none" stroke="var(--error)" stroke-dasharray="3 2" stroke-width="1.5"></circle>`;
+      }
+      m += `<text x="95" y="218" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--navy)">Donor B Egg ${s >= 2 ? `(Enucleated)` : `(n)`}</text>`;
+
+      // Center: Fused Cell / Embryo
+      m += `<line x1="145" y1="95" x2="230" y2="115" stroke="var(--outline)" stroke-width="1.5"></line>`;
+      m += `<line x1="145" y1="165" x2="230" y2="125" stroke="var(--outline)" stroke-width="1.5"></line>`;
+      m += `<circle cx="280" cy="120" r="42" fill="var(--soft-lavender)" stroke="${s === 3 || s === 4 ? `var(--teal)` : `var(--deep-blue)`}" stroke-width="${s === 3 || s === 4 ? `3` : `1.5`}"></circle>`;
+      if (s >= 3) {
+        if (s === 3) {
+          m += `<circle cx="280" cy="120" r="14" fill="var(--nucleus-donor)"></circle>`;
+          m += `<text x="280" y="182" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--teal-text)">Electric Pulse Fuses (2n)</text>`;
+        } else {
+          m += `<circle cx="268" cy="110" r="10" fill="var(--nucleus-donor)"></circle>`;
+          m += `<circle cx="292" cy="110" r="10" fill="var(--nucleus-donor)"></circle>`;
+          m += `<circle cx="268" cy="132" r="10" fill="var(--nucleus-donor)"></circle>`;
+          m += `<circle cx="292" cy="132" r="10" fill="var(--nucleus-donor)"></circle>`;
+          m += `<text x="280" y="182" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--navy)">Mitotic Embryo</text>`;
+        }
+      } else {
+        m += `<text x="280" y="124" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" fill="var(--on-surface-variant)">Awaiting Fusion</text>`;
+      }
+
+      // Right: Surrogate + Clone
+      m += `<line x1="330" y1="120" x2="395" y2="120" stroke="var(--outline)" stroke-width="1.5"></line>`;
+      m += `<rect x="400" y="64" width="138" height="112" rx="10" fill="${s === 5 ? `var(--positive-bg)` : `var(--background)`}" stroke="${s === 5 ? `var(--positive)` : `var(--outline-variant)`}" stroke-width="${s === 5 ? `2.5` : `1`}"></rect>`;
+      m += `<text x="469" y="96" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" font-weight="800" fill="var(--navy)">Surrogate Mother</text>`;
+      m += `<text x="469" y="124" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="${s === 5 ? `var(--positive)` : `var(--on-surface-variant)`}">${s === 5 ? `Clone Born` : `Implantation`}</text>`;
+      m += `<text x="469" y="144" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--navy)">100% Donor A nDNA</text>`;
+
+      svg.innerHTML = m;
+    }
+
+    function setScntStep(step) {
+      appState.scntStep = Number(step);
+      renderScntStep();
+      saveState();
+    }
+
+    // ---------- Module 5: Stem Cutting & Quiz ----------
+    function renderStemExperiment() {
+      const select = document.getElementById(`stem-iv-select`);
+      const label = document.getElementById(`stem-plan-label`);
+      const text = document.getElementById(`stem-plan-text`);
+      if (!label || !text) return;
+
+      const key = appState.stemIv;
+      if (select && select.value !== key) select.value = key;
+      label.textContent = stemIvData[key].label;
+      text.textContent = stemIvData[key].text;
+    }
+
+    function updateStemExperiment(val) {
+      appState.stemIv = val;
+      renderStemExperiment();
+      saveState();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      let html = ``;
+      quizQuestions.forEach((q) => {
+        const chosen = appState.quizAnswers[q.id];
+        const answered = typeof chosen === `number`;
+        const isCorrect = answered && chosen === q.correct;
+
+        html += `<div class="quiz-card">`;
+        html += `<h4 style="font-size:1rem; color:var(--navy);">${q.prompt}</h4>`;
+        html += `<div class="quiz-options">`;
+        q.options.forEach((opt, idx) => {
+          let stateAttr = ``;
+          if (answered) {
+            if (idx === q.correct) stateAttr = `correct`;
+            else if (idx === chosen) stateAttr = `incorrect`;
+          }
+          html += `<button type="button" class="quiz-opt" data-state="${stateAttr}" onclick="answerQuiz('${q.id}', ${idx})">${String.fromCharCode(65 + idx)}. ${opt}</button>`;
+        });
+        html += `</div>`;
+        html += `<div class="quiz-feedback ${answered ? `is-visible` : ``} ${isCorrect ? `quiz-feedback--correct` : `quiz-feedback--incorrect`}">${answered ? q.explanation : ``}</div>`;
+        html += `</div>`;
+      });
+      container.innerHTML = html;
+      updateHeaderProgress();
+    }
+
+    function answerQuiz(qId, optionIdx) {
+      appState.quizAnswers[qId] = Number(optionIdx);
+      renderQuiz();
+      saveState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click Again to Confirm Reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Saved Progress`;
+      appState.completedModules = [];
+      appState.quizAnswers = {};
+      renderQuiz();
+      updateHeaderProgress();
+      saveState();
+    }
+
+    // ---------- Initialization ----------
+    async function initApp() {
+      await loadState();
+      renderGelSvg();
+      renderPcrStageDiagram();
+      renderPcrExponentialChart();
+      renderProfileTable();
+      renderGmStep();
+      renderScntStep();
+      renderStemExperiment();
+      renderQuiz();
+      updateHeaderProgress();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
