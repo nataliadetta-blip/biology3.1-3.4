@@ -1,0 +1,3131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>Goldearn Institute — IBDP Biology HL | Topic 3.2: Meiosis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Figtree:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Goldearn Institute Exact Brand Palette + Vitals Surface Architecture */
+      --navy: #142B4A;
+      --deep-blue: #1E4E79;
+      --teal: #20A89E;
+      --teal-text: #117A72;
+      --light-blue: #EAF4FA;
+      --soft-lavender: #F0EDFA;
+      --background: #F8FAFC;
+      --surface: #FFFFFF;
+      --on-surface: #263445;
+
+      /* Derived Vitals Semantic Tokens (using palette harmonies) */
+      --surface-container-low: var(--light-blue);
+      --surface-container: #DCECF6;
+      --surface-container-high: #CBE2F0;
+      --on-surface-variant: #4B5B6E;
+      --lavender-ink: #2A2348;
+      --lavender-border: #D4CEEE;
+
+      --outline: #7D91A6;
+      --outline-variant: #D5E1EC;
+
+      --primary: var(--deep-blue);
+      --on-primary: var(--surface);
+      --primary-container: var(--light-blue);
+      --on-primary-container: var(--navy);
+
+      --secondary: var(--navy);
+      --tertiary: var(--teal);
+
+      /* Semantic UI States */
+      --positive: #1D6E48;
+      --positive-bg: #E7F6EE;
+      --warning: #9C5A00;
+      --warning-bg: #FFF5E6;
+      --error: #B3261E;
+      --error-bg: #FDECEC;
+      --on-error: var(--surface);
+
+      /* Data & Chromosome Diagram Series */
+      --data-1: var(--navy);
+      --data-2: var(--teal);
+      --data-3: #6C5CE7;
+      --data-4: #C76A1A;
+      --data-context: #94A6B8;
+
+      /* Focus */
+      --focus: var(--teal);
+
+      /* Fonts */
+      --font-headline: 'Figtree', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.15rem, 1.4rem + 2.4vw, 3.25rem);
+      --headline-size: clamp(1.55rem, 1.2rem + 1.1vw, 2.05rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09375rem);
+      --label-size: 0.78rem;
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Shape & Elevation (Vitals Treatments) */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+      --top-bar: 6px solid var(--teal);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 2px 6px rgba(20, 43, 74, 0.04), 0 8px 20px rgba(20, 43, 74, 0.04);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 400ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Focus Ring Accessibility */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page Container */
+    .hub-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+    }
+
+    /* Header & Hero */
+    .site-header {
+      background: var(--surface);
+      border-bottom: var(--card-border);
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-xl);
+    }
+    .top-utility-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-lg);
+    }
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+    .brand-crest {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded);
+      background: var(--navy);
+      color: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 0.95rem;
+      border-bottom: 3px solid var(--teal);
+      flex-shrink: 0;
+    }
+    .progress-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .mastery-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--light-blue);
+      color: var(--navy);
+      border: 1px solid var(--surface-container-high);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .mastery-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--rounded-full);
+      background: var(--teal);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .hero-kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal-text);
+      margin: 0 0 var(--space-xs);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      margin: 0 0 var(--space-md);
+    }
+    .hero-lede {
+      font-size: 1.125rem;
+      line-height: 1.58;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: 0 0 var(--space-lg);
+    }
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .syllabus-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--soft-lavender);
+      color: var(--lavender-ink);
+      border: 1px solid var(--lavender-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    /* Key Figures Grid in Hero */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .stat-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--teal);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .stat-card--navy {
+      border-left-color: var(--navy);
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .stat-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.5rem;
+      line-height: 1.15;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-sub {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Module Navigation Bar */
+    .module-nav {
+      margin-top: var(--space-xl);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .module-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface);
+      color: var(--navy);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .module-link:hover {
+      background: var(--light-blue);
+      border-color: var(--deep-blue);
+    }
+    .module-code {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: var(--rounded-full);
+      background: var(--light-blue);
+      color: var(--deep-blue);
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+    .module-link[data-completed="true"] .module-code {
+      background: var(--teal);
+      color: var(--surface);
+    }
+
+    /* Main Content & Module Sections */
+    main {
+      padding: var(--space-xl) 0 var(--space-2xl);
+    }
+    .module-section {
+      margin-bottom: var(--space-2xl);
+      scroll-margin-top: var(--space-lg);
+    }
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 2px solid var(--outline-variant);
+      margin-bottom: var(--space-lg);
+    }
+    .module-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal-text);
+      margin: 0 0 var(--space-xs);
+    }
+    .module-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      color: var(--navy);
+      margin: 0;
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      color: var(--deep-blue);
+      margin: 0 0 var(--space-sm);
+    }
+    h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--navy);
+      margin: 0 0 var(--space-xs);
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* Highlighted Biological Terminology */
+    .term {
+      font-weight: 700;
+      color: var(--teal-text);
+      border-bottom: 2px solid color-mix(in srgb, var(--teal) 45%, transparent);
+    }
+
+    /* Cards & Educational Panels */
+    .panel {
+      background: var(--surface);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .panel--info {
+      background: var(--light-blue);
+      border-color: var(--surface-container-high);
+      box-shadow: none;
+    }
+    .panel--lavender {
+      background: var(--soft-lavender);
+      border-color: var(--lavender-border);
+      box-shadow: none;
+    }
+    .status-callout {
+      background: var(--surface);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--teal);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .status-callout--navy {
+      border-left-color: var(--navy);
+      background: var(--light-blue);
+    }
+    .status-callout--lavender {
+      border-left-color: var(--data-3);
+      background: var(--soft-lavender);
+      border-color: var(--lavender-border);
+      border-left-width: var(--status-bar-width);
+    }
+    .status-callout--alert {
+      border-left-color: var(--error);
+      background: var(--error-bg);
+    }
+    .callout-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--deep-blue);
+      margin-bottom: var(--space-xs);
+    }
+    .status-callout--lavender .callout-title { color: var(--lavender-ink); }
+    .status-callout--alert .callout-title { color: var(--error); }
+
+    /* Grid Layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .grid-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Buttons & Interactive Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.925rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn--primary {
+      background: var(--deep-blue);
+      color: var(--surface);
+    }
+    .btn--primary:hover {
+      background: var(--navy);
+    }
+    .btn--teal {
+      background: var(--teal);
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .btn--teal:hover {
+      background: var(--teal-text);
+      color: var(--surface);
+    }
+    .btn--outline {
+      background: var(--surface);
+      color: var(--deep-blue);
+      border-color: var(--outline);
+    }
+    .btn--outline:hover {
+      background: var(--light-blue);
+      border-color: var(--deep-blue);
+    }
+    .btn--outline[aria-pressed="true"],
+    .btn--tab[aria-selected="true"] {
+      background: var(--deep-blue);
+      color: var(--surface);
+      border-color: var(--deep-blue);
+    }
+    .btn--subtle {
+      background: var(--light-blue);
+      color: var(--navy);
+      border-color: var(--surface-container-high);
+    }
+    .btn--subtle:hover {
+      background: var(--surface-container);
+    }
+    .btn--complete[data-done="true"] {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    /* Pill & Chip */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--light-blue);
+      color: var(--navy);
+    }
+    .chip--teal {
+      background: var(--teal);
+      color: var(--navy);
+    }
+    .chip--ok {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .chip--alert {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+    .chip--lavender {
+      background: var(--soft-lavender);
+      color: var(--lavender-ink);
+    }
+
+    /* Lists */
+    .bio-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .bio-list li::marker {
+      color: var(--teal-text);
+      font-weight: 700;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    thead th {
+      background: var(--light-blue);
+      color: var(--navy);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-md);
+      border-bottom: 2px solid var(--surface-container-high);
+    }
+    tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody td:first-child {
+      font-weight: 700;
+      color: var(--navy);
+      width: 24%;
+    }
+    .num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* SVG Diagram Styling via CSS Tokens (zero inline hex!) */
+    .diagram-frame {
+      background: var(--surface);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .diagram-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+    svg.bio-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .svg-cell-bg { fill: var(--background); stroke: var(--deep-blue); stroke-width: 2.5; }
+    .svg-cell-fill { fill: var(--light-blue); stroke: var(--deep-blue); stroke-width: 2; }
+    .svg-nuc { fill: none; stroke: var(--outline); stroke-width: 1.8; stroke-dasharray: 5 4; }
+    .svg-nuc-solid { fill: var(--surface); stroke: var(--navy); stroke-width: 2; }
+    .svg-spindle { stroke: var(--outline); stroke-width: 1.4; stroke-dasharray: 3 3; fill: none; }
+    .svg-pole { fill: var(--deep-blue); }
+    .svg-chr-navy { stroke: var(--navy); stroke-width: 6.5; stroke-linecap: round; fill: none; }
+    .svg-chr-teal { stroke: var(--teal); stroke-width: 6.5; stroke-linecap: round; fill: none; }
+    .svg-chr-thin-navy { stroke: var(--navy); stroke-width: 4.5; stroke-linecap: round; fill: none; }
+    .svg-chr-thin-teal { stroke: var(--teal); stroke-width: 4.5; stroke-linecap: round; fill: none; }
+    .svg-chr-error { stroke: var(--error); stroke-width: 5.5; stroke-linecap: round; fill: none; }
+    .svg-centromere { fill: var(--surface); stroke: var(--navy); stroke-width: 2; }
+    .svg-label { font-family: var(--font-label); font-size: 12px; font-weight: 700; fill: var(--navy); }
+    .svg-label-sm { font-family: var(--font-label); font-size: 11px; font-weight: 600; fill: var(--on-surface-variant); }
+    .svg-label-teal { font-family: var(--font-label); font-size: 11.5px; font-weight: 700; fill: var(--teal-text); }
+    .svg-label-alert { font-family: var(--font-label); font-size: 11.5px; font-weight: 700; fill: var(--error); }
+    .svg-arrow { stroke: var(--deep-blue); stroke-width: 2; fill: none; }
+    .svg-arrowhead { fill: var(--deep-blue); }
+    .svg-band { fill: var(--soft-lavender); stroke: var(--lavender-border); stroke-width: 1.5; }
+    .svg-ruler { stroke: var(--navy); stroke-width: 1.2; }
+
+    /* Interactive Stage Explorer */
+    .stage-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .stage-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface);
+      color: var(--navy);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .stage-btn:hover { background: var(--light-blue); border-color: var(--deep-blue); }
+    .stage-btn[aria-selected="true"] {
+      background: var(--navy);
+      color: var(--surface);
+      border-color: var(--navy);
+      box-shadow: inset 0 -3px 0 var(--teal);
+    }
+    .stage-meta-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .stage-metric {
+      background: var(--light-blue);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .stage-metric-k {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+    }
+    .stage-metric-v {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--navy);
+      font-size: 0.95rem;
+    }
+
+    /* Chronological 8-Stage Overview Grid */
+    .chronology-group-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--deep-blue);
+      margin: var(--space-lg) 0 var(--space-sm);
+    }
+    .chronology-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .mini-stage-card {
+      background: var(--surface);
+      border: var(--card-border);
+      border-top: 3px solid var(--deep-blue);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .mini-stage-card--m2 {
+      border-top-color: var(--teal);
+    }
+    .mini-stage-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--navy);
+    }
+    .mini-stage-desc {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      line-height: 1.42;
+    }
+
+    /* Formula & Calculator Controls */
+    .calc-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 130px;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--navy);
+    }
+    input[type="number"] {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--surface);
+      width: 100%;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--teal);
+      cursor: pointer;
+    }
+    .formula-box {
+      background: var(--navy);
+      color: var(--surface);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      border-left: var(--status-bar-width) solid var(--teal);
+    }
+    .formula-kicker {
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--light-blue);
+      margin-bottom: var(--space-xs);
+    }
+    .formula-math {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--surface);
+    }
+    .formula-result {
+      font-family: var(--font-headline);
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--teal);
+      font-variant-numeric: tabular-nums;
+      margin-top: var(--space-xs);
+    }
+    .formula-note {
+      font-size: 0.85rem;
+      color: var(--surface-container-high);
+      margin-top: var(--space-xs);
+    }
+
+    /* Random Orientation Interactive Grid */
+    .gamete-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .gamete-card {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      text-align: center;
+    }
+
+    /* Karyogram Cells */
+    .karyo-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Quiz Styling */
+    .quiz-item {
+      background: var(--surface);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .quiz-q {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--navy);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover { background: var(--light-blue); border-color: var(--deep-blue); }
+    .quiz-opt[data-state="correct"] {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .quiz-opt[data-state="wrong"] {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      display: none;
+    }
+    .quiz-feedback[data-visible="true"] { display: block; }
+    .quiz-feedback[data-kind="correct"] {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-left: 4px solid var(--positive);
+    }
+    .quiz-feedback[data-kind="wrong"] {
+      background: var(--error-bg);
+      color: var(--error);
+      border-left: 4px solid var(--error);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--navy);
+      color: var(--surface);
+      padding: var(--space-xl) 0;
+      border-top: 4px solid var(--teal);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-size: 0.9rem;
+      color: var(--surface-container-high);
+    }
+    .footer-brand {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--surface);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .grid-asymmetric,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .chronology-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 var(--space-md); }
+      .hero-stats,
+      .chronology-grid,
+      .gamete-grid,
+      .quiz-options,
+      .stage-meta-row,
+      .calc-controls {
+        grid-template-columns: 1fr;
+      }
+      .panel { padding: var(--space-md); }
+      .module-header { align-items: flex-start; }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hub-shell">
+    <!-- HEADER & HERO -->
+    <header class="site-header">
+      <div class="container">
+        <div class="top-utility-bar">
+          <div class="brand-mark">
+            <span class="brand-crest" aria-hidden="true">G</span>
+            <span>Goldearn Institute · IBDP Biology HL</span>
+          </div>
+          <div class="progress-controls">
+            <div class="mastery-pill" id="mastery-summary">
+              <span class="mastery-dot" aria-hidden="true"></span>
+              <span id="mastery-text">Topic 3.2 Mastery: 0 / 6 Modules</span>
+            </div>
+            <button type="button" class="btn btn--outline" id="reset-progress-btn" onclick="handleResetProgress(this)">
+              Reset Progress
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <div>
+            <p class="hero-kicker">IB Diploma Programme · Genetics (Core &amp; HL Revision Hub)</p>
+            <h1 class="hero-title">Topic 3.2: Meiosis</h1>
+            <p class="hero-lede">
+              A structured learning guide to reduction division, chromosome behavior, sources of genetic variation, non-disjunction disorders, karyotype analysis, and IB examination technique.
+            </p>
+            <div class="hero-tags">
+              <span class="syllabus-chip">3.2.1 Reduction Division &amp; Life Cycle</span>
+              <span class="syllabus-chip">3.2.2 Stages of Meiosis</span>
+              <span class="syllabus-chip">3.2.3 Genetic Variation</span>
+              <span class="syllabus-chip">3.2.4 Non-disjunction &amp; Karyograms</span>
+            </div>
+          </div>
+
+          <div class="hero-stats" aria-label="Key Meiosis Quantitative Facts">
+            <div class="stat-card">
+              <div class="stat-label">Reduction Division</div>
+              <div class="stat-value">2n → n</div>
+              <div class="stat-sub">Chromosome number halves in Meiosis I</div>
+            </div>
+            <div class="stat-card stat-card--navy">
+              <div class="stat-label">Gamete Output</div>
+              <div class="stat-value">4 Haploid</div>
+              <div class="stat-sub">Genetically distinct nuclei per parent cell</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Random Assortment</div>
+              <div class="stat-value">8,388,608</div>
+              <div class="stat-sub">Human combinations (2²³ per gamete)</div>
+            </div>
+            <div class="stat-card stat-card--navy">
+              <div class="stat-label">Random Fertilisation</div>
+              <div class="stat-value">7.04 × 10¹³</div>
+              <div class="stat-sub">Human zygote combos (2²³)² before crossing over</div>
+            </div>
+          </div>
+        </div>
+
+        <nav class="module-nav" aria-label="Topic 3.2 Learning Modules">
+          <a href="#sec-a" class="module-link" data-module-nav="A"><span class="module-code">A</span> Introduction</a>
+          <a href="#sec-b" class="module-link" data-module-nav="B"><span class="module-code">B</span> Stages of Meiosis</a>
+          <a href="#sec-c" class="module-link" data-module-nav="C"><span class="module-code">C</span> Genetic Variation</a>
+          <a href="#sec-d" class="module-link" data-module-nav="D"><span class="module-code">D</span> Non-disjunction</a>
+          <a href="#sec-e" class="module-link" data-module-nav="E"><span class="module-code">E</span> Karyotype Analysis</a>
+          <a href="#sec-f" class="module-link" data-module-nav="F"><span class="module-code">F</span> Practical &amp; Exam Skills</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- MODULE A: INTRODUCTION TO MEIOSIS -->
+      <section id="sec-a" class="module-section">
+        <div class="module-header">
+          <div>
+            <p class="module-kicker">Module A · Fundamentals &amp; Nature of Science</p>
+            <h2 class="module-title">Introduction to Meiosis &amp; the Sexual Life Cycle</h2>
+          </div>
+          <button type="button" class="btn btn--outline btn--complete" data-module-btn="A" onclick="toggleModuleComplete('A')">
+            Mark Module A Reviewed
+          </button>
+        </div>
+
+        <div class="status-callout">
+          <div class="callout-title">Core Definition</div>
+          <p>
+            <span class="term">Meiosis</span> is a two-stage nuclear division in which one <span class="term">diploid (2n)</span> parent nucleus divides to produce four genetically distinct <span class="term">haploid (n)</span> nuclei. Because the chromosome number is halved during the first division, meiosis is known as a <span class="term">reduction division</span>.
+          </p>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: var(--space-lg);">
+          <div class="panel panel--info">
+            <h3>Meiosis I — Halving the Chromosome Number</h3>
+            <ul class="bio-list">
+              <li>The parent cell nucleus is <span class="term">diploid (2n)</span>, containing two complete sets of chromosomes (maternal and paternal homologues).</li>
+              <li>Before meiosis begins, all DNA replicates during <span class="term">interphase</span>.</li>
+              <li>During Meiosis I, <span class="term">homologous pairs</span> of chromosomes separate (<span class="term">disjunction</span>) to form two <span class="term">haploid (n)</span> nuclei.</li>
+              <li>At the end of Meiosis I, each chromosome still consists of <strong>two sister chromatids</strong> joined at a centromere.</li>
+              <li><strong>Crucial rule:</strong> Chromosome number halves from <span class="num">2n</span> to <span class="num">n</span> in <strong>Meiosis I</strong>, not Meiosis II.</li>
+            </ul>
+          </div>
+
+          <div class="panel panel--info">
+            <h3>Meiosis II — Separating Sister Chromatids</h3>
+            <ul class="bio-list">
+              <li>No DNA replication occurs between Meiosis I and Meiosis II.</li>
+              <li>During Meiosis II, the <span class="term">sister chromatids</span> making up each chromosome are pulled apart at their centromeres.</li>
+              <li>This produces <strong>four haploid (n) nuclei</strong> from the original diploid parent cell.</li>
+              <li>At the end of Meiosis II, each chromosome consists of a <strong>single chromatid</strong> (now classed as an individual chromosome).</li>
+              <li>In animals, meiosis produces <span class="term">gametes</span> (sperm and egg cells) ready for fertilisation.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid-asymmetric" style="margin-bottom: var(--space-lg);">
+          <div class="stack">
+            <div>
+              <h3>Mitosis vs. Meiosis Comparison</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Feature</th>
+                      <th>Mitosis</th>
+                      <th>Meiosis</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Number of Divisions</td>
+                      <td>One nuclear division</td>
+                      <td>Two nuclear divisions (Meiosis I &amp; II)</td>
+                    </tr>
+                    <tr>
+                      <td>Daughter Cells Produced</td>
+                      <td>2 diploid (<span class="num">2n</span>) cells</td>
+                      <td>4 haploid (<span class="num">n</span>) cells</td>
+                    </tr>
+                    <tr>
+                      <td>Synapsis &amp; Bivalents</td>
+                      <td>No pairing of homologous chromosomes</td>
+                      <td>Homologous chromosomes pair up in Prophase I</td>
+                    </tr>
+                    <tr>
+                      <td>Crossing Over</td>
+                      <td>Does not occur</td>
+                      <td>Occurs at chiasmata in Prophase I</td>
+                    </tr>
+                    <tr>
+                      <td>Genetic Identity</td>
+                      <td>Genetically identical clones of parent</td>
+                      <td>Genetically distinct from parent and each other</td>
+                    </tr>
+                    <tr>
+                      <td>Biological Role</td>
+                      <td>Growth, tissue repair, asexual reproduction</td>
+                      <td>Gamete production for sexual reproduction</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3>Importance in the Sexual Life Cycle</h3>
+              <p>
+                Organisms can reproduce via <span class="term">asexual</span> life cycles (offspring inherit the exact same chromosomes and are genetically identical to the parent) or <span class="term">sexual</span> life cycles (offspring are genetically distinct from both parents and from siblings).
+              </p>
+              <p>
+                Sexual reproduction relies on <span class="term">fertilisation</span>—the fusion of two haploid gamete nuclei to form a diploid <span class="term">zygote</span>. Because fertilisation <strong>doubles</strong> the chromosome number every generation, meiosis must <strong>halve</strong> the chromosome number prior to gamete fusion; otherwise, chromosome counts would double indefinitely across generations.
+              </p>
+            </div>
+          </div>
+
+          <div class="diagram-frame">
+            <h4>Sexual Life Cycle: Halving &amp; Doubling</h4>
+            <svg class="bio-svg" viewBox="0 0 420 350" role="img" aria-label="Diagram of the sexual life cycle showing meiosis halving 2n to n gametes and fertilisation restoring 2n zygote">
+              <defs>
+                <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrowhead" />
+                </marker>
+              </defs>
+              <!-- Adult 2n -->
+              <rect x="125" y="18" width="170" height="58" rx="10" class="svg-cell-fill" />
+              <text x="210" y="43" text-anchor="middle" class="svg-label">Diploid Organism (2n)</text>
+              <text x="210" y="61" text-anchor="middle" class="svg-label-sm">46 chromosomes (humans)</text>
+
+              <!-- Meiosis arrow down-left -->
+              <path d="M 145 76 C 85 95, 75 125, 75 152" class="svg-arrow" marker-end="url(#arr-a)" />
+              <rect x="20" y="98" width="96" height="32" rx="6" class="svg-band" />
+              <text x="68" y="118" text-anchor="middle" class="svg-label-teal">MEIOSIS (÷2)</text>
+
+              <!-- Gametes (n) -->
+              <circle cx="75" cy="195" r="38" class="svg-cell-bg" />
+              <text x="75" y="191" text-anchor="middle" class="svg-label">Sperm (n)</text>
+              <text x="75" y="208" text-anchor="middle" class="svg-label-sm">23 chr.</text>
+
+              <circle cx="345" cy="195" r="38" class="svg-cell-bg" />
+              <text x="345" y="191" text-anchor="middle" class="svg-label">Egg (n)</text>
+              <text x="345" y="208" text-anchor="middle" class="svg-label-sm">23 chr.</text>
+
+              <!-- Meiosis arrow down-right -->
+              <path d="M 275 76 C 335 95, 345 125, 345 152" class="svg-arrow" marker-end="url(#arr-a)" />
+              <rect x="304" y="98" width="96" height="32" rx="6" class="svg-band" />
+              <text x="352" y="118" text-anchor="middle" class="svg-label-teal">MEIOSIS (÷2)</text>
+
+              <!-- Fertilisation arrows to Zygote -->
+              <path d="M 105 224 C 130 260, 155 275, 165 280" class="svg-arrow" marker-end="url(#arr-a)" />
+              <path d="M 315 224 C 290 260, 265 275, 255 280" class="svg-arrow" marker-end="url(#arr-a)" />
+              <text x="210" y="248" text-anchor="middle" class="svg-label">FERTILISATION (×2)</text>
+
+              <!-- Zygote 2n -->
+              <rect x="130" y="268" width="160" height="58" rx="10" class="svg-cell-fill" />
+              <text x="210" y="294" text-anchor="middle" class="svg-label">Diploid Zygote (2n)</text>
+              <text x="210" y="312" text-anchor="middle" class="svg-label-sm">46 chromosomes restored</text>
+
+              <!-- Mitosis return loop -->
+              <path d="M 210 268 L 210 86" class="svg-arrow" stroke-dasharray="4 3" marker-end="url(#arr-a)" />
+              <rect x="166" y="156" width="88" height="26" rx="13" class="svg-cell-bg" />
+              <text x="210" y="173" text-anchor="middle" class="svg-label-sm">Mitosis &amp; Growth</text>
+            </svg>
+            <p class="diagram-caption">
+              Meiosis halves chromosome number (<span class="num">2n → n</span>) during gamete formation, while fertilisation restores the diploid state (<span class="num">n + n → 2n</span>) in the zygote.
+            </p>
+          </div>
+        </div>
+
+        <!-- NOS: Discovery of Meiosis -->
+        <div class="panel panel--lavender">
+          <div class="callout-title">Nature of Science (NOS) · Discovery of Meiosis via Careful Observation</div>
+          <div class="grid-2">
+            <div>
+              <p>
+                In the 19th century, advances in <strong>microscopy</strong> and the discovery of nuclear <strong>staining dyes</strong> enabled biologists to observe thread-like structures inside dividing nuclei—later named <span class="term">chromosomes</span>. In the 1880s, German biologists made detailed microscopic studies of germ-line cells that revealed how meiosis operates.
+              </p>
+              <p>
+                <strong>Key Evidence 1 — Horse Threadworm (<em>Parascaris equorum</em>):</strong> Biologists observed that egg and sperm nuclei each contained <strong>2 chromosomes</strong>, whereas a fertilised egg contained <strong>4 chromosomes</strong>. This proved fertilisation doubled chromosome counts and led to the hypothesis that a special halving division must occur every generation.
+              </p>
+            </div>
+            <div>
+              <p>
+                <strong>Key Evidence 2 — European Rabbit (<em>Oryctolagus cuniculus</em>):</strong> The exact sequence of meiotic stages was mapped by examining ovarian cells from females aged <strong>0 to 28 days old</strong>, where meiosis begins at birth and progresses slowly over many days.
+              </p>
+              <p>
+                <strong>Scientific Principle:</strong> Precise apparatus, dyes, and repeatable observational methods provide empirical evidence needed to validate claims and build robust biological theories.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE B: STAGES OF MEIOSIS -->
+      <section id="sec-b" class="module-section">
+        <div class="module-header">
+          <div>
+            <p class="module-kicker">Module B · 3.2.2 Cellular &amp; Chromosomal Mechanics</p>
+            <h2 class="module-title">Stages of Meiosis in Chronological Order</h2>
+          </div>
+          <button type="button" class="btn btn--outline btn--complete" data-module-btn="B" onclick="toggleModuleComplete('B')">
+            Mark Module B Reviewed
+          </button>
+        </div>
+
+        <!-- Pre-training: DNA Replication & Anatomy -->
+        <div class="grid-asymmetric" style="margin-bottom: var(--space-lg);">
+          <div class="panel panel--info">
+            <h3>DNA Replication &amp; Chromosome Structure Before Meiosis</h3>
+            <ul class="bio-list">
+              <li><strong>Interphase Replication:</strong> Before meiosis I begins, all DNA inside the parent nucleus replicates accurately during interphase (with minimal copying errors).</li>
+              <li><strong>Sister Chromatids &amp; Centromere:</strong> Each replicated chromosome now consists of two genetically identical <span class="term">sister chromatids</span> held together at a <span class="term">centromere</span>.</li>
+              <li><strong>When do chromatids become chromosomes?</strong> They remain sister chromatids until the centromere splits at the start of <span class="term">Anaphase II</span>—after separation, each chromatid is once again counted as an individual chromosome.</li>
+              <li><strong>Synapsis &amp; Bivalents:</strong> In Prophase I, homologous chromosomes pair side-by-side (<span class="term">synapsis</span>) to form a <span class="term">bivalent</span> (four chromatids total), enabling crossing over.</li>
+            </ul>
+          </div>
+
+          <div class="diagram-frame">
+            <h4>Chromosome Terminology Before &amp; During Prophase I</h4>
+            <svg class="bio-svg" viewBox="0 0 430 190" role="img" aria-label="Diagram showing single chromosome replicating into two sister chromatids joined by a centromere, and pairing with homologue to form a bivalent">
+              <!-- Single chromatid chromosome -->
+              <line x1="55" y1="42" x2="55" y2="122" class="svg-chr-navy" />
+              <circle cx="55" cy="82" r="5" class="svg-centromere" />
+              <text x="55" y="148" text-anchor="middle" class="svg-label">Unreplicated</text>
+              <text x="55" y="164" text-anchor="middle" class="svg-label-sm">1 chromatid</text>
+
+              <!-- Arrow 1 -->
+              <line x1="88" y1="82" x2="132" y2="82" class="svg-arrow" />
+              <text x="110" y="72" text-anchor="middle" class="svg-label-teal">S-Phase</text>
+
+              <!-- Replicated chromosome -->
+              <path d="M 164 42 Q 178 82 164 122" class="svg-chr-navy" />
+              <path d="M 186 42 Q 172 82 186 122" class="svg-chr-navy" />
+              <circle cx="175" cy="82" r="6" class="svg-centromere" />
+              <text x="175" y="148" text-anchor="middle" class="svg-label">Replicated</text>
+              <text x="175" y="164" text-anchor="middle" class="svg-label-sm">2 sister chromatids</text>
+              <text x="175" y="25" text-anchor="middle" class="svg-label-sm">Centromere</text>
+              <line x1="175" y1="30" x2="175" y2="74" class="svg-ruler" />
+
+              <!-- Arrow 2 -->
+              <line x1="215" y1="82" x2="262" y2="82" class="svg-arrow" />
+              <text x="238" y="72" text-anchor="middle" class="svg-label-teal">Synapsis</text>
+
+              <!-- Bivalent -->
+              <path d="M 294 42 Q 308 82 294 122" class="svg-chr-navy" />
+              <path d="M 316 42 Q 302 82 316 122" class="svg-chr-navy" />
+              <circle cx="305" cy="82" r="5.5" class="svg-centromere" />
+
+              <path d="M 344 42 Q 358 82 344 122" class="svg-chr-teal" />
+              <path d="M 366 42 Q 352 82 366 122" class="svg-chr-teal" />
+              <circle cx="355" cy="82" r="5.5" class="svg-centromere" />
+
+              <rect x="280" y="28" width="100" height="106" rx="8" fill="none" stroke="var(--outline)" stroke-dasharray="4 3" />
+              <text x="330" y="148" text-anchor="middle" class="svg-label">Bivalent</text>
+              <text x="330" y="164" text-anchor="middle" class="svg-label-sm">Homologous pair (4 chromatids)</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Interactive Stage-by-Stage Explorer -->
+        <div class="panel" style="margin-bottom: var(--space-lg);">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md);">
+            <div>
+              <h3 style="margin-bottom: 0;">Interactive Meiosis Stage Explorer (Model: 2n = 4)</h3>
+              <span style="font-size: 0.9rem; color: var(--on-surface-variant);">Select any stage or step sequentially from Interphase through Telophase II.</span>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+              <button type="button" class="btn btn--outline" id="toggle-crossover-btn" aria-pressed="true" onclick="toggleStageCrossover()">
+                Crossing Over Trace: ON
+              </button>
+              <button type="button" class="btn btn--outline" id="prev-stage-btn" onclick="stepStage(-1)"><i data-lucide="chevron-left" style="width:16px;height:16px;" aria-hidden="true"></i> Previous</button>
+              <button type="button" class="btn btn--primary" id="next-stage-btn" onclick="stepStage(1)">Next Stage <i data-lucide="chevron-right" style="width:16px;height:16px;" aria-hidden="true"></i></button>
+            </div>
+          </div>
+
+          <div class="stage-bar" role="tablist" aria-label="Stages of Meiosis">
+            <button type="button" class="stage-btn" role="tab" data-stage-idx="0" aria-selected="true" onclick="selectStage(0)">Interphase</button>
+            <button type="button" class="stage-btn" role="tab" data-stage-idx="1" aria-selected="false" onclick="selectStage(1)">Prophase I</button>
+            <button type="button" class="stage-btn" role="tab" data-stage-idx="2" aria-selected="false" onclick="selectStage(2)">Metaphase I</button>
+            <button type="button" class="stage-btn" role="tab" data-stage-idx="3" aria-selected="false" onclick="selectStage(3)">Anaphase I</button>
+            <button type="button" class="stage-btn" role="tab" data-stage-idx="4" aria-selected="false" onclick="selectStage(4)">Telophase I</button>
+            <button type="button" class="stage-btn" role="tab" data-stage-idx="5" aria-selected="false" onclick="selectStage(5)">Prophase II</button>
+            <button type="button" class="stage-btn" role="tab" data-stage-idx="6" aria-selected="false" onclick="selectStage(6)">Metaphase II</button>
+            <button type="button" class="stage-btn" role="tab" data-stage-idx="7" aria-selected="false" onclick="selectStage(7)">Anaphase II</button>
+            <button type="button" class="stage-btn" role="tab" data-stage-idx="8" aria-selected="false" onclick="selectStage(8)">Telophase II</button>
+          </div>
+
+          <div class="grid-asymmetric">
+            <div class="diagram-frame">
+              <svg id="stage-svg" class="bio-svg" viewBox="0 0 520 310" role="img" aria-label="Interactive cell diagram of current meiosis stage"></svg>
+              <div class="diagram-caption" id="stage-legend">
+                Navy = Paternal chromosome set · Teal = Maternal chromosome set · White circle = Centromere
+              </div>
+            </div>
+
+            <div>
+              <div style="display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-xs);">
+                <span class="chip chip--teal" id="stage-phase-badge">Preparation</span>
+                <span class="chip" id="stage-step-count">Step 1 of 9</span>
+              </div>
+              <h3 id="stage-title" style="margin-top: var(--space-xs);">Interphase (DNA Replication)</h3>
+              <div class="stage-meta-row">
+                <div class="stage-metric">
+                  <div class="stage-metric-k">Ploidy</div>
+                  <div class="stage-metric-v" id="stage-ploidy">2n = 4</div>
+                </div>
+                <div class="stage-metric">
+                  <div class="stage-metric-k">Chromatids / Chr</div>
+                  <div class="stage-metric-v" id="stage-chromatids">2</div>
+                </div>
+                <div class="stage-metric">
+                  <div class="stage-metric-k">Cells Present</div>
+                  <div class="stage-metric-v" id="stage-cells">1 Cell</div>
+                </div>
+              </div>
+              <ul class="bio-list" id="stage-bullets"></ul>
+              <div class="status-callout status-callout--lavender" style="margin-top: var(--space-md); margin-bottom: 0;">
+                <div class="callout-title">Key Examiner Check</div>
+                <p id="stage-exam-cue" style="font-size: 0.92rem;"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- All 8 Stages Chronological Overview Strip -->
+        <div>
+          <h3>Chronological Stage Reference: Meiosis I &amp; Meiosis II at a Glance</h3>
+          <div class="chronology-group-title">Part 1 — Meiosis I (Reduction Division: 2n → n)</div>
+          <div class="chronology-grid">
+            <div class="mini-stage-card">
+              <svg class="bio-svg" viewBox="0 0 180 110" aria-hidden="true">
+                <circle cx="90" cy="55" r="46" class="svg-cell-bg" />
+                <circle cx="90" cy="55" r="32" class="svg-nuc" />
+                <path d="M 68 38 Q 76 55 68 72" class="svg-chr-thin-navy" />
+                <path d="M 80 38 Q 72 55 80 72" class="svg-chr-thin-navy" />
+                <path d="M 96 38 Q 104 55 96 72" class="svg-chr-thin-teal" />
+                <path d="M 108 38 Q 100 55 108 72" class="svg-chr-thin-teal" />
+                <line x1="80" y1="62" x2="96" y2="62" stroke="var(--error)" stroke-width="2.5" />
+              </svg>
+              <div class="mini-stage-title">1. Prophase I</div>
+              <div class="mini-stage-desc">Chromosomes condense; homologous chromosomes pair (synapsis) into bivalents; crossing over at chiasmata; nuclear membrane breaks down.</div>
+            </div>
+
+            <div class="mini-stage-card">
+              <svg class="bio-svg" viewBox="0 0 180 110" aria-hidden="true">
+                <circle cx="90" cy="55" r="46" class="svg-cell-bg" />
+                <circle cx="48" cy="55" r="3" class="svg-pole" />
+                <circle cx="132" cy="55" r="3" class="svg-pole" />
+                <line x1="48" y1="55" x2="80" y2="38" class="svg-spindle" />
+                <line x1="132" y1="55" x2="100" y2="38" class="svg-spindle" />
+                <line x1="48" y1="55" x2="80" y2="72" class="svg-spindle" />
+                <line x1="132" y1="55" x2="100" y2="72" class="svg-spindle" />
+                <line x1="80" y1="30" x2="80" y2="46" class="svg-chr-thin-navy" />
+                <line x1="100" y1="30" x2="100" y2="46" class="svg-chr-thin-teal" />
+                <line x1="80" y1="64" x2="80" y2="80" class="svg-chr-thin-teal" />
+                <line x1="100" y1="64" x2="100" y2="80" class="svg-chr-thin-navy" />
+              </svg>
+              <div class="mini-stage-title">2. Metaphase I</div>
+              <div class="mini-stage-desc">Bivalents align along the cell equator; spindle microtubules attach to centromeres; random orientation occurs.</div>
+            </div>
+
+            <div class="mini-stage-card">
+              <svg class="bio-svg" viewBox="0 0 180 110" aria-hidden="true">
+                <ellipse cx="90" cy="55" rx="58" ry="42" class="svg-cell-bg" />
+                <circle cx="38" cy="55" r="3" class="svg-pole" />
+                <circle cx="142" cy="55" r="3" class="svg-pole" />
+                <line x1="38" y1="55" x2="64" y2="38" class="svg-spindle" />
+                <line x1="38" y1="55" x2="64" y2="72" class="svg-spindle" />
+                <line x1="142" y1="55" x2="116" y2="38" class="svg-spindle" />
+                <line x1="142" y1="55" x2="116" y2="72" class="svg-spindle" />
+                <path d="M 60 32 L 66 38 L 60 44" class="svg-chr-thin-navy" />
+                <path d="M 60 66 L 66 72 L 60 78" class="svg-chr-thin-teal" />
+                <path d="M 120 32 L 114 38 L 120 44" class="svg-chr-thin-teal" />
+                <path d="M 120 66 L 114 72 L 120 78" class="svg-chr-thin-navy" />
+              </svg>
+              <div class="mini-stage-title">3. Anaphase I</div>
+              <div class="mini-stage-desc">Disjunction: homologous chromosomes separate to opposite poles; sister chromatids remain joined at centromeres.</div>
+            </div>
+
+            <div class="mini-stage-card">
+              <svg class="bio-svg" viewBox="0 0 180 110" aria-hidden="true">
+                <circle cx="56" cy="55" r="34" class="svg-cell-bg" />
+                <circle cx="124" cy="55" r="34" class="svg-cell-bg" />
+                <circle cx="56" cy="55" r="22" class="svg-nuc" />
+                <circle cx="124" cy="55" r="22" class="svg-nuc" />
+                <line x1="50" y1="42" x2="50" y2="56" class="svg-chr-thin-navy" />
+                <line x1="62" y1="56" x2="62" y2="70" class="svg-chr-thin-teal" />
+                <line x1="118" y1="42" x2="118" y2="56" class="svg-chr-thin-teal" />
+                <line x1="130" y1="56" x2="130" y2="70" class="svg-chr-thin-navy" />
+              </svg>
+              <div class="mini-stage-title">4. Telophase I &amp; Cytokinesis</div>
+              <div class="mini-stage-desc">Nuclear membranes form around two haploid (n) nuclei; cytokinesis yields 2 haploid cells (2 chromatids per chromosome).</div>
+            </div>
+          </div>
+
+          <div class="chronology-group-title">Part 2 — Meiosis II (Sister Chromatid Separation: 2n-chromatid → 1-chromatid)</div>
+          <div class="chronology-grid">
+            <div class="mini-stage-card mini-stage-card--m2">
+              <svg class="bio-svg" viewBox="0 0 180 110" aria-hidden="true">
+                <circle cx="56" cy="55" r="34" class="svg-cell-bg" />
+                <circle cx="124" cy="55" r="34" class="svg-cell-bg" />
+                <line x1="50" y1="38" x2="50" y2="54" class="svg-chr-thin-navy" />
+                <line x1="62" y1="56" x2="62" y2="72" class="svg-chr-thin-teal" />
+                <line x1="118" y1="38" x2="118" y2="54" class="svg-chr-thin-teal" />
+                <line x1="130" y1="56" x2="130" y2="72" class="svg-chr-thin-navy" />
+              </svg>
+              <div class="mini-stage-title">5. Prophase II</div>
+              <div class="mini-stage-desc">Chromosomes condense again in both haploid cells; new spindles form; nuclear envelopes break down (no DNA replication).</div>
+            </div>
+
+            <div class="mini-stage-card mini-stage-card--m2">
+              <svg class="bio-svg" viewBox="0 0 180 110" aria-hidden="true">
+                <circle cx="56" cy="55" r="34" class="svg-cell-bg" />
+                <circle cx="124" cy="55" r="34" class="svg-cell-bg" />
+                <line x1="30" y1="55" x2="82" y2="55" class="svg-spindle" />
+                <line x1="98" y1="55" x2="150" y2="55" class="svg-spindle" />
+                <line x1="56" y1="34" x2="56" y2="50" class="svg-chr-thin-navy" />
+                <line x1="56" y1="60" x2="56" y2="76" class="svg-chr-thin-teal" />
+                <line x1="124" y1="34" x2="124" y2="50" class="svg-chr-thin-teal" />
+                <line x1="124" y1="60" x2="124" y2="76" class="svg-chr-thin-navy" />
+              </svg>
+              <div class="mini-stage-title">6. Metaphase II</div>
+              <div class="mini-stage-desc">Individual chromosomes line up singly at each cell equator; spindle fibres from opposite poles attach to each centromere.</div>
+            </div>
+
+            <div class="mini-stage-card mini-stage-card--m2">
+              <svg class="bio-svg" viewBox="0 0 180 110" aria-hidden="true">
+                <circle cx="56" cy="55" r="34" class="svg-cell-bg" />
+                <circle cx="124" cy="55" r="34" class="svg-cell-bg" />
+                <line x1="42" y1="36" x2="42" y2="48" class="svg-chr-thin-navy" />
+                <line x1="70" y1="36" x2="70" y2="48" class="svg-chr-thin-navy" />
+                <line x1="42" y1="62" x2="42" y2="74" class="svg-chr-thin-teal" />
+                <line x1="70" y1="62" x2="70" y2="74" class="svg-chr-thin-teal" />
+                <line x1="110" y1="36" x2="110" y2="48" class="svg-chr-thin-teal" />
+                <line x1="138" y1="36" x2="138" y2="48" class="svg-chr-thin-teal" />
+                <line x1="110" y1="62" x2="110" y2="74" class="svg-chr-thin-navy" />
+                <line x1="138" y1="62" x2="138" y2="74" class="svg-chr-thin-navy" />
+              </svg>
+              <div class="mini-stage-title">7. Anaphase II</div>
+              <div class="mini-stage-desc">Centromeres split; sister chromatids separate to opposite poles and are now considered individual chromosomes.</div>
+            </div>
+
+            <div class="mini-stage-card mini-stage-card--m2">
+              <svg class="bio-svg" viewBox="0 0 180 110" aria-hidden="true">
+                <circle cx="48" cy="34" r="21" class="svg-cell-bg" />
+                <circle cx="48" cy="78" r="21" class="svg-cell-bg" />
+                <circle cx="132" cy="34" r="21" class="svg-cell-bg" />
+                <circle cx="132" cy="78" r="21" class="svg-cell-bg" />
+                <line x1="44" y1="26" x2="44" y2="40" class="svg-chr-thin-navy" />
+                <line x1="52" y1="26" x2="52" y2="40" class="svg-chr-thin-teal" />
+                <line x1="44" y1="70" x2="44" y2="84" class="svg-chr-thin-navy" />
+                <line x1="52" y1="70" x2="52" y2="84" class="svg-chr-thin-teal" />
+                <line x1="128" y1="26" x2="128" y2="40" class="svg-chr-thin-teal" />
+                <line x1="136" y1="26" x2="136" y2="40" class="svg-chr-thin-navy" />
+                <line x1="128" y1="70" x2="128" y2="84" class="svg-chr-thin-teal" />
+                <line x1="136" y1="70" x2="136" y2="84" class="svg-chr-thin-navy" />
+              </svg>
+              <div class="mini-stage-title">8. Telophase II &amp; Cytokinesis</div>
+              <div class="mini-stage-desc">Nuclear envelopes reform around 4 haploid (n) nuclei; cytokinesis produces four genetically distinct gametes.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE C: GENETIC VARIATION -->
+      <section id="sec-c" class="module-section">
+        <div class="module-header">
+          <div>
+            <p class="module-kicker">Module C · 3.2.3 Mechanisms &amp; Combinatorics</p>
+            <h2 class="module-title">Genetic Variation: Crossing Over, Random Orientation &amp; Fertilisation</h2>
+          </div>
+          <button type="button" class="btn btn--outline btn--complete" data-module-btn="C" onclick="toggleModuleComplete('C')">
+            Mark Module C Reviewed
+          </button>
+        </div>
+
+        <p style="margin-bottom: var(--space-lg);">
+          Producing genetically distinct offspring provides raw variation for <span class="term">natural selection</span>, increasing the ability of sexually reproducing populations to <span class="term">evolve</span> and <span class="term">adapt</span> to changing environments over time. Three mechanisms generate this variation:
+        </p>
+
+        <!-- 1. Crossing Over -->
+        <div class="grid-asymmetric" style="margin-bottom: var(--space-lg);">
+          <div class="panel">
+            <span class="chip chip--teal" style="margin-bottom: var(--space-sm);">Mechanism 1 · Prophase I</span>
+            <h3>Crossing Over &amp; Recombinant Chromosomes</h3>
+            <ul class="bio-list">
+              <li>During Prophase I, homologous chromosomes pair closely in a <span class="term">bivalent</span>.</li>
+              <li><span class="term">Non-sister chromatids</span> break and exchange corresponding segments of genetic material (<span class="term">alleles</span>).</li>
+              <li>The physical crossing points where DNA exchange occurs are called <span class="term">chiasmata</span> (singular: chiasma).</li>
+              <li>This creates <span class="term">recombinant chromosomes</span> carrying new combinations of alleles that were not present on either parent chromosome.</li>
+              <li>Crossing over can happen at multiple random positions along a chromosome, though it is <strong>more likely further away from the centromere</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="diagram-frame">
+            <h4>Crossing Over Between Non-Sister Chromatids</h4>
+            <svg class="bio-svg" viewBox="0 0 430 220" role="img" aria-label="Diagram of crossing over showing bivalent formation, chiasma exchange between non-sister chromatids, and four resulting chromatids including two recombinant chromatids">
+              <!-- Step 1: Bivalent -->
+              <text x="68" y="20" text-anchor="middle" class="svg-label">1. Bivalent</text>
+              <line x1="42" y1="35" x2="42" y2="145" class="svg-chr-navy" />
+              <line x1="58" y1="35" x2="58" y2="145" class="svg-chr-navy" />
+              <circle cx="50" cy="70" r="5" class="svg-centromere" />
+              <line x1="78" y1="35" x2="78" y2="145" class="svg-chr-teal" />
+              <line x1="94" y1="35" x2="94" y2="145" class="svg-chr-teal" />
+              <circle cx="86" cy="70" r="5" class="svg-centromere" />
+              <text x="42" y="164" text-anchor="middle" class="svg-label-sm">A  B</text>
+              <text x="94" y="164" text-anchor="middle" class="svg-label-sm">a  b</text>
+
+              <!-- Step 2: Chiasma -->
+              <text x="205" y="20" text-anchor="middle" class="svg-label">2. Chiasma</text>
+              <line x1="175" y1="35" x2="175" y2="145" class="svg-chr-navy" />
+              <path d="M 191 35 L 191 96 L 214 118 L 214 145" class="svg-chr-navy" />
+              <path d="M 214 35 L 214 96 L 191 118 L 191 145" class="svg-chr-teal" />
+              <line x1="230" y1="35" x2="230" y2="145" class="svg-chr-teal" />
+              <circle cx="183" cy="70" r="5" class="svg-centromere" />
+              <circle cx="222" cy="70" r="5" class="svg-centromere" />
+              <circle cx="202.5" cy="107" r="7" fill="none" stroke="var(--error)" stroke-width="2" />
+              <text x="202.5" y="180" text-anchor="middle" class="svg-label-alert">Chiasma (exchange)</text>
+
+              <!-- Step 3: Recombinants -->
+              <text x="352" y="20" text-anchor="middle" class="svg-label">3. Result</text>
+              <line x1="316" y1="35" x2="316" y2="145" class="svg-chr-navy" />
+              <!-- recombinant 1 -->
+              <line x1="334" y1="35" x2="334" y2="108" class="svg-chr-navy" />
+              <line x1="334" y1="112" x2="334" y2="145" class="svg-chr-teal" />
+              <!-- recombinant 2 -->
+              <line x1="366" y1="35" x2="366" y2="108" class="svg-chr-teal" />
+              <line x1="366" y1="112" x2="366" y2="145" class="svg-chr-navy" />
+              <line x1="384" y1="35" x2="384" y2="145" class="svg-chr-teal" />
+              <circle cx="325" cy="70" r="5" class="svg-centromere" />
+              <circle cx="375" cy="70" r="5" class="svg-centromere" />
+              <text x="350" y="164" text-anchor="middle" class="svg-label-teal">2 Recombinant</text>
+              <text x="350" y="180" text-anchor="middle" class="svg-label-sm">New allele combos (Ab, aB)</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 2. Interactive Random Orientation Explorer -->
+        <div class="panel panel--info" style="margin-bottom: var(--space-lg);">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md);">
+            <div>
+              <span class="chip chip--teal" style="margin-bottom: var(--space-xs);">Mechanism 2 · Metaphase I</span>
+              <h3 style="margin: 0;">Interactive Random Orientation &amp; Independent Assortment (n = 2 Pairs)</h3>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+              <button type="button" class="btn btn--primary" onclick="flipBivalent(1)"><i data-lucide="refresh-cw" style="width:16px;height:16px;" aria-hidden="true"></i> Flip Pair 1 Orientation</button>
+              <button type="button" class="btn btn--teal" onclick="flipBivalent(2)"><i data-lucide="refresh-cw" style="width:16px;height:16px;" aria-hidden="true"></i> Flip Pair 2 Orientation</button>
+            </div>
+          </div>
+
+          <p style="font-size: 0.95rem; margin-bottom: var(--space-md);">
+            At Metaphase I, each bivalent aligns randomly at the cell equator, and the orientation of one pair never affects the orientation of another (<span class="term">independent assortment</span>). Click either button to flip a bivalent and observe how daughter cell chromosome combinations change.
+          </p>
+
+          <div class="grid-asymmetric">
+            <div class="diagram-frame">
+              <svg id="orientation-svg" class="bio-svg" viewBox="0 0 430 220" role="img" aria-label="Interactive random orientation diagram at Metaphase I"></svg>
+            </div>
+            <div class="panel" style="box-shadow: none;">
+              <h4 id="orient-summary-title">Current Orientation: Configuration 1 of 4</h4>
+              <p id="orient-summary-text" style="font-size: 0.92rem;">
+                Both large and small paternal (Navy) chromosomes face the left pole, while both maternal (Teal) chromosomes face the right pole.
+              </p>
+              <div class="gamete-grid" id="orient-gametes"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Combination Calculator & Worked Example -->
+        <div class="grid-2">
+          <div class="panel">
+            <span class="chip chip--teal" style="margin-bottom: var(--space-xs);">Mechanism 3 · Calculators</span>
+            <h3>Chromosomal Combination Calculator</h3>
+            <p style="font-size: 0.93rem;">
+              Adjust the haploid chromosome number (<span class="num">n</span>) or select a curriculum preset to compute gamete combinations from random assortment (<span class="num">2ⁿ</span>) and zygote combinations from <span class="term">random fertilisation</span> (<span class="num">(2ⁿ)²</span>).
+            </p>
+
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-md);">
+              <button type="button" class="btn btn--subtle" onclick="setCalcPreset(23)">Human (n = 23)</button>
+              <button type="button" class="btn btn--subtle" onclick="setCalcPreset(8)">Worked Ex. Plant (n = 8)</button>
+              <button type="button" class="btn btn--subtle" onclick="setCalcPreset(2)">Parascaris (n = 2)</button>
+              <button type="button" class="btn btn--subtle" onclick="setCalcPreset(4)">Drosophila (n = 4)</button>
+            </div>
+
+            <div class="calc-controls">
+              <div class="field-group">
+                <label class="field-label" for="slider-n">Haploid Number (n = homologous pairs)</label>
+                <input type="range" id="slider-n" min="1" max="30" value="23" oninput="syncNFromSlider(this.value)">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="input-n">Exact n Value</label>
+                <input type="number" id="input-n" min="1" max="30" value="23" oninput="syncNFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="stack" style="gap: var(--space-md);">
+              <div class="formula-box">
+                <div class="formula-kicker">Random Orientation (Single Gamete) · Diploid 2n = <span id="calc-2n-label">46</span></div>
+                <div class="formula-math" id="calc-gamete-formula">2²³</div>
+                <div class="formula-result" id="calc-gamete-result">8,388,608</div>
+                <div class="formula-note">Possible chromosome combinations per gamete (before crossing over)</div>
+              </div>
+
+              <div class="formula-box">
+                <div class="formula-kicker">Random Fertilisation (Two Gametes Fusing)</div>
+                <div class="formula-math" id="calc-zygote-formula">(2²³)²</div>
+                <div class="formula-result" id="calc-zygote-result">70,368,744,177,664</div>
+                <div class="formula-note">Possible chromosome combinations per zygote</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack">
+            <div class="panel panel--info">
+              <div class="callout-title">IBDP Worked Example (2 Marks)</div>
+              <p>
+                <strong>Question:</strong> Calculate the number of different possible chromosome combinations after the random fertilisation of an ovule and pollen nuclei from the same plant species (Diploid number <span class="num">2n = 16</span>).
+              </p>
+              <ol class="bio-list" style="list-style: decimal;">
+                <li><strong>Step 1 — State formula for random fertilisation:</strong> <span class="num">(2ⁿ)²</span>, where <span class="num">n</span> is the haploid number and <span class="num">2</span> represents the two gametes.</li>
+                <li><strong>Step 2 — Determine haploid number:</strong> Since <span class="num">2n = 16</span>, <span class="num">n = 8</span>.</li>
+                <li><strong>Step 3 — Substitute figures:</strong> <span class="num">(2⁸)² = (256)²</span></li>
+                <li><strong>Final Answer:</strong> <span class="num"><strong>65,536</strong></span> possible chromosome combinations.</li>
+              </ol>
+            </div>
+
+            <div class="status-callout status-callout--lavender" style="margin-bottom: 0;">
+              <div class="callout-title">Examiner Tip · Infinite Recombinant Potential</div>
+              <p>
+                Random orientation and random fertilisation explain why siblings with the exact same parents differ markedly. While we can calculate exact integer combinations from random assortment (<span class="num">2ⁿ</span>) and random fertilisation (<span class="num">(2ⁿ)²</span>), the number of combinations generated by <strong>crossing over is effectively infinite</strong> because chiasmata can occur at any position along chromosomes.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE D: NON-DISJUNCTION -->
+      <section id="sec-d" class="module-section">
+        <div class="module-header">
+          <div>
+            <p class="module-kicker">Module D · 3.2.4 Chromosomal Abnormalities</p>
+            <h2 class="module-title">Non-disjunction &amp; Resulting Syndromes</h2>
+          </div>
+          <button type="button" class="btn btn--outline btn--complete" data-module-btn="D" onclick="toggleModuleComplete('D')">
+            Mark Module D Reviewed
+          </button>
+        </div>
+
+        <div class="status-callout status-callout--alert">
+          <div class="callout-title">Definition &amp; Consequence of Non-disjunction</div>
+          <p>
+            <span class="term">Non-disjunction</span> occurs when chromosomes fail to separate properly during meiosis. It can happen in either <strong>Anaphase I</strong> (homologous pairs fail to separate) or <strong>Anaphase II</strong> (sister chromatids fail to separate), producing gametes with one extra chromosome (<span class="num">n + 1</span>) or a missing chromosome (<span class="num">n − 1</span>). When fertilised by a normal haploid (<span class="num">n</span>) gamete, the resulting zygote has an abnormal chromosome count (<span class="term">trisomy</span> <span class="num">2n + 1</span> or <span class="term">monosomy</span> <span class="num">2n − 1</span>).
+          </p>
+        </div>
+
+        <!-- Interactive Non-disjunction Simulator -->
+        <div class="panel" style="margin-bottom: var(--space-lg);">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md);">
+            <div>
+              <h3 style="margin: 0;">Interactive Non-disjunction Pathway Simulator</h3>
+              <span style="font-size: 0.9rem; color: var(--on-surface-variant);">Compare normal separation against Anaphase I vs. Anaphase II errors.</span>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);" role="tablist" aria-label="Non-disjunction Scenarios">
+              <button type="button" class="btn btn--outline btn--tab" role="tab" data-nd-mode="normal" aria-selected="true" onclick="selectNdMode('normal')">Normal Meiosis</button>
+              <button type="button" class="btn btn--outline btn--tab" role="tab" data-nd-mode="anaphase1" aria-selected="false" onclick="selectNdMode('anaphase1')">Anaphase I Error</button>
+              <button type="button" class="btn btn--outline btn--tab" role="tab" data-nd-mode="anaphase2" aria-selected="false" onclick="selectNdMode('anaphase2')">Anaphase II Error</button>
+            </div>
+          </div>
+
+          <div class="grid-asymmetric">
+            <div class="diagram-frame">
+              <svg id="nd-svg" class="bio-svg" viewBox="0 0 500 250" role="img" aria-label="Schematic of chromosome separation during meiosis showing gamete counts"></svg>
+            </div>
+            <div class="panel panel--info" style="box-shadow: none;">
+              <span class="chip" id="nd-badge">Normal Separation</span>
+              <h4 id="nd-title" style="margin-top: var(--space-sm);">All Four Gametes Are Haploid (n)</h4>
+              <p id="nd-desc" style="font-size: 0.94rem;"></p>
+              <div class="status-callout" style="margin-top: var(--space-md); margin-bottom: 0;">
+                <div class="callout-title">Fertilisation Outcome (+ Normal n Gamete)</div>
+                <p id="nd-fert" style="font-size: 0.9rem;"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chromosomal Syndromes Reference Cards -->
+        <h3>Clinical Syndromes Caused by Non-disjunction</h3>
+        <div class="card-grid" style="margin-bottom: var(--space-lg);">
+          <div class="panel" style="border-left: 4px solid var(--deep-blue);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xs);">
+              <h4 style="margin: 0;">Down Syndrome</h4>
+              <span class="chip">Trisomy 21</span>
+            </div>
+            <p style="font-size: 0.92rem;">
+              Three copies of chromosome 21 (<span class="num">47</span> chromosomes total) due to non-disjunction during gamete formation. Incidence correlates strongly with increasing maternal age.
+            </p>
+          </div>
+
+          <div class="panel" style="border-left: 4px solid var(--error);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xs);">
+              <h4 style="margin: 0;">Patau Syndrome</h4>
+              <span class="chip chip--alert">Trisomy 13</span>
+            </div>
+            <p style="font-size: 0.92rem;">
+              Three copies of chromosome 13. Causes severe physical disabilities and developmental difficulties; carries a very low survival rate with few babies surviving past their first birthday.
+            </p>
+          </div>
+
+          <div class="panel" style="border-left: 4px solid var(--error);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xs);">
+              <h4 style="margin: 0;">Edwards Syndrome</h4>
+              <span class="chip chip--alert">Trisomy 18</span>
+            </div>
+            <p style="font-size: 0.92rem;">
+              Three copies of chromosome 18. Results in severe physical disabilities and developmental difficulties; carries a very low survival rate with few surviving past year one.
+            </p>
+          </div>
+
+          <div class="panel" style="border-left: 4px solid var(--teal);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xs);">
+              <h4 style="margin: 0;">Klinefelter Syndrome</h4>
+              <span class="chip chip--lavender">47, XXY</span>
+            </div>
+            <p style="font-size: 0.92rem;">
+              Sex chromosome non-disjunction resulting in XXY. Often not diagnosed until adulthood; does not reduce life expectancy, though it may negatively affect fertility.
+            </p>
+          </div>
+
+          <div class="panel" style="border-left: 4px solid var(--teal);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xs);">
+              <h4 style="margin: 0;">Turner Syndrome</h4>
+              <span class="chip chip--lavender">45, XO</span>
+            </div>
+            <p style="font-size: 0.92rem;">
+              Sex chromosome monosomy with only one X chromosome. Does not necessarily reduce life expectancy; individuals are often shorter and may experience lack of sexual development during puberty.
+            </p>
+          </div>
+        </div>
+
+        <!-- Age & Non-disjunction -->
+        <div class="grid-asymmetric panel panel--lavender">
+          <div>
+            <div class="callout-title">Parental Age &amp; Non-disjunction Risk</div>
+            <h3>Why Maternal Age Increases Non-disjunction Incidence</h3>
+            <p>
+              Multiple epidemiological studies show a clear positive correlation between increasing parental age and the incidence of non-disjunction. In particular, advancing <strong>maternal age</strong> significantly increases the probability of having a child with Down Syndrome (Trisomy 21).
+            </p>
+            <p>
+              In human females, primary oocytes begin meiosis before birth and remain arrested in Prophase I for decades until ovulation. Over time, prolonged arrest increases susceptibility to spindle and cohesion deterioration, raising the likelihood of homologous chromosome or sister chromatid non-disjunction.
+            </p>
+          </div>
+          <div class="diagram-frame">
+            <h4>Conceptual Trend: Maternal Age vs. Non-disjunction Risk</h4>
+            <svg class="bio-svg" viewBox="0 0 380 185" role="img" aria-label="Schematic trend curve illustrating exponential rise in non-disjunction risk with increasing maternal age">
+              <line x1="50" y1="145" x2="350" y2="145" stroke="var(--navy)" stroke-width="2" />
+              <line x1="50" y1="20" x2="50" y2="145" stroke="var(--navy)" stroke-width="2" />
+              <!-- Gridlines -->
+              <line x1="50" y1="105" x2="350" y2="105" stroke="var(--outline-variant)" stroke-width="1" />
+              <line x1="50" y1="65" x2="350" y2="65" stroke="var(--outline-variant)" stroke-width="1" />
+              <!-- Exponential Trend Curve -->
+              <path d="M 60 140 C 145 138, 210 132, 255 108 C 295 85, 320 50, 342 25" fill="none" stroke="var(--teal)" stroke-width="3.5" stroke-linecap="round" />
+              <circle cx="342" cy="25" r="4.5" fill="var(--navy)" />
+              <text x="200" y="170" text-anchor="middle" class="svg-label">Increasing Maternal Age →</text>
+              <text x="20" y="84" text-anchor="middle" transform="rotate(-90 20 84)" class="svg-label">Risk / Incidence</text>
+              <text x="235" y="92" class="svg-label-teal">Sharp rise in older</text>
+              <text x="235" y="106" class="svg-label-teal">maternal age groups</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE E: KARYOTYPE ANALYSIS -->
+      <section id="sec-e" class="module-section">
+        <div class="module-header">
+          <div>
+            <p class="module-kicker">Module E · Clinical Cytogenetics &amp; Prenatal Testing</p>
+            <h2 class="module-title">Karyotype Analysis &amp; Prenatal Sampling</h2>
+          </div>
+          <button type="button" class="btn btn--outline btn--complete" data-module-btn="E" onclick="toggleModuleComplete('E')">
+            Mark Module E Reviewed
+          </button>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: var(--space-lg);">
+          <div class="status-callout status-callout--navy" style="margin-bottom: 0;">
+            <div class="callout-title">Key Terminology: Karyotype</div>
+            <p>
+              A <span class="term">karyotype</span> is the complete chromosome profile of an organism—the number, size, and morphology of all chromosomes in the nucleus of a single cell.
+            </p>
+          </div>
+          <div class="status-callout" style="margin-bottom: 0;">
+            <div class="callout-title">Key Terminology: Karyogram</div>
+            <p>
+              A <span class="term">karyogram</span> is the arranged photograph or diagram showing chromosomes organised into <span class="term">homologous pairs</span> (1–22 autosomes + sex chromosomes) to diagnose abnormalities.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Karyogram Viewer -->
+        <div class="panel" style="margin-bottom: var(--space-lg);">
+          <h3>Interactive Human Karyogram Diagnostic Viewer</h3>
+          <p style="font-size: 0.94rem;">
+            Select a patient profile below to inspect how homologous pairs are arranged in a karyogram and identify normal vs. trisomy/monosomy chromosomal arrangements.
+          </p>
+
+          <div class="karyo-toolbar" role="tablist" aria-label="Karyogram Profiles">
+            <button type="button" class="btn btn--outline btn--tab" role="tab" data-karyo="normal_xx" aria-selected="true" onclick="selectKaryogram('normal_xx')">Normal Female (46, XX)</button>
+            <button type="button" class="btn btn--outline btn--tab" role="tab" data-karyo="normal_xy" aria-selected="false" onclick="selectKaryogram('normal_xy')">Normal Male (46, XY)</button>
+            <button type="button" class="btn btn--outline btn--tab" role="tab" data-karyo="down" aria-selected="false" onclick="selectKaryogram('down')">Down Syndrome (47, +21)</button>
+            <button type="button" class="btn btn--outline btn--tab" role="tab" data-karyo="klinefelter" aria-selected="false" onclick="selectKaryogram('klinefelter')">Klinefelter (47, XXY)</button>
+            <button type="button" class="btn btn--outline btn--tab" role="tab" data-karyo="turner" aria-selected="false" onclick="selectKaryogram('turner')">Turner (45, XO)</button>
+          </div>
+
+          <div class="grid-asymmetric">
+            <div class="diagram-frame">
+              <svg id="karyo-svg" class="bio-svg" viewBox="0 0 540 280" role="img" aria-label="Human karyogram showing pairs 1 through 22 and sex chromosomes"></svg>
+            </div>
+            <div class="panel panel--info" style="box-shadow: none;">
+              <span class="chip" id="karyo-status-chip">Normal Diploid</span>
+              <h4 id="karyo-title" style="margin-top: var(--space-sm);">Normal Female Karyogram (46, XX)</h4>
+              <p id="karyo-summary" style="font-size: 0.94rem;"></p>
+              <div style="margin-top: var(--space-md); padding-top: var(--space-sm); border-top: 1px solid var(--surface-container-high);">
+                <div class="stat-label">Total Chromosome Count</div>
+                <div class="stat-value" id="karyo-count">46</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prenatal Sampling Methods -->
+        <div class="grid-2" style="margin-bottom: var(--space-lg);">
+          <div class="panel panel--info">
+            <h3>1. Amniocentesis</h3>
+            <ul class="bio-list">
+              <li>A fine needle is inserted through the mother's abdominal wall (guided by ultrasound) to draw a small sample of <span class="term">amniotic fluid</span>.</li>
+              <li>The amniotic fluid contains sloughed <span class="term">foetal cells</span> that can be cultured for karyotype analysis.</li>
+              <li>Usually performed around <strong>16 weeks</strong> of pregnancy.</li>
+              <li>Carries a <strong>small risk of miscarriage (~1%)</strong> and a small risk of infection.</li>
+            </ul>
+          </div>
+
+          <div class="panel panel--lavender">
+            <h3>2. Chorionic Villus Sampling (CVS)</h3>
+            <ul class="bio-list">
+              <li>A small sample of cells is extracted from the <span class="term">chorionic villi</span> (placental tissue genetically identical to the foetus) via the cervix or abdominal wall.</li>
+              <li>Performed earlier in pregnancy, typically between <strong>10 and 13 weeks</strong> (around 11 weeks).</li>
+              <li>Provides faster diagnostic results than amniocentesis because villus cells divide rapidly.</li>
+              <li>Carries a small risk of miscarriage (approx. 1–2%) and risk of infection.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>Comparison of Prenatal Testing Methods</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Criterion</th>
+                <th>Amniocentesis</th>
+                <th>Chorionic Villus Sampling (CVS)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Tissue / Fluid Sampled</td>
+                <td>Amniotic fluid containing foetal skin/epithelial cells</td>
+                <td>Chorionic villi cells from developing placenta</td>
+              </tr>
+              <tr>
+                <td>Extraction Route</td>
+                <td>Needle through maternal abdominal wall</td>
+                <td>Catheter via cervix or needle through abdomen</td>
+              </tr>
+              <tr>
+                <td>Gestational Timing</td>
+                <td>~16 weeks of pregnancy</td>
+                <td>Earlier: ~10–13 weeks of pregnancy</td>
+              </tr>
+              <tr>
+                <td>Miscarriage Risk</td>
+                <td>Small risk (approx. 1%)</td>
+                <td>Small risk (approx. 1–2%)</td>
+              </tr>
+              <tr>
+                <td>Additional Risks</td>
+                <td>Small risk of uterine infection</td>
+                <td>Small risk of infection; limb-defect caution if done before 10 weeks</td>
+              </tr>
+              <tr>
+                <td>Clinical Advantage</td>
+                <td>Slightly lower miscarriage risk; standard second-trimester confirmation</td>
+                <td>Earlier testing window and quicker karyotype turnaround</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- MODULE F: PRACTICAL & EXAMINATION SKILLS -->
+      <section id="sec-f" class="module-section">
+        <div class="module-header">
+          <div>
+            <p class="module-kicker">Module F · IBDP Practicals &amp; Assessment Readiness</p>
+            <h2 class="module-title">Biological Drawing, Stage Recognition &amp; Exam Prep</h2>
+          </div>
+          <button type="button" class="btn btn--outline btn--complete" data-module-btn="F" onclick="toggleModuleComplete('F')">
+            Mark Module F Reviewed
+          </button>
+        </div>
+
+        <!-- Recognizing Meiosis I vs II -->
+        <div class="panel" style="margin-bottom: var(--space-lg);">
+          <h3>Recognizing Meiosis I vs. Meiosis II in Diagrams &amp; Photomicrographs</h3>
+          <div class="table-wrap" style="margin-top: var(--space-md);">
+            <table>
+              <thead>
+                <tr>
+                  <th>Stage</th>
+                  <th>Key Visual Evidence in Meiosis I</th>
+                  <th>Key Visual Evidence in Meiosis II</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Prophase</td>
+                  <td>Homologous chromosomes paired as <strong>bivalents</strong>; chiasmata visible; diploid count (<span class="num">2n</span>).</td>
+                  <td>No bivalents; chromosomes appear individually in <strong>two separate haploid cells</strong> (<span class="num">n</span>).</td>
+                </tr>
+                <tr>
+                  <td>Metaphase</td>
+                  <td><strong>Double row</strong> of homologous pairs (bivalents) straddling the equator.</td>
+                  <td><strong>Single file</strong> of individual chromosomes aligned along the equator in each cell.</td>
+                </tr>
+                <tr>
+                  <td>Anaphase</td>
+                  <td><strong>Whole chromosomes</strong> (2 sister chromatids each, X-shaped) pulled to opposite poles; centromeres intact.</td>
+                  <td><strong>Single chromatids</strong> (V/I-shaped) pulled apart after centromere splitting.</td>
+                </tr>
+                <tr>
+                  <td>Telophase</td>
+                  <td><strong>2 nuclei</strong> formed; each haploid (<span class="num">n</span>) with replicated two-chromatid chromosomes.</td>
+                  <td><strong>4 nuclei</strong> formed; each haploid (<span class="num">n</span>) with single-chromatid chromosomes.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Scientific Drawing Conventions -->
+        <div class="grid-asymmetric" style="margin-bottom: var(--space-lg);">
+          <div class="panel panel--info">
+            <h3>IB Scientific Drawing Conventions</h3>
+            <ul class="bio-list">
+              <li><strong>Sharp Pencil &amp; Clean Lines:</strong> Use crisp, continuous, single unbroken outlines—never sketch with feathery strokes.</li>
+              <li><strong>No Shading:</strong> Never shade or cross-hatch chromosomes or cytoplasm; use clear outlines only.</li>
+              <li><strong>Accurate Proportions:</strong> Draw chromosomes large enough to clearly distinguish sister chromatids, centromeres, and bivalent alignment.</li>
+              <li><strong>Label Lines:</strong> Draw straight label lines with a ruler touching the exact structure; lines must never cross each other or carry arrowheads.</li>
+              <li><strong>Horizontal Labels &amp; Title:</strong> Write all labels horizontally outside the cell, and add a clear descriptive title (with ploidy or magnification).</li>
+            </ul>
+          </div>
+
+          <div class="diagram-frame">
+            <h4>Exemplar IB Biological Drawing: Metaphase I (2n = 4)</h4>
+            <svg class="bio-svg" viewBox="0 0 430 230" role="img" aria-label="Exemplar IB biological drawing of Metaphase I with clean lines, no shading, and non-crossing horizontal ruler label lines">
+              <text x="170" y="20" text-anchor="middle" class="svg-label">Metaphase I of Meiosis (2n = 4)</text>
+              <!-- Cell outline -->
+              <circle cx="150" cy="120" r="82" fill="none" stroke="var(--navy)" stroke-width="2" />
+              <!-- Poles -->
+              <circle cx="76" cy="120" r="3" fill="var(--navy)" />
+              <circle cx="224" cy="120" r="3" fill="var(--navy)" />
+              <!-- Spindle lines -->
+              <line x1="76" y1="120" x2="132" y2="85" class="svg-spindle" />
+              <line x1="224" y1="120" x2="168" y2="85" class="svg-spindle" />
+              <line x1="76" y1="120" x2="132" y2="155" class="svg-spindle" />
+              <line x1="224" y1="120" x2="168" y2="155" class="svg-spindle" />
+              <!-- Bivalent 1 -->
+              <path d="M 127 72 Q 135 85 127 98 M 137 72 Q 129 85 137 98" stroke="var(--navy)" stroke-width="2.2" fill="none" />
+              <circle cx="132" cy="85" r="3.5" class="svg-centromere" />
+              <path d="M 163 72 Q 171 85 163 98 M 173 72 Q 165 85 173 98" stroke="var(--teal-text)" stroke-width="2.2" fill="none" />
+              <circle cx="168" cy="85" r="3.5" class="svg-centromere" />
+              <!-- Bivalent 2 -->
+              <path d="M 129 144 Q 135 155 129 166 M 136 144 Q 130 155 136 166" stroke="var(--teal-text)" stroke-width="2.2" fill="none" />
+              <circle cx="132" cy="155" r="3" class="svg-centromere" />
+              <path d="M 165 144 Q 171 155 165 166 M 172 144 Q 166 155 172 166" stroke="var(--navy)" stroke-width="2.2" fill="none" />
+              <circle cx="168" cy="155" r="3" class="svg-centromere" />
+
+              <!-- Straight, non-crossing horizontal label lines -->
+              <line x1="215" y1="68" x2="275" y2="68" class="svg-ruler" />
+              <text x="280" y="72" class="svg-label-sm">Cell membrane</text>
+
+              <line x1="172" y1="85" x2="275" y2="85" class="svg-ruler" />
+              <text x="280" y="89" class="svg-label-sm">Centromere</text>
+
+              <line x1="196" y1="104" x2="275" y2="104" class="svg-ruler" />
+              <text x="280" y="108" class="svg-label-sm">Spindle microtubule</text>
+
+              <line x1="224" y1="120" x2="275" y2="120" class="svg-ruler" />
+              <text x="280" y="124" class="svg-label-sm">Cell pole</text>
+
+              <line x1="174" y1="155" x2="275" y2="155" class="svg-ruler" />
+              <text x="280" y="159" class="svg-label-sm">Bivalent at equator</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Common Misconceptions -->
+        <h3>Exam Traps &amp; Common Misconceptions</h3>
+        <div class="card-grid" style="margin-bottom: var(--space-lg);">
+          <div class="status-callout status-callout--alert" style="margin-bottom: 0;">
+            <div class="callout-title">Misconception 1</div>
+            <p style="font-size: 0.92rem;"><strong>Myth:</strong> Chromosome number halves in Meiosis II.<br><strong>Fact:</strong> Halving (<span class="num">2n → n</span>) happens in <strong>Meiosis I</strong> when homologous pairs separate.</p>
+          </div>
+          <div class="status-callout status-callout--alert" style="margin-bottom: 0;">
+            <div class="callout-title">Misconception 2</div>
+            <p style="font-size: 0.92rem;"><strong>Myth:</strong> DNA replicates a second time before Meiosis II.<br><strong>Fact:</strong> DNA replicates <strong>only once</strong>, during interphase before Meiosis I.</p>
+          </div>
+          <div class="status-callout status-callout--alert" style="margin-bottom: 0;">
+            <div class="callout-title">Misconception 3</div>
+            <p style="font-size: 0.92rem;"><strong>Myth:</strong> Sister chromatids stay identical until Anaphase II.<br><strong>Fact:</strong> Crossing over in Prophase I makes recombinant sister chromatids <strong>non-identical</strong>.</p>
+          </div>
+          <div class="status-callout status-callout--alert" style="margin-bottom: 0;">
+            <div class="callout-title">Misconception 4</div>
+            <p style="font-size: 0.92rem;"><strong>Myth:</strong> Karyotype and karyogram are identical terms.<br><strong>Fact:</strong> A karyotype is the chromosome set/property; a karyogram is the organised visual chart.</p>
+          </div>
+        </div>
+
+        <!-- Interactive IBDP Exam Practice Checkpoint -->
+        <div class="panel panel--info">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md);">
+            <div>
+              <h3 style="margin: 0;">IBDP Topic 3.2 Examination Checkpoint</h3>
+              <span style="font-size: 0.9rem; color: var(--on-surface-variant);">Test your understanding across stage identification, combinatorics, non-disjunction, and NOS data.</span>
+            </div>
+            <div class="mastery-pill" id="quiz-score-pill">Score: 0 / 5</div>
+          </div>
+
+          <div class="stack" id="quiz-container" style="gap: var(--space-md);"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <div class="footer-brand">Goldearn Institute — IBDP Biology HL | Topic 3.2: Meiosis</div>
+          <div>Aligned to IB Diploma Programme Biology syllabus and examination standards.</div>
+        </div>
+        <div>
+          Primary source: 3.2 Meiosis curriculum notes (IBDP Biology).
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =====================================================================
+       STATE & PERSISTENCE (notebookAppApi)
+       ===================================================================== */
+    const MODULE_IDS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+    const appState = {
+      completedModules: [],
+      stageIdx: 0,
+      showCrossover: true,
+      calcN: 23,
+      pair1Flipped: false,
+      pair2Flipped: false,
+      ndMode: 'normal',
+      karyoMode: 'normal_xx',
+      quizAnswers: {}
+    };
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            completedModules: appState.completedModules,
+            stageIdx: appState.stageIdx,
+            showCrossover: appState.showCrossover,
+            calcN: appState.calcN,
+            pair1Flipped: appState.pair1Flipped,
+            pair2Flipped: appState.pair2Flipped,
+            ndMode: appState.ndMode,
+            karyoMode: appState.karyoMode,
+            quizAnswers: appState.quizAnswers
+          });
+        } catch (err) {
+          /* Safe no-op if host rejects state temporarily */
+        }
+      }
+    }
+
+    function applyStateToUI() {
+      updateMasteryUI();
+      selectStage(appState.stageIdx, true);
+      updateCrossoverToggleUI();
+      setCalcValues(appState.calcN, true);
+      renderOrientationSVG();
+      selectNdMode(appState.ndMode, true);
+      selectKaryogram(appState.karyoMode, true);
+      renderQuiz();
+    }
+
+    /* =====================================================================
+       MODULE MASTERY TRACKING
+       ===================================================================== */
+    function toggleModuleComplete(modId) {
+      const idx = appState.completedModules.indexOf(modId);
+      if (idx === -1) {
+        appState.completedModules.push(modId);
+      } else {
+        appState.completedModules.splice(idx, 1);
+      }
+      updateMasteryUI();
+      persistState();
+    }
+
+    function updateMasteryUI() {
+      const count = appState.completedModules.length;
+      const summaryEl = document.getElementById('mastery-text');
+      if (summaryEl) {
+        summaryEl.textContent = `Topic 3.2 Mastery: ${count} / ${MODULE_IDS.length} Modules`;
+      }
+      for (let i = 0; i < MODULE_IDS.length; i++) {
+        const id = MODULE_IDS[i];
+        const done = appState.completedModules.indexOf(id) !== -1;
+        const navEl = document.querySelector(`[data-module-nav="${id}"]`);
+        if (navEl) navEl.setAttribute('data-completed', done ? 'true' : 'false');
+        const btnEl = document.querySelector(`[data-module-btn="${id}"]`);
+        if (btnEl) {
+          btnEl.setAttribute('data-done', done ? 'true' : 'false');
+          btnEl.textContent = done ? `Module ${id} Reviewed ✓` : `Mark Module ${id} Reviewed`;
+        }
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Confirm Reset?`;
+        setTimeout(() => {
+          if (btn && btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `Reset Progress`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Reset Progress`;
+      appState.completedModules = [];
+      appState.quizAnswers = {};
+      appState.stageIdx = 0;
+      appState.calcN = 23;
+      appState.pair1Flipped = false;
+      appState.pair2Flipped = false;
+      appState.ndMode = 'normal';
+      appState.karyoMode = 'normal_xx';
+      applyStateToUI();
+      persistState();
+    }
+
+    /* =====================================================================
+       MODULE B: INTERACTIVE STAGE EXPLORER
+       ===================================================================== */
+    const STAGES = [
+      {
+        title: `Interphase (DNA Replication)`,
+        badge: `Preparation`,
+        ploidy: `2n = 4`,
+        chromatids: `2 per chr`,
+        cells: `1 Cell`,
+        bullets: [
+          `DNA replicates accurately inside the parent nucleus prior to Meiosis I.`,
+          `Each chromosome now consists of two genetically identical sister chromatids joined at a centromere.`,
+          `Nuclear envelope remains intact; chromosomes are uncondensed chromatin (shown condensed here for clarity).`
+        ],
+        cue: `DNA replication happens ONLY once—here in interphase—never between Meiosis I and Meiosis II.`
+      },
+      {
+        title: `Prophase I (Synapsis & Crossing Over)`,
+        badge: `Meiosis I`,
+        ploidy: `2n = 4`,
+        chromatids: `2 per chr`,
+        cells: `1 Cell`,
+        bullets: [
+          `Chromosomes supercoil and condense; nuclear envelope breaks down; spindle begins to form.`,
+          `Homologous chromosomes pair side-by-side (synapsis) to form bivalents.`,
+          `Non-sister chromatids exchange alleles at chiasmata, generating recombinant chromosomes.`
+        ],
+        cue: `Look for paired homologous chromosomes (bivalents) and chiasmata—this immediately identifies Prophase I.`
+      },
+      {
+        title: `Metaphase I (Random Orientation)`,
+        badge: `Meiosis I`,
+        ploidy: `2n = 4`,
+        chromatids: `2 per chr`,
+        cells: `1 Cell`,
+        bullets: [
+          `Bivalents (homologous pairs) align along the cell equator.`,
+          `Spindle microtubules from opposite poles attach to the centromeres of each homologue.`,
+          `Each bivalent orients randomly and assorts independently of other pairs.`
+        ],
+        cue: `Homologous pairs sit side-by-side across the equator (double file), unlike Metaphase II or Mitosis.`
+      },
+      {
+        title: `Anaphase I (Disjunction)`,
+        badge: `Meiosis I`,
+        ploidy: `2n → n (separating)`,
+        chromatids: `2 per chr`,
+        cells: `1 Cell`,
+        bullets: [
+          `Homologous chromosomes separate (disjunction) and are pulled to opposite poles.`,
+          `Centromeres do NOT split; each moving chromosome still consists of two sister chromatids.`,
+          `This separation reduces the chromosome set in each pole from diploid to haploid.`
+        ],
+        cue: `Whole X-shaped chromosomes (2 chromatids) moving to opposite poles proves Anaphase I.`
+      },
+      {
+        title: `Telophase I & Cytokinesis`,
+        badge: `Meiosis I`,
+        ploidy: `n = 2 (each cell)`,
+        chromatids: `2 per chr`,
+        cells: `2 Cells`,
+        bullets: [
+          `Chromosomes reach opposite poles and nuclear envelopes briefly reform.`,
+          `Cytokinesis divides the cytoplasm to yield two haploid (n) daughter cells.`,
+          `Because crossing over occurred, sister chromatids on recombinant chromosomes are no longer identical.`
+        ],
+        cue: `Ploidy has now halved (2n → n), even though each chromosome still has two chromatids.`
+      },
+      {
+        title: `Prophase II (Spindle Reformation)`,
+        badge: `Meiosis II`,
+        ploidy: `n = 2 (each cell)`,
+        chromatids: `2 per chr`,
+        cells: `2 Cells`,
+        bullets: [
+          `Chromosomes re-condense in both haploid daughter cells without any prior DNA replication.`,
+          `Nuclear envelopes break down and new spindle microtubules assemble perpendicular or parallel to the first division.`,
+          `No homologous pairs are present—each cell has only one chromosome of each type.`
+        ],
+        cue: `Two separate haploid cells undergoing division simultaneously signals Meiosis II.`
+      },
+      {
+        title: `Metaphase II (Equatorial Alignment)`,
+        badge: `Meiosis II`,
+        ploidy: `n = 2 (each cell)`,
+        chromatids: `2 per chr`,
+        cells: `2 Cells`,
+        bullets: [
+          `Individual chromosomes line up in single file along the equator of each haploid cell.`,
+          `Spindle microtubules from both opposite poles attach to each chromosome's centromere.`,
+          `Orientation of sister chromatids is random, further shuffling recombinant alleles.`
+        ],
+        cue: `Single-file chromosomes at the equator inside haploid cells distinguish Metaphase II from Metaphase I.`
+      },
+      {
+        title: `Anaphase II (Centromere Splitting)`,
+        badge: `Meiosis II`,
+        ploidy: `n = 2 (each pole)`,
+        chromatids: `1 (individual chr)`,
+        cells: `2 Cells`,
+        bullets: [
+          `Centromeres split cleanly, allowing sister chromatids to separate to opposite poles.`,
+          `Once separated, each chromatid is once again classified as an individual chromosome.`,
+          `Recombinant chromatids segregate into distinct poles.`
+        ],
+        cue: `Centromeres split here in Anaphase II—single chromatids move toward opposite poles.`
+      },
+      {
+        title: `Telophase II & Cytokinesis (4 Haploid Nuclei)`,
+        badge: `Meiosis II`,
+        ploidy: `n = 2 (each cell)`,
+        chromatids: `1 (individual chr)`,
+        cells: `4 Haploid Cells`,
+        bullets: [
+          `Nuclear envelopes reform around all four haploid chromosome sets.`,
+          `Cytokinesis completes division, forming four genetically distinct haploid gametes.`,
+          `Each nucleus contains half the parent chromosome count, each as a single chromatid.`
+        ],
+        cue: `Final tally: 4 genetically distinct haploid (n) nuclei from 1 diploid (2n) parent nucleus.`
+      }
+    ];
+
+    function selectStage(idx, skipSave) {
+      if (idx < 0) idx = 0;
+      if (idx >= STAGES.length) idx = STAGES.length - 1;
+      appState.stageIdx = idx;
+
+      const s = STAGES[idx];
+      const titleEl = document.getElementById('stage-title');
+      const badgeEl = document.getElementById('stage-phase-badge');
+      const countEl = document.getElementById('stage-step-count');
+      const ploidyEl = document.getElementById('stage-ploidy');
+      const chrEl = document.getElementById('stage-chromatids');
+      const cellsEl = document.getElementById('stage-cells');
+      const bulletsEl = document.getElementById('stage-bullets');
+      const cueEl = document.getElementById('stage-exam-cue');
+      const prevBtn = document.getElementById('prev-stage-btn');
+      const nextBtn = document.getElementById('next-stage-btn');
+
+      if (titleEl) titleEl.textContent = s.title;
+      if (badgeEl) badgeEl.textContent = s.badge;
+      if (countEl) countEl.textContent = `Step ${idx + 1} of ${STAGES.length}`;
+      if (ploidyEl) ploidyEl.textContent = s.ploidy;
+      if (chrEl) chrEl.textContent = s.chromatids;
+      if (cellsEl) cellsEl.textContent = s.cells;
+      if (cueEl) cueEl.textContent = s.cue;
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === STAGES.length - 1;
+
+      if (bulletsEl) {
+        bulletsEl.innerHTML = s.bullets.map(b => `<li>${b}</li>`).join('');
+      }
+
+      const tabs = document.querySelectorAll('[data-stage-idx]');
+      for (let i = 0; i < tabs.length; i++) {
+        const tIdx = parseInt(tabs[i].getAttribute('data-stage-idx'), 10);
+        tabs[i].setAttribute('aria-selected', tIdx === idx ? 'true' : 'false');
+      }
+
+      renderStageSVG(idx);
+      if (!skipSave) persistState();
+    }
+
+    function stepStage(delta) {
+      selectStage(appState.stageIdx + delta);
+    }
+
+    function toggleStageCrossover() {
+      appState.showCrossover = !appState.showCrossover;
+      updateCrossoverToggleUI();
+      renderStageSVG(appState.stageIdx);
+      persistState();
+    }
+
+    function updateCrossoverToggleUI() {
+      const btn = document.getElementById('toggle-crossover-btn');
+      if (!btn) return;
+      btn.setAttribute('aria-pressed', appState.showCrossover ? 'true' : 'false');
+      btn.textContent = appState.showCrossover ? `Crossing Over Trace: ON` : `Crossing Over Trace: OFF`;
+    }
+
+    function drawReplicatedChr(x, y, h, colorClass, tipSwapClass) {
+      const half = h / 2;
+      const tipLen = 10;
+      let out = '';
+      // Left chromatid
+      out += `<path d="M ${x - 7} ${y - half} Q ${x - 1} ${y} ${x - 7} ${y + half}" class="${colorClass}" />`;
+      // Right chromatid (optionally recombinant tip at bottom)
+      if (tipSwapClass) {
+        out += `<path d="M ${x + 7} ${y - half} Q ${x + 1} ${y} ${x + 4} ${y + half - tipLen}" class="${colorClass}" />`;
+        out += `<line x1="${x + 4}" y1="${y + half - tipLen}" x2="${x + 7}" y2="${y + half}" class="${tipSwapClass}" />`;
+      } else {
+        out += `<path d="M ${x + 7} ${y - half} Q ${x + 1} ${y} ${x + 7} ${y + half}" class="${colorClass}" />`;
+      }
+      out += `<circle cx="${x}" cy="${y}" r="4.5" class="svg-centromere" />`;
+      return out;
+    }
+
+    function renderStageSVG(idx) {
+      const svg = document.getElementById('stage-svg');
+      if (!svg) return;
+      const xo = appState.showCrossover;
+      let html = '';
+
+      if (idx === 0) {
+        // Interphase
+        html += `<circle cx="260" cy="155" r="126" class="svg-cell-bg" />`;
+        html += `<circle cx="260" cy="155" r="82" class="svg-nuc-solid" />`;
+        html += drawReplicatedChr(215, 130, 56, 'svg-chr-navy', '');
+        html += drawReplicatedChr(248, 130, 56, 'svg-chr-teal', '');
+        html += drawReplicatedChr(276, 185, 38, 'svg-chr-navy', '');
+        html += drawReplicatedChr(306, 185, 38, 'svg-chr-teal', '');
+        html += `<text x="260" y="298" text-anchor="middle" class="svg-label">Parent Nucleus (2n = 4) · Replicated DNA</text>`;
+      } else if (idx === 1) {
+        // Prophase I
+        html += `<circle cx="260" cy="155" r="126" class="svg-cell-bg" />`;
+        html += `<circle cx="260" cy="155" r="84" class="svg-nuc" />`;
+        html += `<circle cx="155" cy="95" r="5" class="svg-pole" />`;
+        html += `<circle cx="365" cy="95" r="5" class="svg-pole" />`;
+        // Bivalent 1 with chiasma
+        html += drawReplicatedChr(208, 128, 62, 'svg-chr-navy', '');
+        html += drawReplicatedChr(232, 128, 62, 'svg-chr-teal', '');
+        if (xo) {
+          html += `<circle cx="220" cy="148" r="8" fill="none" stroke="var(--error)" stroke-width="2.2" />`;
+          html += `<text x="220" y="74" text-anchor="middle" class="svg-label-alert">Chiasma (Crossing Over)</text>`;
+        }
+        // Bivalent 2
+        html += drawReplicatedChr(292, 182, 42, 'svg-chr-navy', '');
+        html += drawReplicatedChr(314, 182, 42, 'svg-chr-teal', '');
+        html += `<text x="260" y="298" text-anchor="middle" class="svg-label">Synapsis forms 2 Bivalents · Nuclear envelope dissolves</text>`;
+      } else if (idx === 2) {
+        // Metaphase I
+        html += `<circle cx="260" cy="155" r="126" class="svg-cell-bg" />`;
+        html += `<circle cx="152" cy="155" r="5.5" class="svg-pole" />`;
+        html += `<circle cx="368" cy="155" r="5.5" class="svg-pole" />`;
+        html += `<line x1="260" y1="36" x2="260" y2="274" stroke="var(--outline-variant)" stroke-dasharray="4 4" stroke-width="1.5" />`;
+        // Spindles
+        html += `<line x1="152" y1="155" x2="238" y2="112" class="svg-spindle" />`;
+        html += `<line x1="368" y1="155" x2="282" y2="112" class="svg-spindle" />`;
+        html += `<line x1="152" y1="155" x2="238" y2="202" class="svg-spindle" />`;
+        html += `<line x1="368" y1="155" x2="282" y2="202" class="svg-spindle" />`;
+        // Bivalent 1
+        html += drawReplicatedChr(238, 112, 54, 'svg-chr-navy', xo ? 'svg-chr-teal' : '');
+        html += drawReplicatedChr(282, 112, 54, 'svg-chr-teal', xo ? 'svg-chr-navy' : '');
+        // Bivalent 2 (flipped orientation for independent assortment)
+        html += drawReplicatedChr(238, 202, 38, 'svg-chr-teal', '');
+        html += drawReplicatedChr(282, 202, 38, 'svg-chr-navy', '');
+        html += `<text x="260" y="298" text-anchor="middle" class="svg-label">Bivalents aligned at equator · Random orientation</text>`;
+      } else if (idx === 3) {
+        // Anaphase I
+        html += `<ellipse cx="260" cy="155" rx="165" ry="118" class="svg-cell-bg" />`;
+        html += `<circle cx="115" cy="155" r="5.5" class="svg-pole" />`;
+        html += `<circle cx="405" cy="155" r="5.5" class="svg-pole" />`;
+        html += `<line x1="115" y1="155" x2="185" y2="112" class="svg-spindle" />`;
+        html += `<line x1="115" y1="155" x2="185" y2="198" class="svg-spindle" />`;
+        html += `<line x1="405" y1="155" x2="335" y2="112" class="svg-spindle" />`;
+        html += `<line x1="405" y1="155" x2="335" y2="198" class="svg-spindle" />`;
+        html += drawReplicatedChr(185, 112, 54, 'svg-chr-navy', xo ? 'svg-chr-teal' : '');
+        html += drawReplicatedChr(185, 198, 38, 'svg-chr-teal', '');
+        html += drawReplicatedChr(335, 112, 54, 'svg-chr-teal', xo ? 'svg-chr-navy' : '');
+        html += drawReplicatedChr(335, 198, 38, 'svg-chr-navy', '');
+        html += `<text x="260" y="298" text-anchor="middle" class="svg-label">Disjunction: Homologous pairs pulled to opposite poles</text>`;
+      } else if (idx === 4) {
+        // Telophase I
+        html += `<circle cx="145" cy="155" r="100" class="svg-cell-bg" />`;
+        html += `<circle cx="375" cy="155" r="100" class="svg-cell-bg" />`;
+        html += `<circle cx="145" cy="155" r="64" class="svg-nuc-solid" />`;
+        html += `<circle cx="375" cy="155" r="64" class="svg-nuc-solid" />`;
+        html += drawReplicatedChr(130, 140, 50, 'svg-chr-navy', xo ? 'svg-chr-teal' : '');
+        html += drawReplicatedChr(162, 172, 36, 'svg-chr-teal', '');
+        html += drawReplicatedChr(360, 140, 50, 'svg-chr-teal', xo ? 'svg-chr-navy' : '');
+        html += drawReplicatedChr(392, 172, 36, 'svg-chr-navy', '');
+        html += `<text x="145" y="276" text-anchor="middle" class="svg-label">Haploid Cell 1 (n = 2)</text>`;
+        html += `<text x="375" y="276" text-anchor="middle" class="svg-label">Haploid Cell 2 (n = 2)</text>`;
+      } else if (idx === 5) {
+        // Prophase II
+        html += `<circle cx="145" cy="155" r="100" class="svg-cell-bg" />`;
+        html += `<circle cx="375" cy="155" r="100" class="svg-cell-bg" />`;
+        html += `<circle cx="145" cy="155" r="64" class="svg-nuc" />`;
+        html += `<circle cx="375" cy="155" r="64" class="svg-nuc" />`;
+        html += `<circle cx="145" cy="70" r="4.5" class="svg-pole" />`;
+        html += `<circle cx="145" cy="240" r="4.5" class="svg-pole" />`;
+        html += `<circle cx="375" cy="70" r="4.5" class="svg-pole" />`;
+        html += `<circle cx="375" cy="240" r="4.5" class="svg-pole" />`;
+        html += drawReplicatedChr(130, 140, 50, 'svg-chr-navy', xo ? 'svg-chr-teal' : '');
+        html += drawReplicatedChr(162, 172, 36, 'svg-chr-teal', '');
+        html += drawReplicatedChr(360, 140, 50, 'svg-chr-teal', xo ? 'svg-chr-navy' : '');
+        html += drawReplicatedChr(392, 172, 36, 'svg-chr-navy', '');
+        html += `<text x="260" y="285" text-anchor="middle" class="svg-label">Chromosomes re-condense; new spindles form in 2 haploid cells</text>`;
+      } else if (idx === 6) {
+        // Metaphase II
+        html += `<circle cx="145" cy="155" r="100" class="svg-cell-bg" />`;
+        html += `<circle cx="375" cy="155" r="100" class="svg-cell-bg" />`;
+        html += `<circle cx="145" cy="72" r="4.5" class="svg-pole" />`;
+        html += `<circle cx="145" cy="238" r="4.5" class="svg-pole" />`;
+        html += `<circle cx="375" cy="72" r="4.5" class="svg-pole" />`;
+        html += `<circle cx="375" cy="238" r="4.5" class="svg-pole" />`;
+        // Spindles vertical
+        html += `<line x1="145" y1="72" x2="118" y2="155" class="svg-spindle" />`;
+        html += `<line x1="145" y1="238" x2="118" y2="155" class="svg-spindle" />`;
+        html += `<line x1="145" y1="72" x2="172" y2="155" class="svg-spindle" />`;
+        html += `<line x1="145" y1="238" x2="172" y2="155" class="svg-spindle" />`;
+        html += `<line x1="375" y1="72" x2="348" y2="155" class="svg-spindle" />`;
+        html += `<line x1="375" y1="238" x2="348" y2="155" class="svg-spindle" />`;
+        html += `<line x1="375" y1="72" x2="402" y2="155" class="svg-spindle" />`;
+        html += `<line x1="375" y1="238" x2="402" y2="155" class="svg-spindle" />`;
+        // Single-file chromosomes
+        html += drawReplicatedChr(118, 155, 48, 'svg-chr-navy', xo ? 'svg-chr-teal' : '');
+        html += drawReplicatedChr(172, 155, 34, 'svg-chr-teal', '');
+        html += drawReplicatedChr(348, 155, 48, 'svg-chr-teal', xo ? 'svg-chr-navy' : '');
+        html += drawReplicatedChr(402, 155, 34, 'svg-chr-navy', '');
+        html += `<text x="260" y="285" text-anchor="middle" class="svg-label">Single-file alignment at equators (Metaphase II)</text>`;
+      } else if (idx === 7) {
+        // Anaphase II
+        html += `<ellipse cx="145" cy="155" rx="92" ry="118" class="svg-cell-bg" />`;
+        html += `<ellipse cx="375" cy="155" rx="92" ry="118" class="svg-cell-bg" />`;
+        html += `<circle cx="145" cy="56" r="4.5" class="svg-pole" />`;
+        html += `<circle cx="145" cy="254" r="4.5" class="svg-pole" />`;
+        html += `<circle cx="375" cy="56" r="4.5" class="svg-pole" />`;
+        html += `<circle cx="375" cy="254" r="4.5" class="svg-pole" />`;
+        // Separated single chromatids (Cell 1)
+        html += `<line x1="122" y1="88" x2="122" y2="124" class="svg-chr-navy" />`;
+        html += `<line x1="168" y1="94" x2="168" y2="120" class="svg-chr-teal" />`;
+        html += `<line x1="122" y1="186" x2="122" y2="212" class="svg-chr-navy" />`;
+        if (xo) {
+          html += `<line x1="122" y1="212" x2="122" y2="222" class="svg-chr-teal" />`;
+        } else {
+          html += `<line x1="122" y1="212" x2="122" y2="222" class="svg-chr-navy" />`;
+        }
+        html += `<line x1="168" y1="190" x2="168" y2="216" class="svg-chr-teal" />`;
+        // Separated single chromatids (Cell 2)
+        html += `<line x1="352" y1="88" x2="352" y2="124" class="svg-chr-teal" />`;
+        html += `<line x1="398" y1="94" x2="398" y2="120" class="svg-chr-navy" />`;
+        html += `<line x1="352" y1="186" x2="352" y2="212" class="svg-chr-teal" />`;
+        if (xo) {
+          html += `<line x1="352" y1="212" x2="352" y2="222" class="svg-chr-navy" />`;
+        } else {
+          html += `<line x1="352" y1="212" x2="352" y2="222" class="svg-chr-teal" />`;
+        }
+        html += `<line x1="398" y1="190" x2="398" y2="216" class="svg-chr-navy" />`;
+        html += `<text x="260" y="298" text-anchor="middle" class="svg-label">Centromeres split · Sister chromatids move to opposite poles</text>`;
+      } else {
+        // Telophase II: 4 distinct haploid cells
+        const positions = [
+          { cx: 120, cy: 84, longC: 'svg-chr-navy', shortC: 'svg-chr-teal', rec: false, lbl: 'Gamete 1 (n=2)' },
+          { cx: 120, cy: 214, longC: 'svg-chr-navy', shortC: 'svg-chr-teal', rec: xo ? 'svg-chr-teal' : false, lbl: xo ? 'Gamete 2 (Recomb.)' : 'Gamete 2 (n=2)' },
+          { cx: 390, cy: 84, longC: 'svg-chr-teal', shortC: 'svg-chr-navy', rec: false, lbl: 'Gamete 3 (n=2)' },
+          { cx: 390, cy: 214, longC: 'svg-chr-teal', shortC: 'svg-chr-navy', rec: xo ? 'svg-chr-navy' : false, lbl: xo ? 'Gamete 4 (Recomb.)' : 'Gamete 4 (n=2)' }
+        ];
+        for (let i = 0; i < positions.length; i++) {
+          const p = positions[i];
+          html += `<circle cx="${p.cx}" cy="${p.cy}" r="54" class="svg-cell-bg" />`;
+          html += `<circle cx="${p.cx}" cy="${p.cy}" r="36" class="svg-nuc-solid" />`;
+          if (p.rec) {
+            html += `<line x1="${p.cx - 12}" y1="${p.cy - 18}" x2="${p.cx - 12}" y2="${p.cy + 8}" class="${p.longC}" />`;
+            html += `<line x1="${p.cx - 12}" y1="${p.cy + 9}" x2="${p.cx - 12}" y2="${p.cy + 18}" class="${p.rec}" />`;
+          } else {
+            html += `<line x1="${p.cx - 12}" y1="${p.cy - 18}" x2="${p.cx - 12}" y2="${p.cy + 18}" class="${p.longC}" />`;
+          }
+          html += `<line x1="${p.cx + 12}" y1="${p.cy - 12}" x2="${p.cx + 12}" y2="${p.cy + 12}" class="${p.shortC}" />`;
+          html += `<text x="${p.cx + 95}" y="${p.cy + 4}" text-anchor="middle" class="svg-label-sm">${p.lbl}</text>`;
+        }
+        html += `<text x="260" y="296" text-anchor="middle" class="svg-label">4 Genetically Distinct Haploid (n) Nuclei · 1 Chromatid per Chr</text>`;
+      }
+
+      svg.innerHTML = html;
+    }
+
+    /* =====================================================================
+       MODULE C: RANDOM ORIENTATION FLIPPER & COMBINATION CALCULATOR
+       ===================================================================== */
+    function flipBivalent(pairNum) {
+      if (pairNum === 1) appState.pair1Flipped = !appState.pair1Flipped;
+      if (pairNum === 2) appState.pair2Flipped = !appState.pair2Flipped;
+      renderOrientationSVG();
+      persistState();
+    }
+
+    function renderOrientationSVG() {
+      const svg = document.getElementById('orientation-svg');
+      const titleEl = document.getElementById('orient-summary-title');
+      const textEl = document.getElementById('orient-summary-text');
+      const gridEl = document.getElementById('orient-gametes');
+      if (!svg || !titleEl || !textEl || !gridEl) return;
+
+      const p1 = appState.pair1Flipped; // false = Navy left, Teal right; true = Teal left, Navy right
+      const p2 = appState.pair2Flipped;
+
+      const p1L = p1 ? 'svg-chr-teal' : 'svg-chr-navy';
+      const p1R = p1 ? 'svg-chr-navy' : 'svg-chr-teal';
+      const p2L = p2 ? 'svg-chr-teal' : 'svg-chr-navy';
+      const p2R = p2 ? 'svg-chr-navy' : 'svg-chr-teal';
+
+      let html = '';
+      html += `<circle cx="215" cy="110" r="95" class="svg-cell-bg" />`;
+      html += `<circle cx="128" cy="110" r="5" class="svg-pole" />`;
+      html += `<circle cx="302" cy="110" r="5" class="svg-pole" />`;
+      html += `<line x1="215" y1="20" x2="215" y2="200" stroke="var(--outline-variant)" stroke-dasharray="4 4" stroke-width="1.5" />`;
+      // Spindles
+      html += `<line x1="128" y1="110" x2="195" y2="75" class="svg-spindle" />`;
+      html += `<line x1="302" y1="110" x2="235" y2="75" class="svg-spindle" />`;
+      html += `<line x1="128" y1="110" x2="195" y2="152" class="svg-spindle" />`;
+      html += `<line x1="302" y1="110" x2="235" y2="152" class="svg-spindle" />`;
+      // Pair 1 (Large)
+      html += drawReplicatedChr(195, 75, 46, p1L, '');
+      html += drawReplicatedChr(235, 75, 46, p1R, '');
+      // Pair 2 (Small)
+      html += drawReplicatedChr(195, 152, 30, p2L, '');
+      html += drawReplicatedChr(235, 152, 30, p2R, '');
+      html += `<text x="64" y="42" class="svg-label-sm">Left Pole</text>`;
+      html += `<text x="322" y="42" class="svg-label-sm">Right Pole</text>`;
+      html += `<text x="215" y="218" text-anchor="middle" class="svg-label-sm">Equator (Metaphase I)</text>`;
+      svg.innerHTML = html;
+
+      const configNum = (p1 ? 2 : 0) + (p2 ? 1 : 0) + 1;
+      titleEl.textContent = `Current Orientation: Configuration ${configNum} of 4 (2² = 4)`;
+
+      const leftDesc = `${p1 ? 'Maternal (Teal)' : 'Paternal (Navy)'} large + ${p2 ? 'Maternal (Teal)' : 'Paternal (Navy)'} small`;
+      const rightDesc = `${p1 ? 'Paternal (Navy)' : 'Maternal (Teal)'} large + ${p2 ? 'Paternal (Navy)' : 'Maternal (Teal)'} small`;
+      textEl.textContent = `Left pole receives: ${leftDesc}. Right pole receives: ${rightDesc}.`;
+
+      const gametes = [
+        { label: `Gamete 1`, c1: p1L, c2: p2L },
+        { label: `Gamete 2`, c1: p1L, c2: p2L },
+        { label: `Gamete 3`, c1: p1R, c2: p2R },
+        { label: `Gamete 4`, c1: p1R, c2: p2R }
+      ];
+      let cardsHtml = '';
+      for (let i = 0; i < gametes.length; i++) {
+        const g = gametes[i];
+        cardsHtml += `
+          <div class="gamete-card">
+            <svg width="50" height="44" viewBox="0 0 50 44" aria-hidden="true">
+              <circle cx="25" cy="22" r="19" class="svg-cell-bg" />
+              <line x1="19" y1="10" x2="19" y2="34" class="${g.c1 === 'svg-chr-navy' ? 'svg-chr-thin-navy' : 'svg-chr-thin-teal'}" />
+              <line x1="31" y1="14" x2="31" y2="30" class="${g.c2 === 'svg-chr-navy' ? 'svg-chr-thin-navy' : 'svg-chr-thin-teal'}" />
+            </svg>
+            <div style="font-size: 0.74rem; font-weight: 700; color: var(--navy);">${g.label}</div>
+          </div>`;
+      }
+      gridEl.innerHTML = cardsHtml;
+    }
+
+    function syncNFromSlider(val) {
+      const parsed = clampN(val);
+      const numEl = document.getElementById('input-n');
+      if (numEl) numEl.value = parsed;
+      setCalcValues(parsed);
+    }
+
+    function syncNFromNumber(val) {
+      const parsed = clampN(val);
+      const sliderEl = document.getElementById('slider-n');
+      if (sliderEl) sliderEl.value = parsed;
+      setCalcValues(parsed);
+    }
+
+    function clampN(val) {
+      let n = parseInt(val, 10);
+      if (isNaN(n) || n < 1) n = 1;
+      if (n > 30) n = 30;
+      return n;
+    }
+
+    function setCalcPreset(n) {
+      const sliderEl = document.getElementById('slider-n');
+      const numEl = document.getElementById('input-n');
+      if (sliderEl) sliderEl.value = n;
+      if (numEl) numEl.value = n;
+      setCalcValues(n);
+    }
+
+    function toSuperscript(numStr) {
+      const map = { '0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹' };
+      return String(numStr).split('').map(c => map[c] || c).join('');
+    }
+
+    function formatLargeInt(bigVal) {
+      const str = bigVal.toString();
+      if (str.length <= 15) {
+        return str.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      }
+      const lead = str[0] + '.' + str.slice(1, 4);
+      const exp = str.length - 1;
+      return `${lead} × 10${toSuperscript(exp)}`;
+    }
+
+    function setCalcValues(n, skipSave) {
+      n = clampN(n);
+      appState.calcN = n;
+
+      const label2n = document.getElementById('calc-2n-label');
+      const gFormula = document.getElementById('calc-gamete-formula');
+      const gRes = document.getElementById('calc-gamete-result');
+      const zFormula = document.getElementById('calc-zygote-formula');
+      const zRes = document.getElementById('calc-zygote-result');
+
+      const supN = toSuperscript(n);
+      const gameteCombos = BigInt(2) ** BigInt(n);
+      const zygoteCombos = gameteCombos * gameteCombos;
+
+      if (label2n) label2n.textContent = String(n * 2);
+      if (gFormula) gFormula.textContent = `2${supN}`;
+      if (gRes) gRes.textContent = formatLargeInt(gameteCombos);
+      if (zFormula) zFormula.textContent = `(2${supN})²`;
+      if (zRes) zRes.textContent = formatLargeInt(zygoteCombos);
+
+      if (!skipSave) persistState();
+    }
+
+    /* =====================================================================
+       MODULE D: NON-DISJUNCTION SIMULATOR
+       ===================================================================== */
+    const ND_DATA = {
+      normal: {
+        badge: `Normal Disjunction`,
+        chipClass: `chip chip--ok`,
+        title: `All 4 Gametes Have Normal Haploid Number (n)`,
+        desc: `Homologous chromosomes separate cleanly in Anaphase I, and sister chromatids separate cleanly in Anaphase II. Every gamete receives exactly one copy of the chromosome.`,
+        fert: `Fertilisation with a normal gamete (n) restores normal diploid chromosome counts (2n) in all zygotes.`
+      },
+      anaphase1: {
+        badge: `Non-disjunction in Meiosis I`,
+        chipClass: `chip chip--alert`,
+        title: `All 4 Gametes Are Abnormal (Two n+1, Two n−1)`,
+        desc: `During Anaphase I, a pair of homologous chromosomes fails to separate and both move to the same pole. After Meiosis II, two gametes receive an extra chromosome (n + 1) and two receive none (n − 1).`,
+        fert: `Fertilisation with a normal gamete (n) produces either a Trisomy (2n + 1) or Monosomy (2n − 1) zygote.`
+      },
+      anaphase2: {
+        badge: `Non-disjunction in Meiosis II`,
+        chipClass: `chip chip--alert`,
+        title: `2 Normal Gametes (n) + 2 Abnormal Gametes (n+1, n−1)`,
+        desc: `Meiosis I proceeds normally. During Anaphase II, sister chromatids in one of the two dividing cells fail to split at the centromere, yielding two normal (n), one (n + 1), and one (n − 1) gamete.`,
+        fert: `50% of gametes remain normal (n); the other 50% lead to Trisomy (2n + 1) or Monosomy (2n − 1) if fertilised.`
+      }
+    };
+
+    function selectNdMode(mode, skipSave) {
+      if (!ND_DATA[mode]) mode = 'normal';
+      appState.ndMode = mode;
+      const d = ND_DATA[mode];
+
+      const badgeEl = document.getElementById('nd-badge');
+      const titleEl = document.getElementById('nd-title');
+      const descEl = document.getElementById('nd-desc');
+      const fertEl = document.getElementById('nd-fert');
+
+      if (badgeEl) {
+        badgeEl.className = d.chipClass;
+        badgeEl.textContent = d.badge;
+      }
+      if (titleEl) titleEl.textContent = d.title;
+      if (descEl) descEl.textContent = d.desc;
+      if (fertEl) fertEl.textContent = d.fert;
+
+      const tabs = document.querySelectorAll('[data-nd-mode]');
+      for (let i = 0; i < tabs.length; i++) {
+        const m = tabs[i].getAttribute('data-nd-mode');
+        tabs[i].setAttribute('aria-selected', m === mode ? 'true' : 'false');
+      }
+
+      renderNdSVG(mode);
+      if (!skipSave) persistState();
+    }
+
+    function renderNdSVG(mode) {
+      const svg = document.getElementById('nd-svg');
+      if (!svg) return;
+      let html = '';
+
+      // Parent cell (2n = 2 for one chromosome pair)
+      html += `<circle cx="72" cy="125" r="44" class="svg-cell-bg" />`;
+      html += drawReplicatedChr(58, 125, 40, 'svg-chr-navy', '');
+      html += drawReplicatedChr(86, 125, 40, 'svg-chr-teal', '');
+      html += `<text x="72" y="188" text-anchor="middle" class="svg-label">Parent (2n)</text>`;
+
+      // Arrows to Meiosis I cells
+      html += `<line x1="118" y1="110" x2="178" y2="75" class="svg-arrow" />`;
+      html += `<line x1="118" y1="140" x2="178" y2="175" class="svg-arrow" />`;
+      html += `<text x="148" y="60" text-anchor="middle" class="svg-label-sm">Meiosis I</text>`;
+
+      // Meiosis I products
+      html += `<circle cx="222" cy="68" r="34" class="svg-cell-bg" />`;
+      html += `<circle cx="222" cy="182" r="34" class="svg-cell-bg" />`;
+
+      if (mode === 'anaphase1') {
+        html += drawReplicatedChr(209, 68, 34, 'svg-chr-navy', '');
+        html += drawReplicatedChr(235, 68, 34, 'svg-chr-teal', '');
+        html += `<text x="222" y="114" text-anchor="middle" class="svg-label-alert">Non-disjunction (n+1)</text>`;
+        html += `<text x="222" y="186" text-anchor="middle" class="svg-label-alert">Empty (n−1)</text>`;
+      } else {
+        html += drawReplicatedChr(222, 68, 34, 'svg-chr-navy', '');
+        html += drawReplicatedChr(222, 182, 34, 'svg-chr-teal', '');
+      }
+
+      // Arrows to Meiosis II gametes
+      html += `<text x="315" y="20" text-anchor="middle" class="svg-label-sm">Meiosis II</text>`;
+      html += `<line x1="258" y1="56" x2="345" y2="38" class="svg-arrow" />`;
+      html += `<line x1="258" y1="80" x2="345" y2="96" class="svg-arrow" />`;
+      html += `<line x1="258" y1="170" x2="345" y2="154" class="svg-arrow" />`;
+      html += `<line x1="258" y1="194" x2="345" y2="212" class="svg-arrow" />`;
+
+      const gY = [38, 96, 154, 212];
+      let gametes = [];
+      if (mode === 'normal') {
+        gametes = [
+          { chrs: ['svg-chr-thin-navy'], label: 'n (Normal)', alert: false },
+          { chrs: ['svg-chr-thin-navy'], label: 'n (Normal)', alert: false },
+          { chrs: ['svg-chr-thin-teal'], label: 'n (Normal)', alert: false },
+          { chrs: ['svg-chr-thin-teal'], label: 'n (Normal)', alert: false }
+        ];
+      } else if (mode === 'anaphase1') {
+        gametes = [
+          { chrs: ['svg-chr-thin-navy', 'svg-chr-thin-teal'], label: 'n + 1 (Extra)', alert: true },
+          { chrs: ['svg-chr-thin-navy', 'svg-chr-thin-teal'], label: 'n + 1 (Extra)', alert: true },
+          { chrs: [], label: 'n − 1 (Missing)', alert: true },
+          { chrs: [], label: 'n − 1 (Missing)', alert: true }
+        ];
+      } else {
+        gametes = [
+          { chrs: ['svg-chr-thin-navy', 'svg-chr-thin-navy'], label: 'n + 1 (Extra)', alert: true },
+          { chrs: [], label: 'n − 1 (Missing)', alert: true },
+          { chrs: ['svg-chr-thin-teal'], label: 'n (Normal)', alert: false },
+          { chrs: ['svg-chr-thin-teal'], label: 'n (Normal)', alert: false }
+        ];
+      }
+
+      for (let i = 0; i < 4; i++) {
+        const cy = gY[i];
+        const g = gametes[i];
+        html += `<circle cx="372" cy="${cy}" r="22" class="svg-cell-bg" />`;
+        if (g.chrs.length === 1) {
+          html += `<line x1="372" y1="${cy - 11}" x2="372" y2="${cy + 11}" class="${g.chrs[0]}" />`;
+        } else if (g.chrs.length === 2) {
+          html += `<line x1="365" y1="${cy - 11}" x2="365" y2="${cy + 11}" class="${g.chrs[0]}" />`;
+          html += `<line x1="379" y1="${cy - 11}" x2="379" y2="${cy + 11}" class="${g.chrs[1]}" />`;
+        }
+        html += `<text x="404" y="${cy + 4}" class="${g.alert ? 'svg-label-alert' : 'svg-label-teal'}">${g.label}</text>`;
+      }
+
+      svg.innerHTML = html;
+    }
+
+    /* =====================================================================
+       MODULE E: INTERACTIVE KARYOGRAM VIEWER
+       ===================================================================== */
+    const KARYO_DATA = {
+      normal_xx: {
+        chip: `Normal Diploid`,
+        chipClass: `chip chip--ok`,
+        title: `Normal Female Karyogram (46, XX)`,
+        count: `46`,
+        summary: `22 homologous pairs of autosomes (pairs 1–22) plus two X sex chromosomes. No missing or extra chromosomes are present.`,
+        trisomyPair: null,
+        sex: ['X', 'X']
+      },
+      normal_xy: {
+        chip: `Normal Diploid`,
+        chipClass: `chip chip--ok`,
+        title: `Normal Male Karyogram (46, XY)`,
+        count: `46`,
+        summary: `22 homologous pairs of autosomes (pairs 1–22) plus one X and one smaller Y sex chromosome.`,
+        trisomyPair: null,
+        sex: ['X', 'Y']
+      },
+      down: {
+        chip: `Autosomal Trisomy`,
+        chipClass: `chip chip--alert`,
+        title: `Down Syndrome Karyogram (47, +21)`,
+        count: `47`,
+        summary: `Three copies of chromosome 21 appear at position 21 (Trisomy 21), caused by non-disjunction during meiosis.`,
+        trisomyPair: 21,
+        sex: ['X', 'Y']
+      },
+      klinefelter: {
+        chip: `Sex Chromosome Trisomy`,
+        chipClass: `chip chip--alert`,
+        title: `Klinefelter Syndrome Karyogram (47, XXY)`,
+        count: `47`,
+        summary: `All 22 autosomal pairs are normal, while position 23 shows three sex chromosomes: XXY.`,
+        trisomyPair: null,
+        sex: ['X', 'X', 'Y']
+      },
+      turner: {
+        chip: `Sex Chromosome Monosomy`,
+        chipClass: `chip chip--alert`,
+        title: `Turner Syndrome Karyogram (45, XO)`,
+        count: `45`,
+        summary: `All 22 autosomal pairs are normal, while position 23 shows only a single X chromosome (monosomy X).`,
+        trisomyPair: null,
+        sex: ['X']
+      }
+    };
+
+    function selectKaryogram(mode, skipSave) {
+      if (!KARYO_DATA[mode]) mode = 'normal_xx';
+      appState.karyoMode = mode;
+      const k = KARYO_DATA[mode];
+
+      const chipEl = document.getElementById('karyo-status-chip');
+      const titleEl = document.getElementById('karyo-title');
+      const sumEl = document.getElementById('karyo-summary');
+      const cntEl = document.getElementById('karyo-count');
+
+      if (chipEl) {
+        chipEl.className = k.chipClass;
+        chipEl.textContent = k.chip;
+      }
+      if (titleEl) titleEl.textContent = k.title;
+      if (sumEl) sumEl.textContent = k.summary;
+      if (cntEl) cntEl.textContent = k.count;
+
+      const tabs = document.querySelectorAll('[data-karyo]');
+      for (let i = 0; i < tabs.length; i++) {
+        tabs[i].setAttribute('aria-selected', tabs[i].getAttribute('data-karyo') === mode ? 'true' : 'false');
+      }
+
+      renderKaryogramSVG(k);
+      if (!skipSave) persistState();
+    }
+
+    function renderKaryogramSVG(k) {
+      const svg = document.getElementById('karyo-svg');
+      if (!svg) return;
+      let html = '';
+
+      // 4 rows x 6 cols = 24 slots (22 autosomes + 1 sex pair)
+      const cols = 6;
+      const colW = 86;
+      const rowH = 66;
+      const startX = 24;
+      const startY = 22;
+
+      for (let pair = 1; pair <= 23; pair++) {
+        const idx = pair - 1;
+        const r = Math.floor(idx / cols);
+        const c = idx % cols;
+        const x = startX + c * colW;
+        const y = startY + r * rowH;
+
+        if (pair <= 22) {
+          const isTrisomy = k.trisomyPair === pair;
+          const chrH = Math.max(14, 34 - Math.floor(pair * 0.85));
+          const cls = isTrisomy ? 'svg-chr-error' : 'svg-chr-thin-navy';
+
+          if (isTrisomy) {
+            html += `<rect x="${x - 4}" y="${y - 4}" width="60" height="52" rx="6" fill="var(--error-bg)" stroke="var(--error)" stroke-width="1.5" />`;
+          }
+          html += `<line x1="${x + 16}" y1="${y + 34 - chrH}" x2="${x + 16}" y2="${y + 34}" class="${cls}" />`;
+          html += `<line x1="${x + 28}" y1="${y + 34 - chrH}" x2="${x + 28}" y2="${y + 34}" class="${cls}" />`;
+          if (isTrisomy) {
+            html += `<line x1="${x + 40}" y1="${y + 34 - chrH}" x2="${x + 40}" y2="${y + 34}" class="${cls}" />`;
+          }
+          html += `<text x="${x + 24}" y="${y + 48}" text-anchor="middle" class="${isTrisomy ? 'svg-label-alert' : 'svg-label-sm'}">${pair}${isTrisomy ? ' (+1)' : ''}</text>`;
+        } else {
+          // Sex chromosomes at slot 23
+          const isAbn = k.sex.length !== 2;
+          if (isAbn) {
+            html += `<rect x="${x - 4}" y="${y - 4}" width="68" height="52" rx="6" fill="var(--error-bg)" stroke="var(--error)" stroke-width="1.5" />`;
+          } else {
+            html += `<rect x="${x - 4}" y="${y - 4}" width="60" height="52" rx="6" fill="var(--light-blue)" stroke="var(--teal)" stroke-width="1.2" />`;
+          }
+          for (let s = 0; s < k.sex.length; s++) {
+            const sx = x + 14 + s * 14;
+            const isY = k.sex[s] === 'Y';
+            const sh = isY ? 14 : 28;
+            const sCls = isAbn ? 'svg-chr-error' : 'svg-chr-thin-teal';
+            html += `<line x1="${sx}" y1="${y + 34 - sh}" x2="${sx}" y2="${y + 34}" class="${sCls}" />`;
+          }
+          html += `<text x="${x + 26}" y="${y + 48}" text-anchor="middle" class="${isAbn ? 'svg-label-alert' : 'svg-label-teal'}">${k.sex.join('')}</text>`;
+        }
+      }
+
+      svg.innerHTML = html;
+    }
+
+    /* =====================================================================
+       MODULE F: INTERACTIVE IBDP EXAM PRACTICE CHECKPOINT
+       ===================================================================== */
+    const QUIZ_DATA = [
+      {
+        id: 'q1',
+        prompt: `1. During which stage of meiosis does the chromosome number halve from diploid (2n) to haploid (n)?`,
+        options: [
+          `Interphase prior to Meiosis I`,
+          `Anaphase I (Meiosis I reduction division)`,
+          `Metaphase II (Meiosis II)`,
+          `Anaphase II when centromeres split`
+        ],
+        correctIdx: 1,
+        explanation: `Correct. Homologous pairs separate during Anaphase I, producing two haploid (n) nuclei by the end of Meiosis I. Sister chromatids separate in Meiosis II.`
+      },
+      {
+        id: 'q2',
+        prompt: `2. A plant species has a diploid chromosome number of 2n = 12. How many chromosomal combinations are possible after random fertilisation (excluding crossing over)?`,
+        options: [
+          `64`,
+          `144`,
+          `4,096`,
+          `16,777,216`
+        ],
+        correctIdx: 2,
+        explanation: `Correct. With 2n = 12, the haploid number is n = 6. Random fertilisation gives (2ⁿ)² = (2⁶)² = 64² = 4,096 combinations.`
+      },
+      {
+        id: 'q3',
+        prompt: `3. When viewing a dividing cell under a microscope, you observe individual two-chromatid chromosomes aligned in single file along the cell equator inside two separate cells. Which stage is this?`,
+        options: [
+          `Metaphase I`,
+          `Anaphase I`,
+          `Metaphase II`,
+          `Prophase I`
+        ],
+        correctIdx: 2,
+        explanation: `Correct. Single-file alignment of individual two-chromatid chromosomes inside two haploid cells is diagnostic of Metaphase II (Metaphase I shows paired bivalents in a double row).`
+      },
+      {
+        id: 'q4',
+        prompt: `4. Non-disjunction occurs in one cell during Anaphase II. What is the expected chromosome status of the four resulting gametes?`,
+        options: [
+          `All four gametes are abnormal (two n+1, two n−1)`,
+          `Two normal (n), one (n+1), and one (n−1)`,
+          `Three normal (n) and one (n+1)`,
+          `All four gametes remain diploid (2n)`
+        ],
+        correctIdx: 1,
+        explanation: `Correct. Because Meiosis I proceeded normally, one of the two Meiosis II cells separates cleanly (producing two normal n gametes), while the non-disjunction cell produces one n+1 and one n−1 gamete.`
+      },
+      {
+        id: 'q5',
+        prompt: `5. Why did early biologists study European rabbit (Oryctolagus cuniculus) ovaries aged 0–28 days to map the stages of meiosis?`,
+        options: [
+          `Rabbits have only two chromosomes per cell`,
+          `Ovarian cells undergo meiosis from birth slowly over many days`,
+          `Rabbit chromosomes do not require staining dyes`,
+          `Meiosis in rabbits skips Meiosis II`
+        ],
+        correctIdx: 1,
+        explanation: `Correct. Female European rabbits start ovarian meiosis from birth and the process continues slowly over many days, making all stages easier to observe under the microscope (whereas Parascaris equorum provided the 2 vs. 4 chromosome evidence).`
+      }
+    ];
+
+    function answerQuiz(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      const scorePill = document.getElementById('quiz-score-pill');
+      if (!container) return;
+
+      let score = 0;
+      let html = '';
+
+      for (let i = 0; i < QUIZ_DATA.length; i++) {
+        const q = QUIZ_DATA[i];
+        const chosen = appState.quizAnswers[q.id];
+        const hasAnswered = typeof chosen === 'number';
+        const isCorrect = hasAnswered && chosen === q.correctIdx;
+        if (isCorrect) score++;
+
+        let optsHtml = '';
+        for (let j = 0; j < q.options.length; j++) {
+          let stateAttr = '';
+          if (hasAnswered) {
+            if (j === q.correctIdx) stateAttr = 'data-state="correct"';
+            else if (j === chosen) stateAttr = 'data-state="wrong"';
+          }
+          optsHtml += `<button type="button" class="quiz-opt" ${stateAttr} onclick="answerQuiz('${q.id}', ${j})">${q.options[j]}</button>`;
+        }
+
+        html += `
+          <div class="quiz-item">
+            <div class="quiz-q">${q.prompt}</div>
+            <div class="quiz-options">${optsHtml}</div>
+            <div class="quiz-feedback" data-visible="${hasAnswered ? 'true' : 'false'}" data-kind="${isCorrect ? 'correct' : 'wrong'}">
+              ${hasAnswered ? (isCorrect ? q.explanation : `Not quite — review the key rule: ${q.explanation.replace('Correct. ', '')}`) : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+      if (scorePill) scorePill.textContent = `Score: ${score} / ${QUIZ_DATA.length}`;
+    }
+
+    /* =====================================================================
+       INITIALIZATION
+       ===================================================================== */
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.completedModules)) appState.completedModules = saved.completedModules;
+            if (typeof saved.stageIdx === 'number') appState.stageIdx = saved.stageIdx;
+            if (typeof saved.showCrossover === 'boolean') appState.showCrossover = saved.showCrossover;
+            if (typeof saved.calcN === 'number') appState.calcN = saved.calcN;
+            if (typeof saved.pair1Flipped === 'boolean') appState.pair1Flipped = saved.pair1Flipped;
+            if (typeof saved.pair2Flipped === 'boolean') appState.pair2Flipped = saved.pair2Flipped;
+            if (typeof saved.ndMode === 'string') appState.ndMode = saved.ndMode;
+            if (typeof saved.karyoMode === 'string') appState.karyoMode = saved.karyoMode;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+          }
+        } catch (err) {
+          /* Start with defaults */
+        }
+      }
+
+      applyStateToUI();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
