@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Debt-Free Journey — AI Debt Payoff Planner</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: '#142B4A',
+            deepblue: '#1E4E79',
+            fgreen: '#239B73',
+            softgreen: '#E8F5EF',
+            bglight: '#F7F9FC',
+            maintext: '#263445',
+            subtext: '#8492A6',
+            warn: '#E5A33D',
+            danger: '#D95D5D'
+          },
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3, h4, .font-heading { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #334155; }
+
+    /* Smooth sidebar transition */
+    #sidebar { transition: width 0.25s ease, transform 0.25s ease; }
+    .card {
+      background: #FFFFFF;
+      border-radius: 1rem;
+      box-shadow: 0 2px 12px -2px rgba(20, 43, 74, 0.06), 0 0 1px rgba(20, 43, 74, 0.08);
+    }
+    .dark .card {
+      background: #111827;
+      box-shadow: 0 2px 12px -2px rgba(0,0,0,0.4);
+      border: 1px solid #1f2937;
+    }
+
+    /* Print Styles */
+    @media print {
+      #sidebar, #topbar, .no-print { display: none !important; }
+      #main-wrapper { margin-left: 0 !important; padding: 0 !important; }
+      .card { box-shadow: none !important; border: 1px solid #e2e8f0 !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="bg-bglight text-maintext dark:bg-slate-950 dark:text-slate-100 antialiased min-h-screen flex overflow-x-hidden">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="mobile-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-navy/50 backdrop-blur-xs z-40 hidden lg:hidden"></div>
+
+  <!-- Sidebar Navigation -->
+  <aside id="sidebar" class="fixed lg:sticky top-0 left-0 h-screen w-64 bg-navy text-white z-50 flex flex-col shrink-0 -translate-x-full lg:translate-x-0">
+    <!-- Brand -->
+    <div class="h-16 px-4 flex items-center justify-between border-b border-white/10">
+      <div class="flex items-center gap-3 overflow-hidden">
+        <div class="w-9 h-9 rounded-xl bg-fgreen flex items-center justify-center shrink-0 shadow-lg">
+          <i data-lucide="compass" class="w-5 h-5 text-white"></i>
+        </div>
+        <div class="sidebar-label truncate">
+          <div class="font-heading font-bold text-sm tracking-tight leading-tight">DEBT-FREE</div>
+          <div class="text-[10px] text-emerald-300 font-medium tracking-wider uppercase">Journey</div>
+        </div>
+      </div>
+      <button onclick="toggleSidebarCollapse()" class="hidden lg:flex p-1.5 rounded-lg hover:bg-white/10 text-slate-300" title="Collapse sidebar">
+        <i data-lucide="panel-left-close" class="w-4 h-4"></i>
+      </button>
+      <button onclick="toggleMobileSidebar()" class="lg:hidden p-1.5 rounded-lg hover:bg-white/10 text-slate-300">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Navigation Links -->
+    <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1" id="sidebar-nav">
+      <!-- Populated by JS -->
+    </nav>
+
+    <!-- Signed-in Profile and Sign Out -->
+    <div id="sidebar-profile" class="p-3 border-t border-white/10">
+      <div class="flex items-center gap-2.5 px-2 py-2">
+        <div class="w-9 h-9 rounded-full bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
+          <i data-lucide="user-round" class="w-4 h-4 text-emerald-300"></i>
+        </div>
+        <div class="sidebar-label min-w-0 flex-1">
+          <div id="profile-email" class="text-xs font-semibold text-white truncate">Signed in</div>
+          <div id="profile-role" class="text-[10px] text-slate-400">Account</div>
+        </div>
+      </div>
+      <button id="sign-out-button" onclick="signOut()" class="w-full mt-1 flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-rose-200 hover:text-white hover:bg-rose-500/15 transition text-sm font-semibold">
+        <i data-lucide="log-out" class="w-4 h-4 shrink-0"></i>
+        <span class="sidebar-label">Sign Out</span>
+      </button>
+    </div>
+
+    <!-- Local Storage Notice -->
+    <div class="p-3 pt-0 border-t border-white/10 sidebar-label">
+      <div class="bg-white/5 rounded-xl p-3 text-[11px] text-slate-300 leading-relaxed flex gap-2">
+        <i data-lucide="hard-drive" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+        <span>Data is saved locally and synced to your Google Sheets account when signed in.</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <div id="main-wrapper" class="flex-1 flex flex-col min-w-0">
+    <!-- Top Header -->
+    <header id="topbar" class="sticky top-0 z-30 h-16 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200/80 dark:border-slate-800 px-4 lg:px-8 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+        <div class="truncate">
+          <h1 id="page-title" class="font-heading font-bold text-lg text-navy dark:text-white truncate">Dashboard</h1>
+          <p id="page-subtitle" class="text-xs text-subtext hidden sm:block">Overview of your financial freedom journey</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button onclick="openDebtModal()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-navy hover:bg-deepblue text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Add Debt</span>
+        </button>
+        <button onclick="toggleTheme()" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Toggle Theme">
+          <i data-lucide="moon" id="theme-icon" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Dynamic View Container -->
+    <main id="view-container" class="flex-1 p-4 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+      <!-- Views rendered dynamically by JS -->
+    </main>
+
+    <!-- Disclaimer Footer -->
+    <footer class="px-4 lg:px-8 py-4 text-center text-[11px] text-subtext border-t border-slate-200/60 dark:border-slate-800 no-print">
+      Calculations use monthly amortization estimates. Actual creditor balances may differ due to daily compounding, fees, payment timing, and variable APRs.
+    </footer>
+  </div>
+
+  <!-- Add / Edit Debt Modal -->
+  <div id="debt-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy/50 backdrop-blur-xs">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto">
+      <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between sticky top-0 bg-white dark:bg-slate-900">
+        <h3 id="debt-modal-title" class="font-heading font-bold text-lg text-navy dark:text-white">Add New Debt</h3>
+        <button onclick="closeDebtModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="debt-form" onsubmit="saveDebtForm(event)" class="p-6 space-y-4">
+        <input type="hidden" id="d-id" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-subtext uppercase mb-1">Debt Name *</label>
+            <input type="text" id="d-name" required placeholder="e.g., Sapphire Credit Card" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-bglight dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-fgreen" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-subtext uppercase mb-1">Category *</label>
+            <select id="d-category" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-bglight dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-fgreen">
+              <option>Credit Card</option><option>Personal Loan</option><option>Student Loan</option>
+              <option>Car Loan</option><option>Mortgage</option><option>Buy Now Pay Later</option>
+              <option>Medical Debt</option><option>Business Loan</option><option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-subtext uppercase mb-1">Original Balance *</label>
+            <input type="number" id="d-original" step="0.01" min="0" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-bglight dark:bg-slate-800 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-fgreen" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-subtext uppercase mb-1">Current Balance *</label>
+            <input type="number" id="d-balance" step="0.01" min="0" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-bglight dark:bg-slate-800 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-fgreen" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-subtext uppercase mb-1">APR (%) *</label>
+            <input type="number" id="d-apr" step="0.01" min="0" max="100" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-bglight dark:bg-slate-800 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-fgreen" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-subtext uppercase mb-1">Minimum Monthly Payment *</label>
+            <input type="number" id="d-min" step="0.01" min="1" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-bglight dark:bg-slate-800 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-fgreen" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-subtext uppercase mb-1">Monthly Due Day (1–28) *</label>
+            <input type="number" id="d-due" min="1" max="28" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-bglight dark:bg-slate-800 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-fgreen" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-subtext uppercase mb-1">Lender / Creditor</label>
+            <input type="text" id="d-lender" placeholder="e.g., Chase Bank" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-bglight dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-fgreen" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-subtext uppercase mb-1">Start Date</label>
+            <input type="date" id="d-start" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-bglight dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-fgreen" />
+          </div>
+          <div class="flex items-center gap-2 pt-5">
+            <input type="checkbox" id="d-promo" class="w-4 h-4 rounded text-fgreen focus:ring-fgreen" />
+            <label for="d-promo" class="text-xs font-medium text-maintext dark:text-slate-300">0% Promotional APR (may expire)</label>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-subtext uppercase mb-1">Notes</label>
+          <textarea id="d-notes" rows="2" placeholder="Optional notes..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-bglight dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-fgreen"></textarea>
+        </div>
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="button" onclick="closeDebtModal()" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-fgreen hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm">Save Debt</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Modal (No native confirm()) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy/50 backdrop-blur-xs">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-sm p-6 space-y-4">
+      <div class="flex items-center gap-3 text-danger">
+        <div class="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-900/30 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <h3 id="confirm-title" class="font-heading font-bold text-base text-navy dark:text-white">Confirm Action</h3>
+      </div>
+      <p id="confirm-message" class="text-sm text-subtext"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold">Cancel</button>
+        <button id="confirm-ok-btn" class="px-4 py-2 rounded-xl bg-danger hover:bg-red-700 text-white text-sm font-semibold">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-navy dark:bg-slate-800 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-sm font-medium border border-white/10">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+      <span id="toast-msg">Saved successfully</span>
+    </div>
+  </div>
+
+
+  <!-- Auth screen: used only when hosted as a Google Apps Script Web App -->
+  <div id="auth-screen" class="fixed inset-0 z-[100] hidden items-center justify-center bg-navy/95 p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white p-7 shadow-2xl">
+      <div class="mb-6 text-center">
+        <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-fgreen text-white">
+          <i data-lucide="compass" class="h-6 w-6"></i>
+        </div>
+        <h2 class="font-heading text-xl font-extrabold text-navy">DEBT-FREE JOURNEY</h2>
+        <p class="mt-1 text-sm text-slate-500">Sign in to securely sync your financial data.</p>
+      </div>
+      <form id="auth-form" class="space-y-4">
+        <div>
+          <label class="mb-1 block text-xs font-semibold uppercase text-slate-500">Email</label>
+          <input id="auth-email" type="email" required autocomplete="username" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm text-slate-900" placeholder="you@example.com">
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-semibold uppercase text-slate-500">Password</label>
+          <input id="auth-password" type="password" required autocomplete="current-password" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm text-slate-900" placeholder="Enter your password">
+        </div>
+        <p id="auth-error" class="hidden text-sm text-red-600"></p>
+        <button id="auth-submit" type="submit" class="w-full rounded-xl bg-fgreen px-4 py-3 text-sm font-bold text-white hover:bg-emerald-700">Sign In</button>
+      </form>
+      <p class="mt-4 text-center text-[11px] text-slate-400">Your data is associated with your authenticated account.</p>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // STATE MANAGEMENT & DEMO DATA
+    // =========================================================================
+    const STORAGE_KEY = 'debt_free_journey_v1';
+
+    const CURRENCIES = {
+      USD: { symbol: '$', locale: 'en-US' },
+      EUR: { symbol: '€', locale: 'de-DE' },
+      GBP: { symbol: '£', locale: 'en-GB' },
+      IDR: { symbol: 'Rp', locale: 'id-ID' },
+      SGD: { symbol: 'S$', locale: 'en-SG' },
+      AUD: { symbol: 'A$', locale: 'en-AU' }
+    };
+
+    const NAV_ITEMS = [
+      { id: 'dashboard', label: 'Dashboard', icon: 'layout-dashboard', sub: 'Overview of your financial freedom journey' },
+      { id: 'debts', label: 'My Debts', icon: 'credit-card', sub: 'Manage, sort, and categorize all active debts' },
+      { id: 'strategy', label: 'Payoff Strategy', icon: 'git-compare', sub: 'Compare Debt Snowball vs. Avalanche methods' },
+      { id: 'calendar', label: 'Payment Calendar', icon: 'calendar-days', sub: 'Track due dates, upcoming, and paid bills' },
+      { id: 'assistant', label: 'AI Assistant', icon: 'sparkles', sub: 'Transparent rule-based guidance from your data' },
+      { id: 'budget', label: 'Budget Planner', icon: 'wallet', sub: 'Optimize cash flow for debt repayment' },
+      { id: 'simulator', label: 'Debt-Free Simulator', icon: 'sliders-horizontal', sub: 'Test extra payments and payoff scenarios' },
+      { id: 'progress', label: 'Progress Tracker', icon: 'trophy', sub: 'Milestones, badges, and debt reduction history' },
+      { id: 'reports', label: 'Reports & Analytics', icon: 'bar-chart-3', sub: 'Export CSV and print-friendly summaries' },
+      { id: 'settings', label: 'Settings', icon: 'settings', sub: 'Currency, theme, goals, and data management' }
+    ];
+
+    function getDefaultState() {
+      const ym = new Date().toISOString().slice(0, 7);
+      return {
+        activeView: 'dashboard',
+        sidebarCollapsed: false,
+        settings: {
+          currency: 'USD',
+          theme: 'light',
+          preferredStrategy: 'avalanche',
+          monthlyExtra: 250,
+          targetGoalMonths: 24,
+          dateFormat: 'MMM YYYY'
+        },
+        debts: [
+          { id: 'd1', name: 'Rewards Credit Card', category: 'Credit Card', original: 6500, balance: 4800, apr: 22.99, minPayment: 145, dueDay: 15, lender: 'Chase Bank', startDate: '2024-03-10', promo: false, notes: 'High APR - priority target' },
+          { id: 'd2', name: 'Store Card (0% Promo)', category: 'Buy Now Pay Later', original: 1800, balance: 950, apr: 0.0, minPayment: 65, dueDay: 22, lender: 'BestBuy Citi', startDate: '2025-11-01', promo: true, notes: '0% promo ends in 8 months' },
+          { id: 'd3', name: 'Auto Loan', category: 'Car Loan', original: 18500, balance: 11200, apr: 5.9, minPayment: 340, dueDay: 5, lender: 'Capital One Auto', startDate: '2023-06-15', promo: false, notes: '60-month fixed term' },
+          { id: 'd4', name: 'Personal Consolidation Loan', category: 'Personal Loan', original: 10000, balance: 6400, apr: 11.5, minPayment: 220, dueDay: 28, lender: 'SoFi', startDate: '2024-01-20', promo: false, notes: '' },
+          { id: 'd5', name: 'Student Loan A', category: 'Student Loan', original: 14000, balance: 9800, apr: 4.5, minPayment: 135, dueDay: 1, lender: 'FedLoan', startDate: '2021-09-01', promo: false, notes: '' }
+        ],
+        paidThisMonth: { [`${ym}_d5`]: true, [`${ym}_d3`]: true },
+        budget: {
+          income: { salary: 5200, freelance: 600, business: 0, other: 0 },
+          expenses: { housing: 1650, food: 550, transport: 280, utilities: 180, subscriptions: 75, entertainment: 180, shopping: 160, insurance: 220, other: 120 }
+        },
+        chatHistory: [
+          { role: 'assistant', text: 'Welcome! I am your rule-based Debt-Free Assistant. I analyze your actual entered debts and budget—never invented data. Try clicking one of the quick questions below!' }
+        ]
+      };
+    }
+
+    let state = loadState();
+    let chartInstances = {};
+    const isGAS = typeof google !== 'undefined' && google.script && google.script.run;
+    const AUTH_TOKEN_KEY = 'debt_free_journey_auth_token';
+    let authToken = localStorage.getItem(AUTH_TOKEN_KEY) || '';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return { ...getDefaultState(), ...parsed };
+        }
+      } catch (e) { console.warn('Could not load state', e); }
+      return getDefaultState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        // Sync to Google Sheets backend when running inside Google Apps Script
+        if (isGAS && authToken) {
+          google.script.run
+            .withFailureHandler(err => {
+              console.warn('Sheet sync failed:', err);
+              showToast('Cloud save failed');
+            })
+            .saveAppState(authToken, state);
+        }
+      } catch (e) { console.warn('Could not save state', e); }
+    }
+
+    // =========================================================================
+    // FORMATTING HELPERS
+    // =========================================================================
+    function fmtMoney(num) {
+      const cfg = CURRENCIES[state.settings.currency] || CURRENCIES.USD;
+      const isIDR = state.settings.currency === 'IDR';
+      return new Intl.NumberFormat(cfg.locale, {
+        style: 'currency',
+        currency: state.settings.currency,
+        minimumFractionDigits: isIDR ? 0 : 0,
+        maximumFractionDigits: isIDR ? 0 : 2
+      }).format(isNaN(num) ? 0 : num);
+    }
+
+    function fmtDateAddMonths(months) {
+      const d = new Date();
+      d.setMonth(d.getMonth() + Math.max(0, Math.round(months)));
+      return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => t.classList.add('translate-y-20', 'opacity-0'), 2800);
+    }
+
+    function destroyCharts() {
+      Object.values(chartInstances).forEach(c => { if (c && c.destroy) c.destroy(); });
+      chartInstances = {};
+    }
+
+    // =========================================================================
+    // ACCURATE MONTHLY AMORTIZATION ENGINE
+    // =========================================================================
+    function simulatePayoff(debtsInput, extraMonthly, strategy = 'avalanche', maxMonths = 360) {
+      let debts = debtsInput.filter(d => d.balance > 0).map(d => ({
+        id: d.id,
+        name: d.name,
+        balance: Number(d.balance),
+        apr: Number(d.apr),
+        minPayment: Number(d.minPayment)
+      }));
+
+      if (debts.length === 0) {
+        return { months: 0, totalInterest: 0, totalPaid: 0, schedule: [], warnings: [], payoffOrder: [], impossible: false };
+      }
+
+      const totalMin = debts.reduce((s, d) => s + d.minPayment, 0);
+      const baseBudget = totalMin + Math.max(0, Number(extraMonthly) || 0);
+      let totalInterest = 0;
+      let totalPaid = 0;
+      let month = 0;
+      const schedule = [];
+      const payoffOrder = [];
+      const warnings = [];
+
+      // Check 0% promo warning
+      debtsInput.forEach(d => {
+        if (d.promo && d.balance > 0) warnings.push(`"${d.name}" has a 0% promotional APR that may expire.`);
+      });
+
+      // Check if minimum payment doesn't cover monthly interest
+      debts.forEach(d => {
+        const firstMonthInterest = d.balance * (d.apr / 100 / 12);
+        if (d.minPayment <= firstMonthInterest && extraMonthly <= 0) {
+          warnings.push(`"${d.name}" minimum payment (${fmtMoney(d.minPayment)}) does not cover monthly interest (${fmtMoney(firstMonthInterest)}).`);
+        }
+      });
+
+      while (debts.some(d => d.balance > 0.01) && month < maxMonths) {
+        month++;
+        let monthInterest = 0;
+        let monthPaid = 0;
+        let remainingBudget = baseBudget;
+
+        // 1. Accrue monthly interest separately for every active debt
+        debts.forEach(d => {
+          if (d.balance > 0.01) {
+            const interest = d.balance * (d.apr / 100 / 12);
+            d.balance += interest;
+            monthInterest += interest;
+            totalInterest += interest;
+          }
+        });
+
+        // 2. Apply minimum payments to all active debts
+        debts.forEach(d => {
+          if (d.balance > 0.01) {
+            const pay = Math.min(d.balance, d.minPayment, remainingBudget);
+            d.balance -= pay;
+            remainingBudget -= pay;
+            monthPaid += pay;
+            if (d.balance <= 0.01) {
+              d.balance = 0;
+              if (!payoffOrder.find(p => p.id === d.id)) payoffOrder.push({ id: d.id, name: d.name, month });
+            }
+          }
+        });
+
+        // 3. Apply remaining budget (extra + rolled-over minimums) by strategy
+        const active = debts.filter(d => d.balance > 0.01);
+        if (strategy === 'snowball') {
+          active.sort((a, b) => a.balance - b.balance);
+        } else {
+          active.sort((a, b) => b.apr - a.apr || a.balance - b.balance);
+        }
+
+        for (const d of active) {
+          if (remainingBudget <= 0.01) break;
+          const extra = Math.min(d.balance, remainingBudget);
+          d.balance -= extra;
+          remainingBudget -= extra;
+          monthPaid += extra;
+          if (d.balance <= 0.01) {
+            d.balance = 0;
+            if (!payoffOrder.find(p => p.id === d.id)) payoffOrder.push({ id: d.id, name: d.name, month });
+          }
+        }
+
+        totalPaid += monthPaid;
+        const endBalance = debts.reduce((s, d) => s + d.balance, 0);
+        schedule.push({ month, paid: monthPaid, interest: monthInterest, remaining: endBalance });
+      }
+
+      const impossible = debts.some(d => d.balance > 0.01);
+      if (impossible) {
+        warnings.push('Current monthly budget is insufficient to pay off all debts within 30 years. Increase extra payments.');
+      }
+
+      return { months: month, totalInterest, totalPaid, schedule, warnings, payoffOrder, impossible };
+    }
+
+    function getKPIs() {
+      const totalOriginal = state.debts.reduce((s, d) => s + Number(d.original), 0);
+      const totalBalance = state.debts.reduce((s, d) => s + Number(d.balance), 0);
+      const totalPaid = Math.max(0, totalOriginal - totalBalance);
+      const totalMin = state.debts.reduce((s, d) => s + Number(d.minPayment), 0);
+      const weightedApr = totalBalance > 0
+        ? state.debts.reduce((s, d) => s + (Number(d.balance) * Number(d.apr)), 0) / totalBalance
+        : 0;
+      const totalIncome = Object.values(state.budget.income).reduce((s, v) => s + Number(v), 0);
+      const totalExpenses = Object.values(state.budget.expenses).reduce((s, v) => s + Number(v), 0);
+      const availableCashFlow = totalIncome - totalExpenses;
+      const sim = simulatePayoff(state.debts, state.settings.monthlyExtra, state.settings.preferredStrategy);
+      const pctPaid = totalOriginal > 0 ? (totalPaid / totalOriginal) * 100 : 100;
+      const dti = totalIncome > 0 ? ((totalMin + state.settings.monthlyExtra) / totalIncome) * 100 : 0;
+
+      return { totalOriginal, totalBalance, totalPaid, totalMin, weightedApr, totalIncome, totalExpenses, availableCashFlow, sim, pctPaid, dti };
+    }
+
+    // =========================================================================
+    // NAVIGATION & THEME
+    // =========================================================================
+    function renderSidebar() {
+      const nav = document.getElementById('sidebar-nav');
+      nav.innerHTML = NAV_ITEMS.map(item => {
+        const active = state.activeView === item.id;
+        return `
+          <button onclick="navigate('${item.id}')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition ${
+            active ? 'bg-fgreen text-white shadow-sm' : 'text-slate-300 hover:bg-white/10 hover:text-white'
+          }">
+            <i data-lucide="${item.icon}" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">${item.label}</span>
+          </button>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function navigate(viewId) {
+      state.activeView = viewId;
+      saveState();
+      const item = NAV_ITEMS.find(n => n.id === viewId) || NAV_ITEMS[0];
+      document.getElementById('page-title').textContent = item.label;
+      document.getElementById('page-subtitle').textContent = item.sub;
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('mobile-backdrop').classList.add('hidden');
+      renderSidebar();
+      renderView();
+    }
+
+    function toggleMobileSidebar() {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('mobile-backdrop').classList.toggle('hidden');
+    }
+
+    function toggleSidebarCollapse() {
+      const sb = document.getElementById('sidebar');
+      state.sidebarCollapsed = !state.sidebarCollapsed;
+      if (state.sidebarCollapsed) {
+        sb.classList.remove('w-64'); sb.classList.add('w-20');
+        document.querySelectorAll('.sidebar-label').forEach(el => el.classList.add('hidden'));
+      } else {
+        sb.classList.remove('w-20'); sb.classList.add('w-64');
+        document.querySelectorAll('.sidebar-label').forEach(el => el.classList.remove('hidden'));
+      }
+    }
+
+    function applyTheme() {
+      const html = document.documentElement;
+      const icon = document.getElementById('theme-icon');
+      if (state.settings.theme === 'dark') {
+        html.classList.add('dark');
+        if (icon) icon.setAttribute('data-lucide', 'sun');
+      } else {
+        html.classList.remove('dark');
+        if (icon) icon.setAttribute('data-lucide', 'moon');
+      }
+      lucide.createIcons();
+    }
+
+    function toggleTheme() {
+      state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyTheme();
+      renderView();
+    }
+
+    // =========================================================================
+    // VIEW RENDERER
+    // =========================================================================
+    function renderView() {
+      destroyCharts();
+      const container = document.getElementById('view-container');
+      switch (state.activeView) {
+        case 'dashboard': renderDashboard(container); break;
+        case 'debts': renderDebts(container); break;
+        case 'strategy': renderStrategy(container); break;
+        case 'calendar': renderCalendar(container); break;
+        case 'assistant': renderAssistant(container); break;
+        case 'budget': renderBudget(container); break;
+        case 'simulator': renderSimulator(container); break;
+        case 'progress': renderProgress(container); break;
+        case 'reports': renderReports(container); break;
+        case 'settings': renderSettings(container); break;
+        default: renderDashboard(container);
+      }
+      lucide.createIcons();
+    }
+
+    // ---------- 1. DASHBOARD ----------
+    function renderDashboard(el) {
+      const k = getKPIs();
+      const healthScore = Math.min(100, Math.round((k.pctPaid * 0.45) + (Math.max(0, 100 - k.dti * 1.5) * 0.55)));
+      const healthLabel = healthScore >= 75 ? 'Strong' : healthScore >= 50 ? 'Moderate' : 'Needs Attention';
+      const healthColor = healthScore >= 75 ? 'text-fgreen' : healthScore >= 50 ? 'text-warn' : 'text-danger';
+
+      const warningsHtml = k.sim.warnings.length ? `
+        <div class="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-2xl p-4 flex gap-3 items-start">
+          <i data-lucide="alert-triangle" class="w-5 h-5 text-warn shrink-0 mt-0.5"></i>
+          <div class="text-xs text-amber-900 dark:text-amber-200 space-y-1">
+            <div class="font-bold">Financial Notices</div>
+            ${k.sim.warnings.map(w => `<div>• ${w}</div>`).join('')}
+          </div>
+        </div>` : '';
+
+      el.innerHTML = `
+        ${warningsHtml}
+        <!-- KPI Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${kpiCard('Total Debt Balance', fmtMoney(k.totalOriginal), 'Original principal', 'landmark', 'bg-slate-100 dark:bg-slate-800 text-navy dark:text-slate-200')}
+          ${kpiCard('Total Amount Paid', fmtMoney(k.totalPaid), `${k.pctPaid.toFixed(1)}% eliminated`, 'check-circle', 'bg-softgreen dark:bg-emerald-900/30 text-fgreen')}
+          ${kpiCard('Remaining Debt', fmtMoney(k.totalBalance), `${state.debts.length} active accounts`, 'trending-down', 'bg-blue-50 dark:bg-blue-900/30 text-deepblue dark:text-blue-300')}
+          ${kpiCard('Monthly Debt Payment', fmtMoney(k.totalMin + state.settings.monthlyExtra), `Min ${fmtMoney(k.totalMin)} + Extra ${fmtMoney(state.settings.monthlyExtra)}`, 'calendar-clock', 'bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300')}
+          ${kpiCard('Average Interest Rate', `${k.weightedApr.toFixed(2)}%`, 'Weighted APR', 'percent', 'bg-amber-50 dark:bg-amber-900/30 text-warn')}
+          ${kpiCard('Estimated Debt-Free', k.sim.impossible ? '30+ yrs' : fmtDateAddMonths(k.sim.months), `${k.sim.months} months (${state.settings.preferredStrategy})`, 'sparkles', 'bg-softgreen dark:bg-emerald-900/30 text-fgreen')}
+        </div>
+
+        <!-- Charts Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Donut Chart -->
+          <div class="card p-6 flex flex-col">
+            <h3 class="font-heading font-bold text-base text-navy dark:text-white mb-1">Debt vs. Paid</h3>
+            <p class="text-xs text-subtext mb-4">Overall repayment progress</p>
+            <div class="relative flex-1 min-h-[220px] flex items-center justify-center">
+              <canvas id="dash-donut"></canvas>
+            </div>
+          </div>
+
+          <!-- Debt Breakdown -->
+          <div class="card p-6 lg:col-span-2">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="font-heading font-bold text-base text-navy dark:text-white">Debt Breakdown by Category</h3>
+                <p class="text-xs text-subtext">Outstanding balance distribution</p>
+              </div>
+              <button onclick="navigate('debts')" class="text-xs font-semibold text-fgreen hover:underline">Manage all →</button>
+            </div>
+            <div class="relative h-[230px]">
+              <canvas id="dash-bar"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Summary Row -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="card p-6 space-y-3">
+            <h3 class="font-heading font-bold text-sm text-navy dark:text-white">Monthly Payment Summary</h3>
+            <div class="space-y-2 text-sm">
+              <div class="flex justify-between"><span class="text-subtext">Minimum Payments</span><span class="font-semibold tabular-nums">${fmtMoney(k.totalMin)}</span></div>
+              <div class="flex justify-between"><span class="text-subtext">Extra Acceleration</span><span class="font-semibold text-fgreen tabular-nums">+${fmtMoney(state.settings.monthlyExtra)}</span></div>
+              <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex justify-between font-bold">
+                <span>Total Planned</span><span class="tabular-nums text-navy dark:text-white">${fmtMoney(k.totalMin + state.settings.monthlyExtra)}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card p-6 flex flex-col justify-between">
+            <div>
+              <h3 class="font-heading font-bold text-sm text-navy dark:text-white">Debt-Free Countdown</h3>
+              <p class="text-xs text-subtext mt-0.5">Using ${state.settings.preferredStrategy.toUpperCase()} strategy</p>
+            </div>
+            <div class="my-3 flex items-baseline gap-2">
+              <span class="font-heading font-extrabold text-4xl text-navy dark:text-white tabular-nums">${k.sim.impossible ? '—' : k.sim.months}</span>
+              <span class="text-sm font-medium text-subtext">months remaining</span>
+            </div>
+            <div class="text-xs text-fgreen font-semibold">Est. interest remaining: ${fmtMoney(k.sim.totalInterest)}</div>
+          </div>
+
+          <div class="card p-6 flex flex-col justify-between">
+            <div class="flex justify-between items-start">
+              <div>
+                <h3 class="font-heading font-bold text-sm text-navy dark:text-white">Financial Health</h3>
+                <p class="text-xs text-subtext mt-0.5">Based on payoff & DTI (${k.dti.toFixed(0)}%)</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 ${healthColor}">${healthLabel}</span>
+            </div>
+            <div class="mt-4">
+              <div class="flex justify-between text-xs font-semibold mb-1.5"><span>Score</span><span class="tabular-nums">${healthScore}/100</span></div>
+              <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-fgreen rounded-full transition-all duration-500" style="width:${healthScore}%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Donut Chart
+      const isDark = state.settings.theme === 'dark';
+      chartInstances.donut = new Chart(document.getElementById('dash-donut'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Remaining Debt', 'Amount Paid'],
+          datasets: [{ data: [k.totalBalance, k.totalPaid], backgroundColor: ['#142B4A', '#239B73'], borderWidth: 0, hoverOffset: 6 }]
+        },
+        options: {
+          cutout: '70%',
+          plugins: { legend: { position: 'bottom', labels: { color: isDark ? '#cbd5e1' : '#263445', usePointStyle: true, padding: 16 } } }
+        }
+      });
+
+      // Category Bar Chart
+      const catTotals = {};
+      state.debts.forEach(d => { catTotals[d.category] = (catTotals[d.category] || 0) + Number(d.balance); });
+      chartInstances.bar = new Chart(document.getElementById('dash-bar'), {
+        type: 'bar',
+        data: {
+          labels: Object.keys(catTotals),
+          datasets: [{ label: 'Outstanding Balance', data: Object.values(catTotals), backgroundColor: '#1E4E79', borderRadius: 8, barThickness: 28 }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { grid: { color: isDark ? '#1e293b' : '#f1f5f9' }, ticks: { color: isDark ? '#94a3b8' : '#64748b' } },
+            x: { grid: { display: false }, ticks: { color: isDark ? '#94a3b8' : '#64748b' } }
+          }
+        }
+      });
+    }
+
+    function kpiCard(title, value, sub, icon, iconClass) {
+      return `
+        <div class="card p-5 flex items-start justify-between gap-4">
+          <div class="min-w-0">
+            <div class="text-xs font-semibold text-subtext uppercase tracking-wider">${title}</div>
+            <div class="font-heading font-bold text-2xl text-navy dark:text-white mt-1.5 tabular-nums truncate">${value}</div>
+            <div class="text-xs text-subtext mt-1 truncate">${sub}</div>
+          </div>
+          <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ${iconClass}">
+            <i data-lucide="${icon}" class="w-5 h-5"></i>
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------- 2. MY DEBTS ----------
+    let debtSearch = '', debtFilter = 'All', debtSort = 'balance_desc';
+    function renderDebts(el) {
+      let list = [...state.debts];
+      if (debtSearch) list = list.filter(d => (d.name + ' ' + d.lender).toLowerCase().includes(debtSearch.toLowerCase()));
+      if (debtFilter !== 'All') list = list.filter(d => d.category === debtFilter);
+      list.sort((a, b) => {
+        if (debtSort === 'balance_desc') return b.balance - a.balance;
+        if (debtSort === 'balance_asc') return a.balance - b.balance;
+        if (debtSort === 'apr_desc') return b.apr - a.apr;
+        if (debtSort === 'min_desc') return b.minPayment - a.minPayment;
+        return 0;
+      });
+      const k = getKPIs();
+      const categories = ['All', ...new Set(state.debts.map(d => d.category))];
+
+      el.innerHTML = `
+        <div class="card p-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+          <div class="flex flex-col sm:flex-row gap-2 flex-1">
+            <div class="relative flex-1 max-w-xs">
+              <i data-lucide="search" class="w-4 h-4 absolute left-3 top-2.5 text-subtext"></i>
+              <input type="text" value="${debtSearch}" oninput="debtSearch=this.value; renderDebts(document.getElementById('view-container')); lucide.createIcons();" placeholder="Search debts or lenders..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-bglight dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-fgreen" />
+            </div>
+            <select onchange="debtFilter=this.value; renderDebts(document.getElementById('view-container')); lucide.createIcons();" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-bglight dark:bg-slate-800 text-sm">
+              ${categories.map(c => `<option ${c === debtFilter ? 'selected' : ''}>${c}</option>`).join('')}
+            </select>
+            <select onchange="debtSort=this.value; renderDebts(document.getElementById('view-container')); lucide.createIcons();" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-bglight dark:bg-slate-800 text-sm">
+              <option value="balance_desc" ${debtSort === 'balance_desc' ? 'selected' : ''}>Balance: High to Low</option>
+              <option value="balance_asc" ${debtSort === 'balance_asc' ? 'selected' : ''}>Balance: Low to High</option>
+              <option value="apr_desc" ${debtSort === 'apr_desc' ? 'selected' : ''}>APR: High to Low</option>
+              <option value="min_desc" ${debtSort === 'min_desc' ? 'selected' : ''}>Min Payment: High to Low</option>
+            </select>
+          </div>
+          <button onclick="openDebtModal()" class="px-4 py-2 rounded-xl bg-fgreen hover:bg-emerald-700 text-white text-sm font-semibold inline-flex items-center justify-center gap-2">
+            <i data-lucide="plus" class="w-4 h-4"></i> Add New Debt
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="card p-4"><div class="text-xs text-subtext uppercase font-semibold">Total Balance</div><div class="font-heading font-bold text-xl mt-1 tabular-nums">${fmtMoney(k.totalBalance)}</div></div>
+          <div class="card p-4"><div class="text-xs text-subtext uppercase font-semibold">Total Min Payment</div><div class="font-heading font-bold text-xl mt-1 tabular-nums">${fmtMoney(k.totalMin)}/mo</div></div>
+          <div class="card p-4"><div class="text-xs text-subtext uppercase font-semibold">Weighted Avg APR</div><div class="font-heading font-bold text-xl mt-1 tabular-nums">${k.weightedApr.toFixed(2)}%</div></div>
+        </div>
+
+        <div class="card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-50 dark:bg-slate-800/70 text-xs uppercase text-subtext font-semibold">
+                <tr>
+                  <th class="px-5 py-3.5">Debt / Lender</th>
+                  <th class="px-5 py-3.5">Category</th>
+                  <th class="px-5 py-3.5 text-right">Balance</th>
+                  <th class="px-5 py-3.5 text-right">APR</th>
+                  <th class="px-5 py-3.5 text-right">Min Payment</th>
+                  <th class="px-5 py-3.5 text-center">Due Day</th>
+                  <th class="px-5 py-3.5 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                ${list.length ? list.map(d => `
+                  <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition">
+                    <td class="px-5 py-4">
+                      <div class="font-semibold text-navy dark:text-white flex items-center gap-2">
+                        ${d.name}
+                        ${d.promo ? '<span class="px-1.5 py-0.5 text-[10px] rounded bg-amber-100 text-amber-800 font-bold">0% Promo</span>' : ''}
+                      </div>
+                      <div class="text-xs text-subtext">${d.lender || '—'}</div>
+                    </td>
+                    <td class="px-5 py-4"><span class="px-2.5 py-1 rounded-full text-xs bg-slate-100 dark:bg-slate-800 font-medium">${d.category}</span></td>
+                    <td class="px-5 py-4 text-right font-semibold tabular-nums">${fmtMoney(d.balance)}</td>
+                    <td class="px-5 py-4 text-right tabular-nums font-medium ${d.apr >= 18 ? 'text-danger' : ''}">${Number(d.apr).toFixed(2)}%</td>
+                    <td class="px-5 py-4 text-right tabular-nums">${fmtMoney(d.minPayment)}</td>
+                    <td class="px-5 py-4 text-center tabular-nums">Day ${d.dueDay}</td>
+                    <td class="px-5 py-4 text-right whitespace-nowrap">
+                      <button onclick="openDebtModal('${d.id}')" class="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-deepblue dark:text-blue-300" title="Edit"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                      <button onclick="confirmDeleteDebt('${d.id}')" class="p-1.5 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/30 text-danger ml-1" title="Delete"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                    </td>
+                  </tr>
+                `).join('') : `<tr><td colspan="7" class="px-5 py-10 text-center text-subtext">No debts found. Click "Add New Debt" to begin.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------- 3. STRATEGY COMPARISON ----------
+    function renderStrategy(el) {
+      const extra = state.settings.monthlyExtra;
+      const snow = simulatePayoff(state.debts, extra, 'snowball');
+      const aval = simulatePayoff(state.debts, extra, 'avalanche');
+      const saved = Math.max(0, snow.totalInterest - aval.totalInterest);
+      const best = aval.totalInterest <= snow.totalInterest ? 'avalanche' : 'snowball';
+
+      el.innerHTML = `
+        <div class="card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h3 class="font-heading font-bold text-base text-navy dark:text-white">Extra Monthly Payment Allocation</h3>
+            <p class="text-xs text-subtext">Applied on top of your minimum payments according to the chosen strategy</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <input type="number" min="0" step="25" value="${extra}" onchange="state.settings.monthlyExtra=Math.max(0, Number(this.value)); saveState(); renderView();" class="w-32 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-bglight dark:bg-slate-800 text-sm font-bold tabular-nums" />
+            <span class="text-xs text-subtext">/ month</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Snowball Card -->
+          <div class="card p-6 border-2 ${state.settings.preferredStrategy === 'snowball' ? 'border-fgreen' : 'border-transparent'} space-y-4">
+            <div class="flex items-start justify-between">
+              <div>
+                <h3 class="font-heading font-bold text-lg text-navy dark:text-white">Debt Snowball</h3>
+                <p class="text-xs text-subtext">Smallest balance first — quick psychological wins</p>
+              </div>
+              <button onclick="state.settings.preferredStrategy='snowball'; saveState(); renderView(); showToast('Switched to Snowball');" class="px-3 py-1.5 rounded-xl text-xs font-bold ${state.settings.preferredStrategy === 'snowball' ? 'bg-fgreen text-white' : 'bg-slate-100 dark:bg-slate-800 text-navy dark:text-white'}">
+                ${state.settings.preferredStrategy === 'snowball' ? 'Active' : 'Select'}
+              </button>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-sm">
+              <div class="p-3 rounded-xl bg-bglight dark:bg-slate-800"><div class="text-xs text-subtext">Debt-Free Date</div><div class="font-bold mt-0.5">${fmtDateAddMonths(snow.months)}</div></div>
+              <div class="p-3 rounded-xl bg-bglight dark:bg-slate-800"><div class="text-xs text-subtext">Months</div><div class="font-bold mt-0.5 tabular-nums">${snow.months} mo</div></div>
+              <div class="p-3 rounded-xl bg-bglight dark:bg-slate-800"><div class="text-xs text-subtext">Total Interest</div><div class="font-bold mt-0.5 tabular-nums text-danger">${fmtMoney(snow.totalInterest)}</div></div>
+              <div class="p-3 rounded-xl bg-bglight dark:bg-slate-800"><div class="text-xs text-subtext">Total Paid</div><div class="font-bold mt-0.5 tabular-nums">${fmtMoney(snow.totalPaid)}</div></div>
+            </div>
+            <div class="text-xs space-y-1">
+              <div class="font-semibold text-subtext uppercase">Payoff Order</div>
+              ${snow.payoffOrder.map((p, i) => `<div class="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800"><span>${i + 1}. ${p.name}</span><span class="font-medium tabular-nums">Month ${p.month}</span></div>`).join('')}
+            </div>
+          </div>
+
+          <!-- Avalanche Card -->
+          <div class="card p-6 border-2 ${state.settings.preferredStrategy === 'avalanche' ? 'border-fgreen' : 'border-transparent'} space-y-4">
+            <div class="flex items-start justify-between">
+              <div>
+                <div class="flex items-center gap-2">
+                  <h3 class="font-heading font-bold text-lg text-navy dark:text-white">Debt Avalanche</h3>
+                  ${best === 'avalanche' ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-softgreen text-fgreen">Lowest Cost</span>' : ''}
+                </div>
+                <p class="text-xs text-subtext">Highest APR first — maximizes interest savings</p>
+              </div>
+              <button onclick="state.settings.preferredStrategy='avalanche'; saveState(); renderView(); showToast('Switched to Avalanche');" class="px-3 py-1.5 rounded-xl text-xs font-bold ${state.settings.preferredStrategy === 'avalanche' ? 'bg-fgreen text-white' : 'bg-slate-100 dark:bg-slate-800 text-navy dark:text-white'}">
+                ${state.settings.preferredStrategy === 'avalanche' ? 'Active' : 'Select'}
+              </button>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-sm">
+              <div class="p-3 rounded-xl bg-bglight dark:bg-slate-800"><div class="text-xs text-subtext">Debt-Free Date</div><div class="font-bold mt-0.5">${fmtDateAddMonths(aval.months)}</div></div>
+              <div class="p-3 rounded-xl bg-bglight dark:bg-slate-800"><div class="text-xs text-subtext">Months</div><div class="font-bold mt-0.5 tabular-nums">${aval.months} mo</div></div>
+              <div class="p-3 rounded-xl bg-bglight dark:bg-slate-800"><div class="text-xs text-subtext">Total Interest</div><div class="font-bold mt-0.5 tabular-nums text-fgreen">${fmtMoney(aval.totalInterest)}</div></div>
+              <div class="p-3 rounded-xl bg-bglight dark:bg-slate-800"><div class="text-xs text-subtext">Total Paid</div><div class="font-bold mt-0.5 tabular-nums">${fmtMoney(aval.totalPaid)}</div></div>
+            </div>
+            <div class="text-xs space-y-1">
+              <div class="font-semibold text-subtext uppercase">Payoff Order</div>
+              ${aval.payoffOrder.map((p, i) => `<div class="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800"><span>${i + 1}. ${p.name}</span><span class="font-medium tabular-nums">Month ${p.month}</span></div>`).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="card p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-2">
+            <div>
+              <h3 class="font-heading font-bold text-base text-navy dark:text-white">Balance Projection Comparison</h3>
+              <p class="text-xs text-subtext">Avalanche saves an estimated <strong class="text-fgreen">${fmtMoney(saved)}</strong> in interest compared to Snowball.</p>
+            </div>
+          </div>
+          <div class="h-[260px]"><canvas id="strategy-chart"></canvas></div>
+        </div>
+      `;
+
+      const maxLen = Math.max(snow.schedule.length, aval.schedule.length);
+      const labels = Array.from({ length: maxLen }, (_, i) => `M${i + 1}`);
+      chartInstances.strat = new Chart(document.getElementById('strategy-chart'), {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            { label: 'Snowball Balance', data: snow.schedule.map(s => s.remaining), borderColor: '#1E4E79', tension: 0.3, borderWidth: 2, pointRadius: 0 },
+            { label: 'Avalanche Balance', data: aval.schedule.map(s => s.remaining), borderColor: '#239B73', tension: 0.3, borderWidth: 2.5, pointRadius: 0 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
+      });
+    }
+
+    // ---------- 4. PAYMENT CALENDAR ----------
+    function renderCalendar(el) {
+      const now = new Date();
+      const ym = now.toISOString().slice(0, 7);
+      const today = now.getDate();
+      const sorted = [...state.debts].sort((a, b) => a.dueDay - b.dueDay);
+
+      el.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+          <div class="card p-4 border-l-4 border-fgreen"><div class="text-xs text-subtext font-semibold">Paid This Month</div><div class="font-heading font-bold text-xl mt-1">${sorted.filter(d => state.paidThisMonth[`${ym}_${d.id}`]).length} bills</div></div>
+          <div class="card p-4 border-l-4 border-warn"><div class="text-xs text-subtext font-semibold">Upcoming</div><div class="font-heading font-bold text-xl mt-1">${sorted.filter(d => !state.paidThisMonth[`${ym}_${d.id}`] && d.dueDay >= today).length} bills</div></div>
+          <div class="card p-4 border-l-4 border-danger"><div class="text-xs text-subtext font-semibold">Overdue</div><div class="font-heading font-bold text-xl mt-1">${sorted.filter(d => !state.paidThisMonth[`${ym}_${d.id}`] && d.dueDay < today).length} bills</div></div>
+          <div class="card p-4 border-l-4 border-deepblue"><div class="text-xs text-subtext font-semibold">Month Total (Min)</div><div class="font-heading font-bold text-xl mt-1 tabular-nums">${fmtMoney(sorted.reduce((s, d) => s + d.minPayment, 0))}</div></div>
+        </div>
+
+        <div class="card divide-y divide-slate-100 dark:divide-slate-800">
+          ${sorted.map(d => {
+            const key = `${ym}_${d.id}`;
+            const paid = !!state.paidThisMonth[key];
+            const overdue = !paid && d.dueDay < today;
+            const statusClass = paid ? 'bg-softgreen text-fgreen' : overdue ? 'bg-red-100 text-danger' : 'bg-amber-100 text-amber-800';
+            const statusLabel = paid ? 'Paid' : overdue ? 'Overdue' : 'Upcoming';
+            return `
+              <div class="p-4 sm:px-6 flex items-center justify-between gap-4 hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition">
+                <div class="flex items-center gap-4 min-w-0">
+                  <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 flex flex-col items-center justify-center shrink-0">
+                    <span class="text-[10px] font-bold text-subtext uppercase">Day</span>
+                    <span class="font-heading font-bold text-lg leading-none text-navy dark:text-white tabular-nums">${d.dueDay}</span>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="font-semibold text-navy dark:text-white truncate">${d.name}</div>
+                    <div class="text-xs text-subtext truncate">${d.lender || d.category}</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span class="hidden sm:inline px-2.5 py-1 rounded-full text-xs font-bold ${statusClass}">${statusLabel}</span>
+                  <div class="font-bold tabular-nums text-sm">${fmtMoney(d.minPayment)}</div>
+                  <button onclick="togglePaid('${key}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${paid ? 'border-slate-200 dark:border-slate-700 text-subtext' : 'bg-fgreen text-white border-fgreen hover:bg-emerald-700'}">
+                    ${paid ? 'Undo' : 'Mark Paid'}
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function togglePaid(key) {
+      if (state.paidThisMonth[key]) delete state.paidThisMonth[key];
+      else state.paidThisMonth[key] = true;
+      saveState();
+      renderCalendar(document.getElementById('view-container'));
+      lucide.createIcons();
+      showToast('Payment status updated');
+    }
+
+    // ---------- 5. AI FINANCIAL ASSISTANT (RULE-BASED) ----------
+    function renderAssistant(el) {
+      const quickQs = [
+        'How can I pay off my debts faster?',
+        'Which debt should I prioritize?',
+        'What happens if I pay $100 more?',
+        'When will I become debt-free?',
+        'Which method is better for me?'
+      ];
+      el.innerHTML = `
+        <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-2xl p-3.5 text-xs text-blue-900 dark:text-blue-200 flex gap-2.5">
+          <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5"></i>
+          <span>Transparent rule-based planning engine: all figures are computed directly from your live debts and budget. No external AI API is called.</span>
+        </div>
+
+        <div class="card flex flex-col h-[520px]">
+          <div id="chat-messages" class="flex-1 overflow-y-auto p-5 space-y-4">
+            ${state.chatHistory.map(m => `
+              <div class="flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}">
+                <div class="max-w-[85%] sm:max-w-[75%] px-4 py-3 rounded-2xl text-sm leading-relaxed ${
+                  m.role === 'user' ? 'bg-navy text-white rounded-br-none' : 'bg-bglight dark:bg-slate-800 text-maintext dark:text-slate-100 rounded-bl-none'
+                }">${m.text}</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="p-3 border-t border-slate-100 dark:border-slate-800 space-y-3">
+            <div class="flex flex-wrap gap-1.5">
+              ${quickQs.map(q => `<button onclick="askAssistant('${q.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-softgreen hover:text-fgreen text-xs font-medium transition">${q}</button>`).join('')}
+            </div>
+            <form onsubmit="event.preventDefault(); const inp=document.getElementById('chat-input'); if(inp.value.trim()){askAssistant(inp.value.trim()); inp.value='';}" class="flex gap-2">
+              <input id="chat-input" type="text" placeholder="Ask about your debts, APR, or payoff timeline..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-bglight dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-fgreen" />
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-fgreen hover:bg-emerald-700 text-white text-sm font-semibold">Send</button>
+            </form>
+          </div>
+        </div>
+      `;
+      const cm = document.getElementById('chat-messages');
+      if (cm) cm.scrollTop = cm.scrollHeight;
+    }
+
+    function askAssistant(q) {
+      state.chatHistory.push({ role: 'user', text: q });
+      const k = getKPIs();
+      const lower = q.toLowerCase();
+      let reply = '';
+
+      if (!state.debts.length) {
+        reply = 'You have no active debts logged yet. Add a debt first so I can calculate a personalized plan.';
+      } else if (lower.includes('prioritize') || lower.includes('which debt')) {
+        const highApr = [...state.debts].sort((a, b) => b.apr - a.apr)[0];
+        const smallest = [...state.debts].sort((a, b) => a.balance - b.balance)[0];
+        reply = `Using <strong>Avalanche</strong> (lowest total interest), prioritize <strong>${highApr.name}</strong> at <strong>${highApr.apr}% APR</strong> (${fmtMoney(highApr.balance)}).<br><br>Using <strong>Snowball</strong> (fastest first win), prioritize <strong>${smallest.name}</strong> with the smallest balance of <strong>${fmtMoney(smallest.balance)}</strong>.`;
+      } else if (lower.includes('100') || lower.includes('faster') || lower.includes('extra')) {
+        const base = simulatePayoff(state.debts, state.settings.monthlyExtra, state.settings.preferredStrategy);
+        const plus = simulatePayoff(state.debts, state.settings.monthlyExtra + 100, state.settings.preferredStrategy);
+        reply = `Adding <strong>${fmtMoney(100)}/mo</strong> extra reduces your payoff timeline from <strong>${base.months} months</strong> to <strong>${plus.months} months</strong> (${base.months - plus.months} months faster) and saves <strong>${fmtMoney(Math.max(0, base.totalInterest - plus.totalInterest))}</strong> in interest.`;
+      } else if (lower.includes('when') || lower.includes('debt-free')) {
+        reply = `With your current extra payment of <strong>${fmtMoney(state.settings.monthlyExtra)}/mo</strong> on the <strong>${state.settings.preferredStrategy}</strong> strategy, your estimated debt-free date is <strong>${fmtDateAddMonths(k.sim.months)}</strong> (${k.sim.months} months), with <strong>${fmtMoney(k.sim.totalInterest)}</strong> in remaining interest.`;
+      } else if (lower.includes('method') || lower.includes('better')) {
+        const s = simulatePayoff(state.debts, state.settings.monthlyExtra, 'snowball');
+        const a = simulatePayoff(state.debts, state.settings.monthlyExtra, 'avalanche');
+        const diff = Math.max(0, s.totalInterest - a.totalInterest);
+        reply = `<strong>Debt Avalanche</strong> saves you <strong>${fmtMoney(diff)}</strong> in total interest compared to Snowball. If motivation from closing accounts quickly helps you stay consistent, Snowball is still a strong option.`;
+      } else {
+        reply = `Right now your remaining debt is <strong>${fmtMoney(k.totalBalance)}</strong> across ${state.debts.length} accounts (weighted APR: <strong>${k.weightedApr.toFixed(2)}%</strong>). Your monthly cash flow after budget expenses is <strong>${fmtMoney(k.availableCashFlow)}</strong>. Try asking about increasing payments by $100 or which debt to prioritize.`;
+      }
+
+      state.chatHistory.push({ role: 'assistant', text: reply });
+      saveState();
+      renderAssistant(document.getElementById('view-container'));
+      lucide.createIcons();
+    }
+
+    // ---------- 6. BUDGET PLANNER ----------
+    function renderBudget(el) {
+      const k = getKPIs();
+      const safeExtra = Math.max(0, k.availableCashFlow - k.totalMin);
+      el.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="card p-5"><div class="text-xs text-subtext uppercase font-semibold">Total Income</div><div class="font-heading font-bold text-2xl text-fgreen mt-1 tabular-nums">${fmtMoney(k.totalIncome)}</div></div>
+          <div class="card p-5"><div class="text-xs text-subtext uppercase font-semibold">Total Expenses</div><div class="font-heading font-bold text-2xl text-navy dark:text-white mt-1 tabular-nums">${fmtMoney(k.totalExpenses)}</div></div>
+          <div class="card p-5"><div class="text-xs text-subtext uppercase font-semibold">Available Cash Flow</div><div class="font-heading font-bold text-2xl ${k.availableCashFlow >= k.totalMin ? 'text-fgreen' : 'text-danger'} mt-1 tabular-nums">${fmtMoney(k.availableCashFlow)}</div></div>
+        </div>
+
+        <div class="card p-5 bg-softgreen/70 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="text-sm text-emerald-950 dark:text-emerald-100">
+            <strong>Recommended Extra Debt Allocation:</strong> After covering essential expenses and minimum debt payments (${fmtMoney(k.totalMin)}), you safely have <strong>${fmtMoney(safeExtra)}/mo</strong> available for extra acceleration.
+          </div>
+          <button onclick="state.settings.monthlyExtra=${Math.floor(safeExtra * 0.7)}; saveState(); showToast('Applied 70% of safe surplus to extra payment');" class="px-4 py-2 rounded-xl bg-fgreen text-white text-xs font-bold shrink-0 hover:bg-emerald-700">Apply 70% (${fmtMoney(safeExtra * 0.7)})</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="card p-6 space-y-3">
+            <h3 class="font-heading font-bold text-base text-navy dark:text-white">Monthly Income</h3>
+            ${Object.entries(state.budget.income).map(([key, val]) => `
+              <div class="flex items-center justify-between gap-3">
+                <label class="text-sm capitalize text-maintext dark:text-slate-300">${key} Income</label>
+                <input type="number" min="0" value="${val}" onchange="state.budget.income['${key}']=Math.max(0, Number(this.value)); saveState(); renderBudget(document.getElementById('view-container')); lucide.createIcons();" class="w-32 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-bglight dark:bg-slate-800 text-sm text-right tabular-nums" />
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="card p-6 space-y-3">
+            <h3 class="font-heading font-bold text-base text-navy dark:text-white">Monthly Expenses</h3>
+            ${Object.entries(state.budget.expenses).map(([key, val]) => `
+              <div class="flex items-center justify-between gap-3">
+                <label class="text-sm capitalize text-maintext dark:text-slate-300">${key}</label>
+                <input type="number" min="0" value="${val}" onchange="state.budget.expenses['${key}']=Math.max(0, Number(this.value)); saveState(); renderBudget(document.getElementById('view-container')); lucide.createIcons();" class="w-32 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-bglight dark:bg-slate-800 text-sm text-right tabular-nums" />
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------- 7. DEBT-FREE SIMULATOR ----------
+    let simExtra = state.settings.monthlyExtra;
+    function renderSimulator(el) {
+      const base = simulatePayoff(state.debts, 0, state.settings.preferredStrategy);
+      const curr = simulatePayoff(state.debts, simExtra, state.settings.preferredStrategy);
+      const scenarios = [
+        { label: 'A: Minimum Only', val: 0 },
+        { label: `B: +${fmtMoney(50)}/mo`, val: 50 },
+        { label: `C: +${fmtMoney(100)}/mo`, val: 100 },
+        { label: `D: +${fmtMoney(250)}/mo`, val: 250 },
+        { label: `E: Custom (${fmtMoney(simExtra)})`, val: simExtra }
+      ];
+
+      el.innerHTML = `
+        <div class="card p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="font-heading font-bold text-base text-navy dark:text-white">Interactive Extra Payment Slider</h3>
+              <p class="text-xs text-subtext">Experiment with additional monthly payments to see instant savings</p>
+            </div>
+            <div class="font-heading font-extrabold text-2xl text-fgreen tabular-nums">+${fmtMoney(simExtra)}<span class="text-xs font-medium text-subtext">/mo</span></div>
+          </div>
+          <input type="range" min="0" max="2000" step="25" value="${simExtra}" oninput="simExtra=Number(this.value); renderSimulator(document.getElementById('view-container')); lucide.createIcons();" class="w-full accent-fgreen cursor-pointer" />
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 pt-2">
+            <div class="p-3 rounded-xl bg-bglight dark:bg-slate-800"><div class="text-xs text-subtext">Payoff Duration</div><div class="font-bold text-lg tabular-nums">${curr.months} months</div></div>
+            <div class="p-3 rounded-xl bg-bglight dark:bg-slate-800"><div class="text-xs text-subtext">Debt-Free Date</div><div class="font-bold text-lg">${fmtDateAddMonths(curr.months)}</div></div>
+            <div class="p-3 rounded-xl bg-bglight dark:bg-slate-800"><div class="text-xs text-subtext">Est. Interest Paid</div><div class="font-bold text-lg tabular-nums">${fmtMoney(curr.totalInterest)}</div></div>
+            <div class="p-3 rounded-xl bg-softgreen dark:bg-emerald-900/30"><div class="text-xs text-fgreen font-semibold">Interest Saved</div><div class="font-bold text-lg text-fgreen tabular-nums">${fmtMoney(Math.max(0, base.totalInterest - curr.totalInterest))}</div></div>
+          </div>
+        </div>
+
+        <div class="card overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 font-heading font-bold text-sm">Scenario Comparison</div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-50 dark:bg-slate-800/70 text-xs uppercase text-subtext">
+                <tr><th class="px-5 py-3">Scenario</th><th class="px-5 py-3 text-right">Months</th><th class="px-5 py-3">Debt-Free Date</th><th class="px-5 py-3 text-right">Total Interest</th><th class="px-5 py-3 text-right">Savings vs Min</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                ${scenarios.map(sc => {
+                  const res = simulatePayoff(state.debts, sc.val, state.settings.preferredStrategy);
+                  return `<tr class="${sc.val === simExtra ? 'bg-softgreen/40 dark:bg-emerald-900/10 font-semibold' : ''}">
+                    <td class="px-5 py-3.5">${sc.label}</td>
+                    <td class="px-5 py-3.5 text-right tabular-nums">${res.months}</td>
+                    <td class="px-5 py-3.5">${fmtDateAddMonths(res.months)}</td>
+                    <td class="px-5 py-3.5 text-right tabular-nums">${fmtMoney(res.totalInterest)}</td>
+                    <td class="px-5 py-3.5 text-right text-fgreen font-semibold tabular-nums">${fmtMoney(Math.max(0, base.totalInterest - res.totalInterest))}</td>
+                  </tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------- 8. PROGRESS TRACKER ----------
+    function renderProgress(el) {
+      const k = getKPIs();
+      const milestones = [
+        { pct: 10, label: 'First Momentum' },
+        { pct: 25, label: 'Quarter Cleared' },
+        { pct: 50, label: 'Halfway Hero' },
+        { pct: 75, label: 'Home Stretch' },
+        { pct: 100, label: '100% Debt-Free!' }
+      ];
+      el.innerHTML = `
+        <div class="card p-6 space-y-4">
+          <div class="flex justify-between items-end">
+            <div>
+              <h3 class="font-heading font-bold text-lg text-navy dark:text-white">Overall Debt Reduction</h3>
+              <p class="text-xs text-subtext">You have paid off ${fmtMoney(k.totalPaid)} of ${fmtMoney(k.totalOriginal)}</p>
+            </div>
+            <div class="font-heading font-extrabold text-3xl text-fgreen tabular-nums">${k.pctPaid.toFixed(1)}%</div>
+          </div>
+          <div class="w-full h-4 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div class="h-full bg-fgreen rounded-full transition-all duration-700" style="width:${Math.min(100, k.pctPaid)}%"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          ${milestones.map(m => {
+            const done = k.pctPaid >= m.pct;
+            return `
+              <div class="card p-5 text-center space-y-2 border-2 ${done ? 'border-fgreen bg-softgreen/40 dark:bg-emerald-900/20' : 'border-transparent opacity-70'}">
+                <div class="w-12 h-12 mx-auto rounded-2xl flex items-center justify-center ${done ? 'bg-fgreen text-white' : 'bg-slate-100 dark:bg-slate-800 text-subtext'}">
+                  <i data-lucide="${done ? 'award' : 'lock'}" class="w-6 h-6"></i>
+                </div>
+                <div class="font-heading font-bold text-base tabular-nums">${m.pct}% Paid</div>
+                <div class="text-xs text-subtext">${m.label}</div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // ---------- 9. REPORTS & ANALYTICS ----------
+    function renderReports(el) {
+      const k = getKPIs();
+      el.innerHTML = `
+        <div class="card p-5 flex flex-wrap items-center justify-between gap-3 no-print">
+          <div>
+            <h3 class="font-heading font-bold text-base text-navy dark:text-white">Financial Summary & Exports</h3>
+            <p class="text-xs text-subtext">Download your current debt portfolio or print a clean report</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="exportCSV()" class="px-4 py-2 rounded-xl bg-navy hover:bg-deepblue text-white text-xs font-semibold inline-flex items-center gap-2"><i data-lucide="download" class="w-4 h-4"></i> Export CSV</button>
+            <button onclick="window.print()" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold inline-flex items-center gap-2"><i data-lucide="printer" class="w-4 h-4"></i> Print Report</button>
+          </div>
+        </div>
+
+        <div class="card p-6 space-y-4">
+          <h4 class="font-heading font-bold text-sm uppercase text-subtext">Executive Snapshot</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
+            <div><div class="text-xs text-subtext">Remaining Debt</div><div class="font-bold text-lg tabular-nums">${fmtMoney(k.totalBalance)}</div></div>
+            <div><div class="text-xs text-subtext">Total Paid</div><div class="font-bold text-lg text-fgreen tabular-nums">${fmtMoney(k.totalPaid)}</div></div>
+            <div><div class="text-xs text-subtext">Weighted APR</div><div class="font-bold text-lg tabular-nums">${k.weightedApr.toFixed(2)}%</div></div>
+            <div><div class="text-xs text-subtext">Est. Debt-Free</div><div class="font-bold text-lg">${fmtDateAddMonths(k.sim.months)}</div></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function exportCSV() {
+      const headers = ['Name', 'Category', 'Original Balance', 'Current Balance', 'APR', 'Min Payment', 'Due Day', 'Lender'];
+      const rows = state.debts.map(d => [d.name, d.category, d.original, d.balance, d.apr, d.minPayment, d.dueDay, d.lender || '']);
+      const csv = [headers, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'debt-free-journey-report.csv'; a.click();
+      URL.revokeObjectURL(url);
+      showToast('CSV report exported');
+    }
+
+    // ---------- 10. SETTINGS ----------
+    function renderSettings(el) {
+      el.innerHTML = `
+        <div class="card p-6 max-w-2xl space-y-5">
+          <div>
+            <label class="block text-xs font-semibold uppercase text-subtext mb-1.5">Display Currency</label>
+            <select onchange="state.settings.currency=this.value; saveState(); renderView(); showToast('Currency updated');" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-bglight dark:bg-slate-800 text-sm">
+              ${Object.keys(CURRENCIES).map(c => `<option value="${c}" ${state.settings.currency === c ? 'selected' : ''}>${c} (${CURRENCIES[c].symbol})</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase text-subtext mb-1.5">Preferred Payoff Strategy</label>
+            <select onchange="state.settings.preferredStrategy=this.value; saveState(); showToast('Strategy updated');" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-bglight dark:bg-slate-800 text-sm">
+              <option value="avalanche" ${state.settings.preferredStrategy === 'avalanche' ? 'selected' : ''}>Debt Avalanche (Highest APR First)</option>
+              <option value="snowball" ${state.settings.preferredStrategy === 'snowball' ? 'selected' : ''}>Debt Snowball (Smallest Balance First)</option>
+            </select>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
+            <div>
+              <div class="font-semibold text-sm">Theme Appearance</div>
+              <div class="text-xs text-subtext">Switch between Light and Dark mode</div>
+            </div>
+            <button onclick="toggleTheme()" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold">Toggle (${state.settings.theme})</button>
+          </div>
+          <div class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800">
+            <div>
+              <div class="font-semibold text-sm text-danger">Reset Demonstration Data</div>
+              <div class="text-xs text-subtext">Restores default sample debts and budget</div>
+            </div>
+            <button onclick="openConfirm('Reset All Data?', 'This will replace your current local records with sample demo data.', () => { state = getDefaultState(); saveState(); applyTheme(); renderView(); showToast('Demo data restored'); })" class="px-4 py-2 rounded-xl bg-red-50 dark:bg-red-900/20 text-danger text-sm font-semibold hover:bg-red-100">Reset Data</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // MODAL HANDLERS (ADD / EDIT / DELETE)
+    // =========================================================================
+    function openDebtModal(id = null) {
+      const m = document.getElementById('debt-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+      document.getElementById('debt-form').reset();
+      if (id) {
+        const d = state.debts.find(x => x.id === id);
+        if (d) {
+          document.getElementById('debt-modal-title').textContent = 'Edit Debt';
+          document.getElementById('d-id').value = d.id;
+          document.getElementById('d-name').value = d.name;
+          document.getElementById('d-category').value = d.category;
+          document.getElementById('d-original').value = d.original;
+          document.getElementById('d-balance').value = d.balance;
+          document.getElementById('d-apr').value = d.apr;
+          document.getElementById('d-min').value = d.minPayment;
+          document.getElementById('d-due').value = d.dueDay;
+          document.getElementById('d-lender').value = d.lender || '';
+          document.getElementById('d-start').value = d.startDate || '';
+          document.getElementById('d-promo').checked = !!d.promo;
+          document.getElementById('d-notes').value = d.notes || '';
+        }
+      } else {
+        document.getElementById('debt-modal-title').textContent = 'Add New Debt';
+        document.getElementById('d-id').value = '';
+      }
+      lucide.createIcons();
+    }
+
+    function closeDebtModal() {
+      const m = document.getElementById('debt-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function saveDebtForm(e) {
+      e.preventDefault();
+      const id = document.getElementById('d-id').value;
+      const item = {
+        id: id || 'd_' + Date.now(),
+        name: document.getElementById('d-name').value.trim(),
+        category: document.getElementById('d-category').value,
+        original: Number(document.getElementById('d-original').value),
+        balance: Number(document.getElementById('d-balance').value),
+        apr: Number(document.getElementById('d-apr').value),
+        minPayment: Number(document.getElementById('d-min').value),
+        dueDay: Number(document.getElementById('d-due').value),
+        lender: document.getElementById('d-lender').value.trim(),
+        startDate: document.getElementById('d-start').value,
+        promo: document.getElementById('d-promo').checked,
+        notes: document.getElementById('d-notes').value.trim()
+      };
+      if (id) {
+        const idx = state.debts.findIndex(d => d.id === id);
+        if (idx > -1) state.debts[idx] = item;
+      } else {
+        state.debts.push(item);
+      }
+      saveState();
+      closeDebtModal();
+      renderView();
+      showToast(id ? 'Debt updated' : 'Debt added');
+    }
+
+    let confirmCallback = null;
+    function openConfirm(title, message, onOk) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      confirmCallback = onOk;
+      const m = document.getElementById('confirm-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeConfirmModal() {
+      const m = document.getElementById('confirm-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+      confirmCallback = null;
+    }
+    document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+      if (confirmCallback) confirmCallback();
+      closeConfirmModal();
+    });
+
+    function confirmDeleteDebt(id) {
+      const d = state.debts.find(x => x.id === id);
+      if (!d) return;
+      openConfirm('Delete Debt?', `Are you sure you want to delete "${d.name}"? This action cannot be undone.`, () => {
+        state.debts = state.debts.filter(x => x.id !== id);
+        saveState();
+        renderView();
+        showToast('Debt deleted');
+      });
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    function getProfileFromToken() {
+      if (!authToken || authToken.indexOf('.') === -1) return null;
+      try {
+        const payload = authToken.split('.')[0].replace(/-/g, '+').replace(/_/g, '/');
+        const padded = payload + '='.repeat((4 - payload.length % 4) % 4);
+        const data = JSON.parse(decodeURIComponent(Array.prototype.map.call(atob(padded), c =>
+          '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)
+        ).join('')));
+        return { username: data.u || 'Signed in user', role: data.r || 'member' };
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function renderProfile() {
+      const profile = getProfileFromToken();
+      const emailEl = document.getElementById('profile-email');
+      const roleEl = document.getElementById('profile-role');
+      if (emailEl) emailEl.textContent = profile ? profile.username : 'Not signed in';
+      if (roleEl) roleEl.textContent = profile
+        ? (profile.role === 'admin' ? 'Administrator' : 'Member')
+        : 'Account';
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function signOut() {
+      // Clear the authentication token and local cached finance data on this browser.
+      localStorage.removeItem(AUTH_TOKEN_KEY);
+      localStorage.removeItem(STORAGE_KEY);
+      authToken = '';
+      state = getDefaultState();
+
+      const profileEmail = document.getElementById('profile-email');
+      const profileRole = document.getElementById('profile-role');
+      if (profileEmail) profileEmail.textContent = 'Not signed in';
+      if (profileRole) profileRole.textContent = 'Account';
+
+      showAuthScreen('You have been signed out.');
+      showToast('Signed out successfully');
+    }
+
+    function enterDebtFreeApp() {
+      const screen = document.getElementById('auth-screen');
+      if (screen) { screen.classList.add('hidden'); screen.classList.remove('flex'); }
+      applyTheme();
+      renderSidebar();
+      renderProfile();
+      renderView();
+
+      if (isGAS) {
+        google.script.run
+          .withSuccessHandler(result => {
+            if (result && result.ok === false) {
+              localStorage.removeItem(AUTH_TOKEN_KEY);
+              authToken = '';
+              showAuthScreen(result.error || 'Session expired. Please sign in again.');
+              return;
+            }
+            const remoteState = result && result.ok === true ? result.data : result;
+            if (remoteState && typeof remoteState === 'object') {
+              state = { ...getDefaultState(), ...remoteState };
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+              applyTheme();
+              renderSidebar();
+              renderView();
+              showToast('Synced with Google Sheets');
+            } else {
+              // First login for this account: never seed from another account's browser cache.
+              state = getDefaultState();
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+              saveState();
+              applyTheme();
+              renderSidebar();
+              renderView();
+            }
+          })
+          .withFailureHandler(err => {
+            console.warn('Could not load from Sheets:', err);
+            showToast('Could not load cloud data');
+          })
+          .loadAppState(authToken);
+      }
+    }
+
+    function showAuthScreen(message) {
+      const screen = document.getElementById('auth-screen');
+      if (!screen) return;
+      screen.classList.remove('hidden');
+      screen.classList.add('flex');
+      const error = document.getElementById('auth-error');
+      if (error) {
+        error.textContent = message || '';
+        error.classList.toggle('hidden', !message);
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme();
+      renderSidebar();
+      renderView();
+
+      if (isGAS) {
+        // Require a fresh backend-verified token; a cached token is revalidated by loadAppState.
+        if (authToken) {
+          enterDebtFreeApp();
+        } else {
+          showAuthScreen('');
+        }
+
+        document.getElementById('auth-form').addEventListener('submit', event => {
+          event.preventDefault();
+          const email = document.getElementById('auth-email').value.trim();
+          const password = document.getElementById('auth-password').value;
+          const button = document.getElementById('auth-submit');
+          button.disabled = true;
+          button.textContent = 'Signing in...';
+          google.script.run
+            .withSuccessHandler(result => {
+              button.disabled = false;
+              button.textContent = 'Sign In';
+              if (!result || !result.ok) {
+                showAuthScreen((result && result.error) || 'Sign in failed.');
+                return;
+              }
+              authToken = result.token;
+              localStorage.setItem(AUTH_TOKEN_KEY, authToken);
+              enterDebtFreeApp();
+            })
+            .withFailureHandler(err => {
+              button.disabled = false;
+              button.textContent = 'Sign In';
+              showAuthScreen(err.message || 'Could not sign in.');
+            })
+            .handleLogin(email, password);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
