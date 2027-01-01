@@ -1,0 +1,2259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 — My Year, My Growth, My Journey</title>
+
+  <!-- Google Fonts: Montserrat, Cormorant Garamond, Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primaryPink: '#F4C6D5',
+            softBlush: '#F8DDE5',
+            lightPink: '#FCEEF2',
+            bgCanvas: '#FFF9FB',
+            dustyRose: '#D99BAD',
+            roseAccent: '#C98298',
+            softMauve: '#B58B99',
+            textMain: '#494047',
+            textSec: '#8C7D84',
+            borderPink: '#F0E1E6',
+            successSage: '#A8C9B5',
+          },
+          fontFamily: {
+            sans: ['Montserrat', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+            playfair: ['Playfair Display', 'serif'],
+          },
+          boxShadow: {
+            soft: '0 8px 30px -6px rgba(201, 130, 152, 0.12)',
+            card: '0 4px 20px -2px rgba(73, 64, 71, 0.04)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --primary-pink: #F4C6D5;
+      --soft-blush: #F8DDE5;
+      --light-pink: #FCEEF2;
+      --bg-canvas: #FFF9FB;
+      --white: #FFFFFF;
+      --dusty-rose: #D99BAD;
+      --rose-accent: #C98298;
+      --soft-mauve: #B58B99;
+      --text-main: #494047;
+      --text-sec: #8C7D84;
+      --border: #F0E1E6;
+      --success: #A8C9B5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF9FB;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #F4C6D5;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D99BAD;
+    }
+
+    .planner-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 4px 20px -4px rgba(201, 130, 152, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .planner-card:hover {
+      box-shadow: 0 8px 28px -6px rgba(201, 130, 152, 0.14);
+      border-color: #F4C6D5;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: #6B5D64;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+    }
+    .nav-item:hover {
+      background-color: #FCEEF2;
+      color: #494047;
+    }
+    .nav-item.active {
+      background-color: #F8DDE5;
+      color: #494047;
+      font-weight: 600;
+      box-shadow: 0 2px 10px rgba(217, 155, 173, 0.18);
+    }
+    .nav-item.active i {
+      color: #C98298;
+    }
+
+    .btn-primary {
+      background-color: #D99BAD;
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 8px 16px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      background-color: #C98298;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(201, 130, 152, 0.25);
+    }
+
+    .btn-soft {
+      background-color: #FCEEF2;
+      color: #8C7D84;
+      border: 1px solid #F0E1E6;
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .btn-soft:hover {
+      background-color: #F8DDE5;
+      color: #494047;
+    }
+
+    .input-soft {
+      width: 100%;
+      background-color: #FFF9FB;
+      border: 1px solid #F0E1E6;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      color: #494047;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .input-soft:focus {
+      border-color: #D99BAD;
+      background-color: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(244, 198, 213, 0.28);
+    }
+
+    .checkbox-pink {
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid #D99BAD;
+      border-radius: 6px;
+      background: #FFF;
+      cursor: pointer;
+      display: inline-grid;
+      place-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .checkbox-pink:checked {
+      background: #D99BAD;
+      border-color: #D99BAD;
+    }
+    .checkbox-pink:checked::after {
+      content: '✓';
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-softBlush selection:text-textMain">
+
+  <!-- ===================== LOGIN / AUTH OVERLAY ===================== -->
+  <div id="authOverlay" class="fixed inset-0 z-[120] bg-gradient-to-br from-bgCanvas via-lightPink to-softBlush flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white/95 backdrop-blur-md border border-borderPink rounded-3xl shadow-soft p-7 sm:p-8 fade-in">
+      <!-- Header -->
+      <div class="text-center mb-6">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-lightPink border border-borderPink text-roseAccent mb-3">
+          <i data-lucide="sparkles" class="w-6 h-6"></i>
+        </div>
+        <p class="text-[10px] font-semibold tracking-[0.22em] uppercase text-roseAccent">Digital Life Planner</p>
+        <h1 class="font-serif italic text-3xl font-semibold text-textMain mt-0.5">2027 Journal</h1>
+        <p class="text-xs text-textSec mt-1">Sign in to access your private year of growth.</p>
+      </div>
+
+      <!-- Mode Toggle Tabs -->
+      <div class="grid grid-cols-2 gap-1 p-1 bg-bgCanvas rounded-xl border border-borderPink mb-5">
+        <button id="tabSignIn" type="button" onclick="setAuthMode('signin')" class="py-2 text-xs font-semibold rounded-lg bg-white text-textMain shadow-sm transition">
+          Sign In
+        </button>
+        <button id="tabSignUp" type="button" onclick="setAuthMode('signup')" class="py-2 text-xs font-medium rounded-lg text-textSec hover:text-textMain transition">
+          Create Account
+        </button>
+      </div>
+
+      <!-- Error / Info Banner -->
+      <div id="authError" class="hidden mb-4 px-3 py-2 rounded-xl bg-red-50 border border-red-200 text-red-600 text-xs"></div>
+
+      <!-- Username & Password Form -->
+      <form id="authForm" onsubmit="handlePasswordAuth(event)" class="space-y-3.5">
+        <div>
+          <label class="text-[11px] font-medium text-textSec block mb-1">Username or Email</label>
+          <div class="relative">
+            <i data-lucide="user" class="w-4 h-4 text-softMauve absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="authUsername" name="username" type="text" required placeholder="e.g., amelia.rose" class="input-soft pl-9" autocomplete="username" />
+          </div>
+        </div>
+        <div>
+          <label class="text-[11px] font-medium text-textSec block mb-1">Password</label>
+          <div class="relative">
+            <i data-lucide="lock" class="w-4 h-4 text-softMauve absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="authPassword" name="password" type="password" required minlength="4" placeholder="Enter your password" class="input-soft pl-9 pr-10" autocomplete="current-password" />
+            <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-softMauve hover:text-roseAccent" aria-label="Toggle password visibility">
+              <i id="pwEyeIcon" data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <button id="authSubmitBtn" type="submit" class="btn-primary w-full justify-center py-2.5 text-sm font-semibold mt-1">
+          Sign In
+        </button>
+      </form>
+
+      <!-- Divider -->
+      <div class="flex items-center gap-3 my-5">
+        <div class="h-px bg-borderPink flex-1"></div>
+        <span class="text-[10px] uppercase tracking-widest text-softMauve font-semibold">or</span>
+        <div class="h-px bg-borderPink flex-1"></div>
+      </div>
+
+      <!-- Login with Google Button -->
+      <button type="button" onclick="handleGoogleLogin()" class="w-full flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-xl bg-white border border-borderPink hover:border-dustyRose hover:bg-bgCanvas text-textMain text-xs font-semibold transition shadow-card cursor-pointer">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+          <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+        </svg>
+        <span>Continue with Google</span>
+      </button>
+
+      <p class="text-[10px] text-center text-textSec mt-5">
+        Each account keeps its own private 2027 planner synced automatically.
+      </p>
+    </div>
+  </div>
+
+  <!-- ===================== MAIN APP SHELL ===================== -->
+  <div id="plannerShell" class="hidden min-h-screen w-full flex flex-col">
+    <!-- Mobile Header -->
+    <header class="lg:hidden sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-borderPink px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <button id="mobileMenuBtn" class="p-2 rounded-xl bg-lightPink text-roseAccent hover:bg-softBlush transition" aria-label="Open menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+        <div>
+          <div class="font-serif italic text-lg font-semibold leading-none text-textMain">2027 Planner</div>
+          <div class="text-[10px] tracking-[0.14em] uppercase text-softMauve mt-0.5">A Year of Growth</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="navigateTo('daily')" class="text-xs font-medium px-3 py-1.5 rounded-full bg-lightPink text-roseAccent border border-borderPink">
+          Today
+        </button>
+        <button onclick="logoutUser()" class="p-1.5 rounded-full bg-bgCanvas text-textSec hover:text-roseAccent border border-borderPink" title="Sign Out">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-textMain/25 backdrop-blur-[2px] z-40 hidden lg:hidden"></div>
+
+    <div class="flex min-h-screen w-full">
+      <!-- Fixed Sidebar -->
+      <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-[264px] bg-white border-r border-borderPink flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out shrink-0">
+        <!-- Brand / Year Indicator -->
+        <div class="px-5 pt-6 pb-4 border-b border-borderPink/70">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-[10px] font-semibold tracking-[0.2em] uppercase text-roseAccent">Digital Life Planner</p>
+              <h1 class="font-serif italic text-2xl font-semibold text-textMain leading-tight mt-0.5">2027 <span class="text-base not-italic font-sans font-light text-softMauve">Journal</span></h1>
+            </div>
+            <button id="closeSidebarBtn" class="lg:hidden p-1.5 rounded-lg text-textSec hover:bg-lightPink">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div class="mt-3 px-3 py-1.5 rounded-xl bg-lightPink border border-borderPink text-center">
+            <span class="text-[10px] font-semibold tracking-[0.15em] uppercase text-roseAccent">2027 — A Year of Growth</span>
+          </div>
+        </div>
+
+        <!-- Navigation List (18 Sections) -->
+        <nav id="sidebarNav" class="flex-1 overflow-y-auto px-3 py-3 space-y-0.5"></nav>
+
+        <!-- Mini Profile Footer -->
+        <div class="p-3.5 border-t border-borderPink/70 bg-bgCanvas/60 flex items-center gap-2">
+          <div class="flex items-center gap-3 cursor-pointer flex-1 min-w-0" onclick="navigateTo('settings')">
+            <div id="sidebarAvatar" class="w-9 h-9 rounded-full bg-softBlush border border-primaryPink flex items-center justify-center text-roseAccent font-semibold text-sm overflow-hidden shrink-0">
+              A
+            </div>
+            <div class="min-w-0 flex-1">
+              <div id="sidebarUserName" class="text-xs font-semibold text-textMain truncate">Amelia Rose</div>
+              <div id="sidebarAuthMethod" class="text-[10px] text-textSec truncate">Living intentionally</div>
+            </div>
+          </div>
+          <button onclick="logoutUser()" class="p-2 rounded-xl text-textSec hover:text-roseAccent hover:bg-lightPink transition shrink-0" title="Sign Out">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <main class="flex-1 min-w-0 flex flex-col">
+        <!-- Top Bar -->
+        <div class="hidden lg:flex items-center justify-between px-8 py-4 bg-white/70 backdrop-blur-sm border-b border-borderPink/60 sticky top-0 z-30">
+          <div class="flex items-center gap-3">
+            <span id="topBarSectionTitle" class="text-sm font-semibold text-textMain tracking-wide">Dashboard</span>
+            <span class="text-borderPink">|</span>
+            <span id="topBarDate" class="text-xs text-textSec">Friday, January 1, 2027</span>
+            <span id="cloudSyncStatus" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-lightPink text-roseAccent text-[10px] font-semibold">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Connecting...
+            </span>
+          </div>
+          <div class="flex items-center gap-3">
+            <button onclick="navigateTo('calendar')" class="btn-soft text-xs py-1.5 px-3">
+              <i data-lucide="calendar" class="w-3.5 h-3.5"></i> Calendar 2027
+            </button>
+            <button onclick="navigateTo('daily')" class="btn-primary text-xs py-1.5 px-3">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i> Plan Today
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic View Container -->
+        <div id="appContent" class="p-4 sm:p-6 lg:p-8 max-w-[1380px] w-full mx-auto flex-1 fade-in">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Subtle Footer -->
+        <footer class="px-8 py-5 text-center text-[11px] text-textSec/80 border-t border-borderPink/40 mt-auto">
+          <span class="font-playfair italic text-xs text-softMauve">“Your life, beautifully organized. Your goals, thoughtfully planned. Your 2027, intentionally lived.”</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[140] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Custom Modal -->
+  <div id="customModal" class="fixed inset-0 z-[130] hidden items-center justify-center bg-textMain/30 backdrop-blur-[2px] p-4">
+    <div class="bg-white border border-borderPink rounded-2xl shadow-soft max-w-md w-full p-6 fade-in">
+      <h3 id="modalTitle" class="text-base font-semibold text-textMain mb-2">Confirm</h3>
+      <p id="modalBody" class="text-sm text-textSec mb-5"></p>
+      <div class="flex justify-end gap-2">
+        <button id="modalCancel" class="btn-soft">Cancel</button>
+        <button id="modalConfirm" class="btn-primary">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Google Sheets Cloud Database Module -->
+  <script type="module">
+    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyYCYV4y83JgdD3WE0RCpou1c6IBxgkW0HTKyjPLNwZzN89wwOKEehUbe8BEtNx-3QplQ/exec';
+    let currentUserKey = 'default_user';
+    let isRemoteUpdate = false;
+    let saveTimeout = null;
+
+    function getLocalKey() {
+      return `lifePlanner2027_v1_${currentUserKey}`;
+    }
+
+    function updateSyncBadge(text, colorClass) {
+      const el = document.getElementById('cloudSyncStatus');
+      if (!el) return;
+      el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${colorClass}"></span> ${text}`;
+    }
+
+    function saveLocalFallback(currentState) {
+      try {
+        localStorage.setItem(getLocalKey(), JSON.stringify(currentState));
+      } catch (e) {
+        // Ignore storage quota errors in restricted sandboxes
+      }
+    }
+
+    function loadLocalFallback() {
+      try {
+        const raw = localStorage.getItem(getLocalKey());
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    window.initCloudDatabaseForUser = async function(userKey) {
+      currentUserKey = userKey || 'default_user';
+      const localData = loadLocalFallback();
+      if (localData && typeof window.applyRemoteState === 'function') {
+        isRemoteUpdate = true;
+        try { window.applyRemoteState(localData); } finally { isRemoteUpdate = false; }
+      }
+
+      try {
+        updateSyncBadge('Syncing...', 'bg-amber-400');
+        const res = await fetch(`${WEB_APP_URL}?userId=${encodeURIComponent(currentUserKey)}`, {
+          method: 'GET',
+          redirect: 'follow'
+        });
+        const data = await res.json();
+
+        if (data.ok && data.found && data.payload) {
+          isRemoteUpdate = true;
+          try {
+            if (typeof window.applyRemoteState === 'function') {
+              window.applyRemoteState(data.payload);
+            }
+            saveLocalFallback(data.payload);
+          } finally {
+            isRemoteUpdate = false;
+          }
+          updateSyncBadge('Sheet Synced', 'bg-successSage');
+        } else if (data.ok && !data.found) {
+          window.cloudSaveState(window.getCurrentState ? window.getCurrentState() : {});
+        } else {
+          updateSyncBadge('Local Saved', 'bg-softMauve');
+        }
+      } catch (err) {
+        updateSyncBadge('Local Saved', 'bg-softMauve');
+      }
+    };
+
+    window.cloudSaveState = function(currentState) {
+      saveLocalFallback(currentState);
+      if (!WEB_APP_URL || isRemoteUpdate) return;
+
+      updateSyncBadge('Saving...', 'bg-amber-400');
+      clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(async () => {
+        try {
+          const res = await fetch(WEB_APP_URL, {
+            method: 'POST',
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              userId: currentUserKey,
+              payload: currentState
+            })
+          });
+          const data = await res.json();
+          if (data.ok) {
+            updateSyncBadge('Sheet Synced', 'bg-successSage');
+          } else {
+            updateSyncBadge('Local Saved', 'bg-softMauve');
+          }
+        } catch (err) {
+          updateSyncBadge('Local Saved', 'bg-softMauve');
+        }
+      }, 500);
+    };
+  </script>
+
+  <script>
+    /*************************************************************************
+     * 0. AUTHENTICATION (USERNAME/PASSWORD & GOOGLE)
+     *************************************************************************/
+    const AUTH_USERS_KEY = 'lifePlanner2027_users';
+    const AUTH_SESSION_KEY = 'lifePlanner2027_session';
+    let authMode = 'signin';
+    let currentSession = null;
+
+    function getStoredUsers() {
+      try {
+        return JSON.parse(localStorage.getItem(AUTH_USERS_KEY) || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function saveStoredUsers(users) {
+      try {
+        localStorage.setItem(AUTH_USERS_KEY, JSON.stringify(users));
+      } catch {}
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      const tabIn = document.getElementById('tabSignIn');
+      const tabUp = document.getElementById('tabSignUp');
+      const submitBtn = document.getElementById('authSubmitBtn');
+      const errBox = document.getElementById('authError');
+      errBox.classList.add('hidden');
+
+      if (mode === 'signin') {
+        tabIn.className = 'py-2 text-xs font-semibold rounded-lg bg-white text-textMain shadow-sm transition';
+        tabUp.className = 'py-2 text-xs font-medium rounded-lg text-textSec hover:text-textMain transition';
+        submitBtn.textContent = 'Sign In';
+      } else {
+        tabUp.className = 'py-2 text-xs font-semibold rounded-lg bg-white text-textMain shadow-sm transition';
+        tabIn.className = 'py-2 text-xs font-medium rounded-lg text-textSec hover:text-textMain transition';
+        submitBtn.textContent = 'Create Account';
+      }
+    }
+
+    function showAuthError(msg) {
+      const errBox = document.getElementById('authError');
+      errBox.textContent = msg;
+      errBox.classList.remove('hidden');
+    }
+
+    function togglePasswordVisibility() {
+      const input = document.getElementById('authPassword');
+      const icon = document.getElementById('pwEyeIcon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.setAttribute('data-lucide', 'eye-off');
+      } else {
+        input.type = 'password';
+        icon.setAttribute('data-lucide', 'eye');
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function handlePasswordAuth(e) {
+      e.preventDefault();
+      const username = document.getElementById('authUsername').value.trim().toLowerCase();
+      const password = document.getElementById('authPassword').value;
+      if (!username || !password) return showAuthError('Please enter both username and password.');
+
+      const users = getStoredUsers();
+
+      if (authMode === 'signup') {
+        if (users[username]) {
+          return showAuthError('That username already exists. Please sign in instead.');
+        }
+        users[username] = { password, displayName: document.getElementById('authUsername').value.trim(), method: 'Password' };
+        saveStoredUsers(users);
+        completeLogin({ userKey: `user_${username}`, displayName: users[username].displayName, method: 'Password Account' });
+        showToast('Account created! Welcome to 2027 ✨');
+      } else {
+        if (!users[username]) {
+          // Friendly onboarding: auto-register or prompt
+          users[username] = { password, displayName: document.getElementById('authUsername').value.trim(), method: 'Password' };
+          saveStoredUsers(users);
+          completeLogin({ userKey: `user_${username}`, displayName: users[username].displayName, method: 'Password Account' });
+          showToast('Welcome to your 2027 Planner!');
+        } else if (users[username].password !== password) {
+          return showAuthError('Incorrect password. Please try again.');
+        } else {
+          completeLogin({ userKey: `user_${username}`, displayName: users[username].displayName, method: 'Password Account' });
+          showToast(`Welcome back, ${users[username].displayName}!`);
+        }
+      }
+    }
+
+    function handleGoogleLogin() {
+      // Simulates instant Google OAuth sign-in for standalone preview
+      const googleSession = {
+        userKey: 'google_demo_user',
+        displayName: 'Google Account',
+        method: 'Signed in with Google'
+      };
+      completeLogin(googleSession);
+      showToast('Signed in with Google ✨');
+    }
+
+    function completeLogin(session) {
+      currentSession = session;
+      try {
+        localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(session));
+      } catch {}
+
+      document.getElementById('authOverlay').classList.add('hidden');
+      document.getElementById('plannerShell').classList.remove('hidden');
+
+      if (!state.profile.name || state.profile.name === 'Amelia Rose') {
+        state.profile.name = session.displayName;
+      }
+
+      document.getElementById('sidebarAuthMethod').textContent = session.method;
+      renderSidebar();
+      renderView();
+
+      if (typeof window.initCloudDatabaseForUser === 'function') {
+        window.initCloudDatabaseForUser(session.userKey);
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function logoutUser() {
+      openConfirmModal('Sign Out?', 'Your progress is saved. Do you want to sign out of your 2027 Planner?', () => {
+        currentSession = null;
+        try { localStorage.removeItem(AUTH_SESSION_KEY); } catch {}
+        document.getElementById('plannerShell').classList.add('hidden');
+        document.getElementById('authOverlay').classList.remove('hidden');
+        document.getElementById('authPassword').value = '';
+        showToast('Signed out safely');
+        if (window.lucide) lucide.createIcons();
+      });
+    }
+
+    /*************************************************************************
+     * 1. CONSTANTS & NAVIGATION SCHEMA
+     *************************************************************************/
+    const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const WEEKDAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    const WEEKDAYS_FULL = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+
+    // Supported display currencies. Changing this preference changes formatting only;
+    // it does not convert existing transaction amounts or apply exchange rates.
+    const CURRENCIES = [
+      { code: 'IDR', name: 'Indonesian Rupiah', symbol: 'Rp' },
+      { code: 'USD', name: 'US Dollar', symbol: '$' },
+      { code: 'EUR', name: 'Euro', symbol: '€' },
+      { code: 'GBP', name: 'British Pound', symbol: '£' },
+      { code: 'JPY', name: 'Japanese Yen', symbol: '¥' },
+      { code: 'CNY', name: 'Chinese Yuan', symbol: '¥' },
+      { code: 'SGD', name: 'Singapore Dollar', symbol: 'S$' },
+      { code: 'AUD', name: 'Australian Dollar', symbol: 'A$' },
+      { code: 'CAD', name: 'Canadian Dollar', symbol: 'C$' },
+      { code: 'CHF', name: 'Swiss Franc', symbol: 'CHF' },
+      { code: 'HKD', name: 'Hong Kong Dollar', symbol: 'HK$' },
+      { code: 'INR', name: 'Indian Rupee', symbol: '₹' }
+    ];
+
+    function getSelectedCurrency() {
+      return state?.finance?.currency || 'IDR';
+    }
+
+    function formatCurrency(amount) {
+      const currency = getSelectedCurrency();
+      const value = Number(amount);
+      try {
+        return new Intl.NumberFormat('en-US', {
+          style: 'currency',
+          currency,
+          minimumFractionDigits: 0,
+          maximumFractionDigits: 2
+        }).format(Number.isFinite(value) ? value : 0);
+      } catch (error) {
+        return `${currency} ${(Number.isFinite(value) ? value : 0).toLocaleString()}`;
+      }
+    }
+
+    const NAV_ITEMS = [
+      { id: 'dashboard', label: 'Dashboard', icon: 'layout-dashboard' },
+      { id: 'calendar', label: 'My Calendar', icon: 'calendar-days' },
+      { id: 'daily', label: 'Daily Planner', icon: 'sun' },
+      { id: 'weekly', label: 'Weekly Planner', icon: 'calendar-range' },
+      { id: 'monthly', label: 'Monthly Planner', icon: 'calendar' },
+      { id: 'yearly', label: 'Yearly Overview', icon: 'sparkles' },
+      { id: 'goals', label: 'Goals & Vision Board', icon: 'target' },
+      { id: 'habits', label: 'Habit Tracker', icon: 'check-circle-2' },
+      { id: 'tasks', label: 'Task Manager', icon: 'list-todo' },
+      { id: 'projects', label: 'Project Planner', icon: 'folder-kanban' },
+      { id: 'finance', label: 'Financial Planner', icon: 'wallet' },
+      { id: 'wellness', label: 'Health & Wellness', icon: 'heart' },
+      { id: 'learning', label: 'Learning & Growth', icon: 'graduation-cap' },
+      { id: 'journal', label: 'Journal & Memories', icon: 'book-heart' },
+      { id: 'books', label: 'Books & Reading', icon: 'book-open' },
+      { id: 'travel', label: 'Travel Planner', icon: 'plane' },
+      { id: 'wishlist', label: 'Wishlist', icon: 'gift' },
+      { id: 'settings', label: 'Settings', icon: 'settings' },
+    ];
+
+    /*************************************************************************
+     * 2. DEFAULT STATE WITH REALISTIC 2027 SAMPLE CONTENT
+     *************************************************************************/
+    function getDefaultDateISO() {
+      const now = new Date();
+      if (now.getFullYear() === 2027) {
+        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+      }
+      return '2027-01-01';
+    }
+
+    const DEFAULT_STATE = {
+      profile: {
+        name: 'Amelia Rose',
+        quote: 'Grace in the process, clarity in the vision, peace in every step of 2027.',
+        affirmation: 'I am worthy of calm mornings, meaningful work, abundant joy, and steady growth.',
+        avatar: '',
+        theme: 'blush'
+      },
+      selectedDate: getDefaultDateISO(),
+      calendarMonth: 0,
+      events: [
+        { id: 'e1', date: '2027-01-01', title: 'New Year Intention Setting', category: 'Personal', time: '09:00' },
+        { id: 'e2', date: '2027-01-05', title: 'Q1 Creative Strategy Meeting', category: 'Meeting', time: '10:30' },
+        { id: 'e3', date: '2027-01-12', title: "Sophie's Birthday Brunch", category: 'Birthday', time: '11:00' },
+        { id: 'e4', date: '2027-01-20', title: 'Portfolio Launch Deadline', category: 'Deadline', time: '17:00' },
+        { id: 'e5', date: '2027-02-14', title: 'Self-Care & Spa Evening', category: 'Personal', time: '18:00' },
+        { id: 'e6', date: '2027-03-18', title: 'Kyoto Spring Trip Booking', category: 'Personal', time: '14:00' },
+      ],
+      dailyData: {
+        '2027-01-01': {
+          priorities: ['Set my 2027 core intentions', 'Review January budget & savings', 'Take a peaceful 30-min walk'],
+          todos: [
+            { id: 't1', text: 'Write annual vision board prompts', done: true, priority: 'High' },
+            { id: 't2', text: 'Organize digital workspace', done: false, priority: 'Medium' },
+            { id: 't3', text: 'Prep matcha & healthy breakfast', done: true, priority: 'Low' }
+          ],
+          schedule: [
+            { id: 's1', time: '07:00', title: 'Morning hydration & stretching', done: true },
+            { id: 's2', time: '09:00', title: '2027 Goal Setting Session', done: false },
+            { id: 's3', time: '12:30', title: 'Nourishing lunch & break', done: false },
+            { id: 's4', time: '16:00', title: 'Read 20 pages of current book', done: false },
+            { id: 's5', time: '20:30', title: 'Evening journal & tea', done: false }
+          ],
+          meals: { breakfast: 'Greek yogurt, berries & honey', lunch: 'Salmon avocado bowl', dinner: 'Roasted veggie pasta', snacks: 'Almonds & matcha latte' },
+          water: 5,
+          mood: 'Peaceful',
+          gratitude: 'A fresh start, good health, warm sunlight, and supportive friends.',
+          reflection: 'Feeling deeply inspired and grounded for everything 2027 holds.',
+          notes: 'Remember to keep the pace gentle and consistent.'
+        }
+      },
+      weekly: {
+        weekLabel: 'Week 1 · Jan 1 – Jan 7, 2027',
+        goals: ['Complete 2027 Vision Board', 'Exercise 4 times this week', 'Save 20% of monthly income'],
+        priorities: ['Establish morning routine', 'Launch Q1 project outline', 'Meal prep on Sunday'],
+        days: {
+          Monday: 'Focus on deep work & Q1 planning',
+          Tuesday: 'Pilates class + client calls',
+          Wednesday: 'Midweek reset & library visit',
+          Thursday: 'Financial review & errands',
+          Friday: 'Wrap up week & cozy movie night',
+          Saturday: 'Farmers market & coffee date',
+          Sunday: 'Slow morning, meal prep & reflection'
+        },
+        meals: { Mon: 'Berry oatmeal / Quinoa salad', Tue: 'Avocado toast / Thai curry', Wed: 'Smoothie bowl / Soup', Thu: 'Eggs / Harvest bowl', Fri: 'Matcha pancakes / Homemade pizza', Sat: 'Brunch out / Pasta', Sun: 'Croissant / Roast veggies' },
+        accomplishments: 'Started my 2027 planner consistently and cleared my inbox.',
+        nextWeekPrep: 'Schedule dental checkup and buy fresh flowers.'
+      },
+      monthlyNotes: {
+        0: { goals: 'Build gentle morning habits & finish portfolio refresh.', highlights: 'New Year brunch, peaceful winter walks.', todos: 'Organize closet, finalize tax notes, plan spring trip.', reflection: 'January is for clarity and soft beginnings.' }
+      },
+      yearly: {
+        milestones: [
+          { id: 'm1', quarter: 'Q1', title: 'Establish daily wellness & creative routine', done: false },
+          { id: 'm2', quarter: 'Q2', title: 'Spring getaway to Kyoto, Japan', done: false },
+          { id: 'm3', quarter: 'Q3', title: 'Launch personal creative studio website', done: false },
+          { id: 'm4', quarter: 'Q4', title: 'Reach annual emergency fund goal', done: false },
+        ],
+        bucketList: [
+          { id: 'b1', text: 'Watch cherry blossoms in full bloom', done: false },
+          { id: 'b2', text: 'Take a pottery or ceramics workshop', done: false },
+          { id: 'b3', text: 'Host a candlelit dinner for close friends', done: false },
+          { id: 'b4', text: 'Read 24 inspiring books this year', done: false }
+        ],
+        achievements: 'Committed to intentional living and mindful financial habits.',
+        reflection: 'To be completed on December 31, 2027.'
+      },
+      goals: [
+        { id: 'g1', title: 'Build 6-Month Emergency Fund', category: 'Financial', targetDate: '2027-12-31', progress: 45, desc: 'Automate monthly transfers to high-yield savings.', done: false },
+        { id: 'g2', title: 'Run a 5K Comfortably', category: 'Health', targetDate: '2027-06-15', progress: 60, desc: 'Consistent jogs 3x a week with proper stretching.', done: false },
+        { id: 'g3', title: 'Launch Personal Brand & Portfolio', category: 'Career', targetDate: '2027-04-30', progress: 35, desc: 'Curate case studies and publish weekly essays.', done: false },
+        { id: 'g4', title: 'Reach Conversational French (B1)', category: 'Education', targetDate: '2027-11-01', progress: 25, desc: '20 minutes daily speaking and listening practice.', done: false }
+      ],
+      visionBoard: [
+        { id: 'v1', title: 'Calm Morning Rituals', category: 'Lifestyle', quote: 'How you start the day shapes the whole season.', image: '' },
+        { id: 'v2', title: 'Financial Abundance', category: 'Financial', quote: 'Security brings freedom to create.', image: '' },
+        { id: 'v3', title: 'Kyoto in Bloom', category: 'Travel', quote: 'Collect moments, not things.', image: '' },
+      ],
+      habits: [
+        { id: 'h1', name: 'Wake up by 6:30 AM', category: 'Routine', streak: 5, completedToday: true, week: [true, true, true, false, true, true, false] },
+        { id: 'h2', name: 'Exercise / Pilates 30m', category: 'Health', streak: 3, completedToday: true, week: [true, false, true, true, false, true, false] },
+        { id: 'h3', name: 'Read 20 pages', category: 'Growth', streak: 7, completedToday: false, week: [true, true, true, true, true, true, false] },
+        { id: 'h4', name: 'Drink 2L of water', category: 'Health', streak: 4, completedToday: true, week: [true, true, false, true, true, false, false] },
+        { id: 'h5', name: 'Journal & Gratitude', category: 'Mindset', streak: 6, completedToday: false, week: [true, true, true, true, true, true, false] },
+        { id: 'h6', name: 'Save / No-Spend Check', category: 'Finance', streak: 2, completedToday: true, week: [false, true, true, false, true, false, false] },
+      ],
+      tasks: [
+        { id: 'tk1', title: 'Finalize Q1 Content Calendar', category: 'Career', priority: 'High', due: '2027-01-08', status: 'In Progress' },
+        { id: 'tk2', title: 'Book annual health checkup', category: 'Health', priority: 'Medium', due: '2027-01-15', status: 'To Do' },
+        { id: 'tk3', title: 'Organize digital photo albums', category: 'Personal', priority: 'Low', due: '2027-01-25', status: 'To Do' },
+        { id: 'tk4', title: 'Set up auto-savings transfer', category: 'Financial', priority: 'High', due: '2027-01-03', status: 'Done' },
+      ],
+      projects: [
+        { id: 'p1', name: '2027 Portfolio Redesign', desc: 'Minimalist website with case studies & booking flow.', start: '2027-01-01', end: '2027-02-28', status: 'In Progress', progress: 40, notes: 'Focus on soft editorial typography.' },
+        { id: 'p2', name: 'Cozy Home Office Refresh', desc: 'New desk lamp, linen curtains, and indoor plants.', start: '2027-01-10', end: '2027-03-15', status: 'Planning', progress: 15, notes: 'Keep palette ivory, sage, and warm oak.' },
+      ],
+      finance: {
+        currency: 'IDR',
+        budget: 2500,
+        savingsGoal: 12000,
+        transactions: [
+          { id: 'f1', date: '2027-01-01', type: 'income', category: 'Salary', desc: 'Monthly Salary', amount: 4200 },
+          { id: 'f2', date: '2027-01-02', type: 'expense', category: 'Housing', desc: 'Apartment Rent', amount: 1150 },
+          { id: 'f3', date: '2027-01-03', type: 'expense', category: 'Groceries', desc: 'Organic Market Haul', amount: 185 },
+          { id: 'f4', date: '2027-01-04', type: 'expense', category: 'Wellness', desc: 'Pilates Membership', amount: 95 },
+          { id: 'f5', date: '2027-01-05', type: 'expense', category: 'Dining', desc: 'Coffee & Brunch', amount: 48 },
+        ]
+      },
+      wellness: {
+        sleepHours: 7.5,
+        waterGlasses: 5,
+        mood: 'Calm',
+        exercise: '30m Pilates + Evening walk',
+        selfCare: [
+          { id: 'sc1', text: 'Skincare morning & evening', done: true },
+          { id: 'sc2', text: '10 minutes of screen-free stillness', done: false },
+          { id: 'sc3', text: 'Herbal tea before bed', done: false },
+          { id: 'sc4', text: 'Gentle neck & shoulder stretch', done: true },
+        ],
+        notes: 'Feeling energized when I prioritize 7.5+ hours of sleep.'
+      },
+      learning: [
+        { id: 'l1', title: 'UI/UX Design Systems Mastery', type: 'Course', hours: 12, progress: 55, notes: 'Completed typography and spacing tokens.' },
+        { id: 'l2', title: 'Conversational French', type: 'Language', hours: 8, progress: 30, notes: 'Focusing on travel vocabulary and cafe phrases.' },
+      ],
+      journal: [
+        { id: 'j1', date: '2027-01-01', title: 'First Morning of 2027', mood: 'Inspired', content: 'Today felt quietly magical. I brewed lavender matcha, opened my fresh planner, and reminded myself that growth does not need to be rushed.' }
+      ],
+      futureLetter: 'Dear Future Me,\n\nI hope 2027 treated you with warmth, courage, and laughter. I hope you stayed proud of your small daily steps and celebrated how far you have come.\n\nWith love,\nMe — January 2027',
+      books: [
+        { id: 'bk1', title: 'Atomic Habits', author: 'James Clear', status: 'Completed', progress: 100, rating: 5, review: 'A timeless guide to gentle, sustainable systems.' },
+        { id: 'bk2', title: 'The Comfort Book', author: 'Matt Haig', status: 'Currently Reading', progress: 48, rating: 4, review: 'Warm, soothing chapters for slow evenings.' },
+        { id: 'bk3', title: 'Big Magic', author: 'Elizabeth Gilbert', status: 'Want to Read', progress: 0, rating: 0, review: '' },
+      ],
+      travel: [
+        { id: 'tr1', destination: 'Kyoto, Japan', dates: 'April 4 – April 11, 2027', budget: 2400, accommodation: 'Boutique Ryokan in Gion', itinerary: 'Fushimi Inari at sunrise, Arashiyama bamboo grove, tea ceremony.', packing: 'Comfortable shoes, light trench coat, camera, passport' }
+      ],
+      wishlist: [
+        { id: 'w1', title: 'Silk Pillowcase Set', category: 'Buy', priority: 'Medium', done: false },
+        { id: 'w2', title: 'Visit Santorini Sunset Cliffs', category: 'Visit', priority: 'High', done: false },
+        { id: 'w3', title: 'Take a Floral Arranging Class', category: 'Experience', priority: 'Medium', done: false },
+        { id: 'w4', title: 'Learn Artisan Sourdough Baking', category: 'Skill', priority: 'Low', done: false },
+      ]
+    };
+
+    /*************************************************************************
+     * 3. STATE MANAGEMENT & PERSISTENCE
+     *************************************************************************/
+    let state = loadState();
+    state.finance = state.finance || {};
+    state.finance.currency = state.finance.currency || 'IDR';
+    let currentView = 'dashboard';
+    let taskViewMode = 'list';
+    let bookFilter = 'All';
+    let chartInstances = [];
+
+    function loadState() {
+      return structuredClone(DEFAULT_STATE);
+    }
+
+    function saveState() {
+      try {
+        if (typeof window.cloudSaveState === 'function') {
+          window.cloudSaveState(state);
+        }
+      } catch (e) {
+        showToast('Could not save data to the cloud.', 'error');
+      }
+    }
+
+    window.getCurrentState = function() {
+      return state;
+    };
+
+    window.applyRemoteState = function(remote) {
+      state = { ...structuredClone(DEFAULT_STATE), ...remote };
+      state.finance = { ...structuredClone(DEFAULT_STATE.finance), ...(remote?.finance || {}) };
+      if (!state.finance.currency || !CURRENCIES.some(c => c.code === state.finance.currency)) {
+        state.finance.currency = 'IDR';
+      }
+      renderSidebar();
+      renderView();
+    };
+
+    function destroyCharts() {
+      chartInstances.forEach(c => { try { c.destroy(); } catch (e) {} });
+      chartInstances = [];
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const bg = type === 'error' ? 'bg-red-50 border-red-200 text-red-700' : 'bg-white border-primaryPink text-textMain';
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl border shadow-soft text-xs font-medium flex items-center gap-2 fade-in ${bg}`;
+      el.innerHTML = `<i data-lucide="${type === 'error' ? 'alert-circle' : 'sparkles'}" class="w-4 h-4 text-roseAccent"></i><span>${message}</span>`;
+      container.appendChild(el);
+      if (window.lucide) lucide.createIcons();
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.3s'; setTimeout(() => el.remove(), 300); }, 2600);
+    }
+
+    function openConfirmModal(title, body, onConfirm) {
+      const modal = document.getElementById('customModal');
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').textContent = body;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      const cancelBtn = document.getElementById('modalCancel');
+      const confirmBtn = document.getElementById('modalConfirm');
+      const close = () => { modal.classList.add('hidden'); modal.classList.remove('flex'); };
+      cancelBtn.onclick = close;
+      confirmBtn.onclick = () => { close(); onConfirm(); };
+    }
+
+    function uid(prefix = 'id') {
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+    }
+
+    function getYearStats2027() {
+      const now = new Date();
+      let ref = now.getFullYear() === 2027 ? now : new Date(2027, 0, 1);
+      const start = new Date(2027, 0, 1);
+      const diffDays = Math.floor((ref - start) / (1000 * 60 * 60 * 24)) + 1;
+      const daysPassed = Math.max(1, Math.min(365, diffDays));
+      const daysRemaining = 365 - daysPassed;
+      const percent = Math.round((daysPassed / 365) * 1000) / 10;
+      return { daysPassed, daysRemaining, percent, refDate: ref };
+    }
+
+    function formatDisplayDate(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      return `${WEEKDAYS_FULL[dt.getDay()]}, ${MONTHS[m - 1]} ${d}, ${y}`;
+    }
+
+    /*************************************************************************
+     * 4. NAVIGATION & SHELL
+     *************************************************************************/
+    function renderSidebar() {
+      const nav = document.getElementById('sidebarNav');
+      nav.innerHTML = NAV_ITEMS.map(item => `
+        <button class="nav-item ${currentView === item.id ? 'active' : ''}" onclick="navigateTo('${item.id}')">
+          <i data-lucide="${item.icon}" class="w-4 h-4 shrink-0"></i>
+          <span class="truncate">${item.label}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('sidebarUserName').textContent = state.profile.name || 'Beautiful';
+      const av = document.getElementById('sidebarAvatar');
+      if (state.profile.avatar) {
+        av.innerHTML = `<img src="${state.profile.avatar}" class="w-full h-full object-cover" alt="Profile" />`;
+      } else {
+        av.textContent = (state.profile.name || 'A').charAt(0).toUpperCase();
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function navigateTo(viewId) {
+      currentView = viewId;
+      const item = NAV_ITEMS.find(n => n.id === viewId);
+      document.getElementById('topBarSectionTitle').textContent = item ? item.label : 'Dashboard';
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebarBackdrop').classList.add('hidden');
+      renderSidebar();
+      renderView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderView() {
+      destroyCharts();
+      const container = document.getElementById('appContent');
+      switch (currentView) {
+        case 'dashboard': renderDashboard(container); break;
+        case 'calendar': renderCalendar(container); break;
+        case 'daily': renderDaily(container); break;
+        case 'weekly': renderWeekly(container); break;
+        case 'monthly': renderMonthly(container); break;
+        case 'yearly': renderYearly(container); break;
+        case 'goals': renderGoals(container); break;
+        case 'habits': renderHabits(container); break;
+        case 'tasks': renderTasks(container); break;
+        case 'projects': renderProjects(container); break;
+        case 'finance': renderFinance(container); break;
+        case 'wellness': renderWellness(container); break;
+        case 'learning': renderLearning(container); break;
+        case 'journal': renderJournal(container); break;
+        case 'books': renderBooks(container); break;
+        case 'travel': renderTravel(container); break;
+        case 'wishlist': renderWishlist(container); break;
+        case 'settings': renderSettings(container); break;
+        default: renderDashboard(container);
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    /*************************************************************************
+     * 5. DASHBOARD
+     *************************************************************************/
+    function renderDashboard(el) {
+      const yr = getYearStats2027();
+      const todayKey = state.selectedDate;
+      const dayData = state.dailyData[todayKey] || { todos: [], schedule: [] };
+      const completedTasks = (dayData.todos || []).filter(t => t.done).length;
+      const totalTasks = (dayData.todos || []).length;
+      const pendingTasks = totalTasks - completedTasks;
+      const prodPct = totalTasks ? Math.round((completedTasks / totalTasks) * 100) : 0;
+
+      const habitsDone = state.habits.filter(h => h.completedToday).length;
+      const habitPct = state.habits.length ? Math.round((habitsDone / state.habits.length) * 100) : 0;
+
+      const income = state.finance.transactions.filter(t => t.type === 'income').reduce((s, t) => s + Number(t.amount), 0);
+      const expense = state.finance.transactions.filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount), 0);
+      const savings = income - expense;
+      const remBudget = Math.max(0, state.finance.budget - expense);
+
+      const radius = 44;
+      const circumference = 2 * Math.PI * radius;
+      const strokeOffset = circumference - (yr.percent / 100) * circumference;
+
+      el.innerHTML = `
+        <div class="space-y-6 fade-in">
+          <div class="planner-card p-6 sm:p-7 bg-gradient-to-r from-white via-lightPink/60 to-softBlush/40 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.2em] text-roseAccent font-semibold">${formatDisplayDate(todayKey)}</p>
+              <h2 class="font-serif italic text-3xl sm:text-4xl font-semibold text-textMain mt-1">Good Morning, ${state.profile.name || 'Beautiful'}!</h2>
+              <p class="font-playfair italic text-sm text-textSec mt-2 max-w-xl">“${state.profile.quote}”</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="navigateTo('daily')" class="btn-primary"><i data-lucide="sun" class="w-4 h-4"></i> Open Daily Planner</button>
+              <button onclick="navigateTo('journal')" class="btn-soft"><i data-lucide="feather" class="w-4 h-4"></i> Write Journal</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="planner-card p-5 flex items-center gap-4">
+              <div class="relative w-24 h-24 shrink-0">
+                <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="${radius}" fill="none" stroke="#FCEEF2" stroke-width="8"></circle>
+                  <circle cx="50" cy="50" r="${radius}" fill="none" stroke="#D99BAD" stroke-width="8" stroke-linecap="round"
+                    stroke-dasharray="${circumference}" stroke-dashoffset="${strokeOffset}" style="transition: stroke-dashoffset 0.8s ease;"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span class="text-sm font-bold text-textMain">${yr.percent}%</span>
+                  <span class="text-[9px] text-textSec uppercase">2027</span>
+                </div>
+              </div>
+              <div>
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-softMauve">Year Progress</h3>
+                <p class="text-sm font-semibold text-textMain mt-1">Day ${yr.daysPassed} of 365</p>
+                <p class="text-xs text-textSec mt-0.5">${yr.daysRemaining} days remaining</p>
+              </div>
+            </div>
+
+            <div class="planner-card p-5 flex flex-col justify-between min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-softMauve leading-snug">Today's Overview</h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-lightPink text-roseAccent text-[11px] font-semibold whitespace-nowrap shrink-0">${prodPct}% Done</span>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 mt-3 text-center">
+                <div class="bg-bgCanvas rounded-xl px-1 py-2 border border-borderPink min-w-0">
+                  <div class="text-lg font-bold text-textMain">${(dayData.schedule || []).length}</div>
+                  <div class="text-[9px] sm:text-[10px] text-textSec leading-tight truncate">Scheduled</div>
+                </div>
+                <div class="bg-bgCanvas rounded-xl px-1 py-2 border border-borderPink min-w-0">
+                  <div class="text-lg font-bold text-successSage">${completedTasks}</div>
+                  <div class="text-[9px] sm:text-[10px] text-textSec leading-tight truncate">Done</div>
+                </div>
+                <div class="bg-bgCanvas rounded-xl px-1 py-2 border border-borderPink min-w-0">
+                  <div class="text-lg font-bold text-roseAccent">${pendingTasks}</div>
+                  <div class="text-[9px] sm:text-[10px] text-textSec leading-tight truncate">Pending</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="planner-card p-5 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-softMauve">Habit Overview</h3>
+                <i data-lucide="sparkles" class="w-4 h-4 text-roseAccent"></i>
+              </div>
+              <div class="mt-2">
+                <div class="flex items-end justify-between mb-1.5">
+                  <span class="text-2xl font-bold text-textMain">${habitsDone}<span class="text-sm font-normal text-textSec">/${state.habits.length}</span></span>
+                  <span class="text-xs font-medium text-roseAccent">${habitPct}% today</span>
+                </div>
+                <div class="w-full h-2.5 bg-lightPink rounded-full overflow-hidden">
+                  <div class="h-full bg-dustyRose rounded-full transition-all" style="width:${habitPct}%"></div>
+                </div>
+                <p class="text-[11px] text-textSec mt-2">Gentle consistency builds lasting joy.</p>
+              </div>
+            </div>
+
+            <div class="planner-card p-5 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-softMauve">Monthly Finances</h3>
+                <button onclick="navigateTo('finance')" class="text-[11px] text-roseAccent hover:underline">Details</button>
+              </div>
+              <div class="grid grid-cols-2 gap-x-3 gap-y-1.5 mt-2 text-xs">
+                <div><span class="text-textSec">Income</span><div class="font-semibold text-textMain">${formatCurrency(income)}</div></div>
+                <div><span class="text-textSec">Expenses</span><div class="font-semibold text-roseAccent">${formatCurrency(expense)}</div></div>
+                <div><span class="text-textSec">Savings</span><div class="font-semibold text-successSage">${formatCurrency(savings)}</div></div>
+                <div><span class="text-textSec">Budget Left</span><div class="font-semibold text-textMain">${formatCurrency(remBudget)}</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="planner-card p-5 lg:col-span-2">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-semibold text-sm text-textMain flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-roseAccent"></i> Today's Schedule</h3>
+                <button onclick="addDashboardSchedule()" class="btn-soft text-xs py-1 px-2.5"><i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Activity</button>
+              </div>
+              <div class="space-y-2.5">
+                ${(dayData.schedule || []).length === 0 ? `<p class="text-xs text-textSec italic py-4 text-center">No activities scheduled yet. Enjoy a peaceful day or add one above.</p>` :
+                  dayData.schedule.map((s, idx) => `
+                    <div class="flex items-center gap-3 p-3 rounded-xl bg-bgCanvas border border-borderPink hover:border-primaryPink transition">
+                      <input type="checkbox" class="checkbox-pink" ${s.done ? 'checked' : ''} onchange="toggleDashSchedule(${idx})" />
+                      <span class="text-xs font-semibold text-roseAccent w-12 shrink-0">${s.time}</span>
+                      <span class="text-xs sm:text-sm flex-1 ${s.done ? 'line-through text-textSec' : 'text-textMain'}">${s.title}</span>
+                      <button onclick="deleteDashSchedule(${idx})" class="text-textSec hover:text-roseAccent p-1" title="Delete"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                    </div>
+                  `).join('')}
+              </div>
+            </div>
+
+            <div class="space-y-6">
+              <div class="planner-card p-5 bg-lightPink/40">
+                <div class="flex items-center justify-between mb-2">
+                  <h3 class="text-xs font-semibold uppercase tracking-wider text-roseAccent flex items-center gap-1.5"><i data-lucide="heart" class="w-3.5 h-3.5"></i> Daily Affirmation</h3>
+                  <span class="text-[10px] text-textSec">Editable</span>
+                </div>
+                <textarea class="w-full bg-white/80 border border-borderPink rounded-xl p-3 text-xs italic font-playfair text-textMain focus:outline-none focus:border-dustyRose resize-none" rows="3"
+                  onchange="state.profile.affirmation = this.value; saveState(); showToast('Affirmation saved');">${state.profile.affirmation}</textarea>
+              </div>
+
+              <div class="planner-card p-5">
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="text-xs font-semibold uppercase tracking-wider text-softMauve">Upcoming Events</h3>
+                  <button onclick="navigateTo('calendar')" class="text-[11px] text-roseAccent hover:underline">View all</button>
+                </div>
+                <div class="space-y-2">
+                  ${state.events.slice(0, 4).map(ev => `
+                    <div class="flex items-center gap-3 text-xs p-2 rounded-xl hover:bg-bgCanvas">
+                      <span class="w-2 h-2 rounded-full shrink-0 ${ev.category === 'Birthday' ? 'bg-roseAccent' : ev.category === 'Deadline' ? 'bg-amber-400' : 'bg-successSage'}"></span>
+                      <div class="flex-1 min-w-0">
+                        <div class="font-medium text-textMain truncate">${ev.title}</div>
+                        <div class="text-[11px] text-textSec">${ev.date} · ${ev.category}</div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="planner-card p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-semibold text-sm text-textMain flex items-center gap-2"><i data-lucide="target" class="w-4 h-4 text-roseAccent"></i> 2027 Annual Goal Progress</h3>
+              <button onclick="navigateTo('goals')" class="btn-soft text-xs py-1 px-2.5">Manage Goals</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${state.goals.map(g => `
+                <div class="p-4 rounded-xl bg-bgCanvas border border-borderPink">
+                  <span class="text-[10px] font-semibold uppercase tracking-wider text-roseAccent">${g.category}</span>
+                  <h4 class="text-xs font-semibold text-textMain mt-1 line-clamp-1">${g.title}</h4>
+                  <div class="flex items-center justify-between text-[11px] text-textSec mt-3 mb-1">
+                    <span>Progress</span><span class="font-semibold text-textMain">${g.progress}%</span>
+                  </div>
+                  <div class="w-full h-2 bg-softBlush/60 rounded-full overflow-hidden">
+                    <div class="h-full bg-dustyRose rounded-full" style="width:${g.progress}%"></div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function ensureDayData(key) {
+      if (!state.dailyData[key]) {
+        state.dailyData[key] = { priorities: ['', '', ''], todos: [], schedule: [], meals: { breakfast: '', lunch: '', dinner: '', snacks: '' }, water: 0, mood: 'Calm', gratitude: '', reflection: '', notes: '' };
+      }
+      return state.dailyData[key];
+    }
+
+    function addDashboardSchedule() {
+      const dd = ensureDayData(state.selectedDate);
+      dd.schedule.push({ id: uid('s'), time: '14:00', title: 'New peaceful activity', done: false });
+      saveState(); renderView(); showToast('Activity added to schedule');
+    }
+    function toggleDashSchedule(idx) {
+      const dd = ensureDayData(state.selectedDate);
+      dd.schedule[idx].done = !dd.schedule[idx].done;
+      saveState(); renderView();
+    }
+    function deleteDashSchedule(idx) {
+      const dd = ensureDayData(state.selectedDate);
+      dd.schedule.splice(idx, 1);
+      saveState(); renderView(); showToast('Activity removed');
+    }
+
+    /*************************************************************************
+     * 6. CALENDAR SYSTEM (JAN–DEC 2027)
+     *************************************************************************/
+    function renderCalendar(el) {
+      const m = state.calendarMonth;
+      const firstDay = new Date(2027, m, 1).getDay();
+      const daysInMonth = new Date(2027, m + 1, 0).getDate();
+
+      let cells = '';
+      for (let i = 0; i < firstDay; i++) cells += `<div class="h-24 sm:h-28 bg-bgCanvas/40 rounded-xl border border-transparent"></div>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = `2027-${String(m + 1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        const dayEvents = state.events.filter(e => e.date === iso);
+        const isSelected = iso === state.selectedDate;
+        cells += `
+          <div onclick="state.selectedDate='${iso}'; saveState(); navigateTo('daily');"
+               class="h-24 sm:h-28 p-2 rounded-xl border transition cursor-pointer flex flex-col ${isSelected ? 'bg-lightPink border-dustyRose' : 'bg-white border-borderPink hover:border-primaryPink hover:bg-bgCanvas'}">
+            <span class="text-xs font-semibold ${isSelected ? 'text-roseAccent' : 'text-textMain'}">${d}</span>
+            <div class="mt-1 space-y-1 overflow-hidden">
+              ${dayEvents.slice(0, 2).map(ev => `
+                <div class="text-[10px] px-1.5 py-0.5 rounded-md truncate ${ev.category === 'Birthday' ? 'bg-softBlush text-textMain' : ev.category === 'Deadline' ? 'bg-amber-50 text-amber-700' : 'bg-lightPink text-roseAccent'}">${ev.title}</div>
+              `).join('')}
+              ${dayEvents.length > 2 ? `<div class="text-[9px] text-textSec">+${dayEvents.length - 2} more</div>` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      el.innerHTML = `
+        <div class="space-y-6 fade-in">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-serif italic text-3xl font-semibold text-textMain">${MONTHS[m]} 2027</h2>
+              <p class="text-xs text-textSec">Click any date to open its Daily Planner workspace.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="state.calendarMonth=(state.calendarMonth+11)%12; saveState(); renderView();" class="btn-soft px-3 py-2"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+              <button onclick="state.calendarMonth=(state.calendarMonth+1)%12; saveState(); renderView();" class="btn-soft px-3 py-2"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+              <button onclick="navigateTo('yearly')" class="btn-soft text-xs">Year View</button>
+            </div>
+          </div>
+
+          <div class="planner-card p-4 sm:p-5">
+            <div class="grid grid-cols-7 gap-2 mb-2 text-center">
+              ${WEEKDAYS.map(w => `<div class="text-[11px] font-semibold uppercase tracking-wider text-softMauve py-1">${w}</div>`).join('')}
+            </div>
+            <div class="grid grid-cols-7 gap-2">${cells}</div>
+          </div>
+
+          <div class="planner-card p-5">
+            <h3 class="text-sm font-semibold text-textMain mb-3">Add New Event</h3>
+            <form onsubmit="addCalendarEvent(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              <input name="title" required placeholder="Event title..." class="input-soft lg:col-span-2" />
+              <input name="date" type="date" min="2027-01-01" max="2027-12-31" value="${state.selectedDate}" required class="input-soft" />
+              <select name="category" class="input-soft">
+                <option value="Personal">Personal</option>
+                <option value="Meeting">Meeting</option>
+                <option value="Birthday">Birthday</option>
+                <option value="Deadline">Deadline</option>
+              </select>
+              <button type="submit" class="btn-primary justify-center"><i data-lucide="plus" class="w-4 h-4"></i> Add Event</button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function addCalendarEvent(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.events.push({ id: uid('ev'), title: fd.get('title'), date: fd.get('date'), category: fd.get('category'), time: '09:00' });
+      saveState(); renderView(); showToast('Event added to 2027 calendar');
+    }
+
+    /*************************************************************************
+     * 7. DAILY PLANNER
+     *************************************************************************/
+    function renderDaily(el) {
+      const dd = ensureDayData(state.selectedDate);
+      const moods = ['Peaceful', 'Inspired', 'Joyful', 'Calm', 'Tired', 'Grateful'];
+
+      el.innerHTML = `
+        <div class="space-y-6 fade-in">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="font-serif italic text-3xl font-semibold text-textMain">Daily Planner</h2>
+              <p class="text-xs text-textSec">${formatDisplayDate(state.selectedDate)}</p>
+            </div>
+            <input type="date" min="2027-01-01" max="2027-12-31" value="${state.selectedDate}"
+              onchange="state.selectedDate=this.value; saveState(); renderView();" class="input-soft max-w-[200px]" />
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="space-y-6 lg:col-span-2">
+              <div class="planner-card p-5">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-roseAccent mb-3">Top 3 Priorities</h3>
+                <div class="space-y-2.5">
+                  ${[0,1,2].map(i => `
+                    <div class="flex items-center gap-3">
+                      <span class="w-6 h-6 rounded-full bg-lightPink text-roseAccent text-xs font-bold flex items-center justify-center shrink-0">${i+1}</span>
+                      <input type="text" class="input-soft" placeholder="Priority #${i+1}..." value="${dd.priorities[i] || ''}"
+                        onchange="state.dailyData['${state.selectedDate}'].priorities[${i}]=this.value; saveState();" />
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="planner-card p-5">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-softMauve mb-3">Daily To-Do List</h3>
+                <form onsubmit="addDailyTodo(event)" class="flex gap-2 mb-4">
+                  <input name="text" required placeholder="Add a gentle task..." class="input-soft flex-1" />
+                  <select name="priority" class="input-soft w-28">
+                    <option value="High">High</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="Low">Low</option>
+                  </select>
+                  <button type="submit" class="btn-primary">Add</button>
+                </form>
+                <div class="space-y-2">
+                  ${dd.todos.map((t, idx) => `
+                    <div class="flex items-center gap-3 p-2.5 rounded-xl bg-bgCanvas border border-borderPink">
+                      <input type="checkbox" class="checkbox-pink" ${t.done ? 'checked' : ''} onchange="toggleDailyTodo(${idx})" />
+                      <span class="flex-1 text-sm ${t.done ? 'line-through text-textSec' : 'text-textMain'}">${t.text}</span>
+                      <span class="text-[10px] px-2 py-0.5 rounded-full bg-lightPink text-roseAccent font-medium">${t.priority}</span>
+                      <button onclick="deleteDailyTodo(${idx})" class="text-textSec hover:text-roseAccent"><i data-lucide="x" class="w-4 h-4"></i></button>
+                    </div>
+                  `).join('')}
+                  ${dd.todos.length === 0 ? `<p class="text-xs text-textSec italic text-center py-3">Your list is clear.</p>` : ''}
+                </div>
+              </div>
+
+              <div class="planner-card p-5">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-softMauve mb-3">Meals & Hydration</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                  ${['breakfast','lunch','dinner','snacks'].map(meal => `
+                    <div>
+                      <label class="text-[11px] capitalize text-textSec block mb-1">${meal}</label>
+                      <input class="input-soft" value="${dd.meals?.[meal] || ''}" placeholder="Log ${meal}..."
+                        onchange="state.dailyData['${state.selectedDate}'].meals['${meal}']=this.value; saveState();" />
+                    </div>
+                  `).join('')}
+                </div>
+                <div class="flex items-center justify-between pt-2 border-t border-borderPink">
+                  <span class="text-xs font-medium text-textMain">Water Intake (${dd.water || 0}/8 glasses)</span>
+                  <div class="flex gap-1">
+                    ${Array.from({length:8}).map((_,i) => `
+                      <button onclick="state.dailyData['${state.selectedDate}'].water=${i+1}; saveState(); renderView();"
+                        class="w-6 h-6 rounded-full border transition ${i < (dd.water || 0) ? 'bg-dustyRose border-dustyRose text-white' : 'bg-bgCanvas border-borderPink text-textSec'} text-[10px]">💧</button>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-6">
+              <div class="planner-card p-5">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-softMauve mb-3">Today's Mood</h3>
+                <div class="flex flex-wrap gap-2">
+                  ${moods.map(m => `
+                    <button onclick="state.dailyData['${state.selectedDate}'].mood='${m}'; saveState(); renderView();"
+                      class="px-3 py-1.5 rounded-full text-xs border transition ${dd.mood === m ? 'bg-softBlush border-dustyRose text-textMain font-semibold' : 'bg-bgCanvas border-borderPink text-textSec'}">${m}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="planner-card p-5">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-softMauve mb-2">Daily Gratitude</h3>
+                <textarea rows="3" class="input-soft resize-none" placeholder="Three things I am grateful for..."
+                  onchange="state.dailyData['${state.selectedDate}'].gratitude=this.value; saveState();">${dd.gratitude || ''}</textarea>
+              </div>
+
+              <div class="planner-card p-5">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-softMauve mb-2">End-of-Day Reflection</h3>
+                <textarea rows="3" class="input-soft resize-none" placeholder="What went beautifully today?"
+                  onchange="state.dailyData['${state.selectedDate}'].reflection=this.value; saveState();">${dd.reflection || ''}</textarea>
+              </div>
+
+              <div class="planner-card p-5">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-softMauve mb-2">Notes</h3>
+                <textarea rows="3" class="input-soft resize-none" placeholder="Extra thoughts..."
+                  onchange="state.dailyData['${state.selectedDate}'].notes=this.value; saveState();">${dd.notes || ''}</textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function addDailyTodo(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      ensureDayData(state.selectedDate).todos.push({ id: uid('t'), text: fd.get('text'), done: false, priority: fd.get('priority') });
+      saveState(); renderView();
+    }
+    function toggleDailyTodo(idx) {
+      const dd = ensureDayData(state.selectedDate);
+      dd.todos[idx].done = !dd.todos[idx].done;
+      saveState(); renderView();
+    }
+    function deleteDailyTodo(idx) {
+      ensureDayData(state.selectedDate).todos.splice(idx, 1);
+      saveState(); renderView();
+    }
+
+    /*************************************************************************
+     * 8. WEEKLY PLANNER
+     *************************************************************************/
+    function renderWeekly(el) {
+      const w = state.weekly;
+      el.innerHTML = `
+        <div class="space-y-6 fade-in">
+          <div>
+            <h2 class="font-serif italic text-3xl font-semibold text-textMain">Weekly Planner</h2>
+            <p class="text-xs text-textSec">${w.weekLabel}</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${Object.keys(w.days).map(day => `
+              <div class="planner-card p-4">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-roseAccent mb-2">${day}</h3>
+                <textarea rows="3" class="input-soft resize-none text-xs"
+                  onchange="state.weekly.days['${day}']=this.value; saveState();">${w.days[day]}</textarea>
+              </div>
+            `).join('')}
+            <div class="planner-card p-4 bg-lightPink/40">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-roseAccent mb-2">Weekly Goals</h3>
+              <textarea rows="3" class="input-soft resize-none text-xs"
+                onchange="state.weekly.goals=this.value.split('\\n'); saveState();">${(w.goals || []).join('\n')}</textarea>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="planner-card p-5">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-softMauve mb-2">Accomplishments</h3>
+              <textarea rows="3" class="input-soft" onchange="state.weekly.accomplishments=this.value; saveState();">${w.accomplishments}</textarea>
+            </div>
+            <div class="planner-card p-5">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-softMauve mb-2">Next Week's Preparation</h3>
+              <textarea rows="3" class="input-soft" onchange="state.weekly.nextWeekPrep=this.value; saveState();">${w.nextWeekPrep}</textarea>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * 9. MONTHLY PLANNER
+     *************************************************************************/
+    function renderMonthly(el) {
+      const m = state.calendarMonth;
+      if (!state.monthlyNotes[m]) state.monthlyNotes[m] = { goals: '', highlights: '', todos: '', reflection: '' };
+      const mn = state.monthlyNotes[m];
+
+      el.innerHTML = `
+        <div class="space-y-6 fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <h2 class="font-serif italic text-3xl font-semibold text-textMain">${MONTHS[m]} 2027 Planner</h2>
+            <div class="flex gap-1.5 flex-wrap">
+              ${MONTHS.map((name, i) => `
+                <button onclick="state.calendarMonth=${i}; saveState(); renderView();"
+                  class="px-2.5 py-1 rounded-lg text-[11px] font-medium border transition ${i === m ? 'bg-softBlush border-dustyRose text-textMain' : 'bg-white border-borderPink text-textSec hover:bg-lightPink'}">${name.slice(0,3)}</button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="planner-card p-5">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-roseAccent mb-2">Monthly Goals</h3>
+              <textarea rows="4" class="input-soft" placeholder="What do you want to nurture this month?" onchange="state.monthlyNotes[${m}].goals=this.value; saveState();">${mn.goals}</textarea>
+            </div>
+            <div class="planner-card p-5">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-roseAccent mb-2">Monthly To-Do List</h3>
+              <textarea rows="4" class="input-soft" placeholder="Key tasks for ${MONTHS[m]}..." onchange="state.monthlyNotes[${m}].todos=this.value; saveState();">${mn.todos}</textarea>
+            </div>
+            <div class="planner-card p-5">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-softMauve mb-2">Highlights & Memories</h3>
+              <textarea rows="4" class="input-soft" onchange="state.monthlyNotes[${m}].highlights=this.value; saveState();">${mn.highlights}</textarea>
+            </div>
+            <div class="planner-card p-5">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-softMauve mb-2">Monthly Reflection</h3>
+              <textarea rows="4" class="input-soft" onchange="state.monthlyNotes[${m}].reflection=this.value; saveState();">${mn.reflection}</textarea>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * 10. YEARLY OVERVIEW
+     *************************************************************************/
+    function renderYearly(el) {
+      const miniMonths = MONTHS.map((name, m) => {
+        const firstDay = new Date(2027, m, 1).getDay();
+        const days = new Date(2027, m + 1, 0).getDate();
+        let grid = '';
+        for (let i = 0; i < firstDay; i++) grid += `<span></span>`;
+        for (let d = 1; d <= days; d++) {
+          const iso = `2027-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+          const hasEv = state.events.some(e => e.date === iso);
+          grid += `<span class="text-[10px] py-0.5 rounded ${hasEv ? 'bg-softBlush text-roseAccent font-bold' : 'text-textMain'}">${d}</span>`;
+        }
+        return `
+          <div class="planner-card p-3 cursor-pointer hover:border-dustyRose" onclick="state.calendarMonth=${m}; saveState(); navigateTo('calendar');">
+            <div class="text-xs font-semibold text-roseAccent mb-1.5">${name}</div>
+            <div class="grid grid-cols-7 text-center gap-0.5">${grid}</div>
+          </div>
+        `;
+      }).join('');
+
+      el.innerHTML = `
+        <div class="space-y-6 fade-in">
+          <div>
+            <h2 class="font-serif italic text-3xl font-semibold text-textMain">2027 Yearly Overview</h2>
+            <p class="text-xs text-textSec">Click any month to explore its full calendar.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">${miniMonths}</div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="planner-card p-5">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-roseAccent mb-3">2027 Milestones Timeline</h3>
+              <div class="space-y-2.5">
+                ${state.yearly.milestones.map((ms, i) => `
+                  <div class="flex items-center gap-3 p-2.5 rounded-xl bg-bgCanvas border border-borderPink">
+                    <input type="checkbox" class="checkbox-pink" ${ms.done ? 'checked' : ''} onchange="state.yearly.milestones[${i}].done=!state.yearly.milestones[${i}].done; saveState(); renderView();" />
+                    <span class="text-[11px] font-bold text-roseAccent w-7">${ms.quarter}</span>
+                    <span class="text-xs ${ms.done ? 'line-through text-textSec' : 'text-textMain'}">${ms.title}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div class="planner-card p-5">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-roseAccent mb-3">Yearly Bucket List</h3>
+              <div class="space-y-2.5">
+                ${state.yearly.bucketList.map((b, i) => `
+                  <div class="flex items-center gap-3 p-2.5 rounded-xl bg-bgCanvas border border-borderPink">
+                    <input type="checkbox" class="checkbox-pink" ${b.done ? 'checked' : ''} onchange="state.yearly.bucketList[${i}].done=!state.yearly.bucketList[${i}].done; saveState(); renderView();" />
+                    <span class="text-xs ${b.done ? 'line-through text-textSec' : 'text-textMain'}">${b.text}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * 11. GOALS & VISION BOARD
+     *************************************************************************/
+    function renderGoals(el) {
+      el.innerHTML = `
+        <div class="space-y-6 fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="font-serif italic text-3xl font-semibold text-textMain">Goals & Vision Board</h2>
+              <p class="text-xs text-textSec">Dream gently, plan clearly, track your progress.</p>
+            </div>
+          </div>
+
+          <div class="planner-card p-5">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-softMauve mb-3">Create New 2027 Goal</h3>
+            <form onsubmit="addGoal(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              <input name="title" required placeholder="Goal title..." class="input-soft lg:col-span-2" />
+              <select name="category" class="input-soft">
+                <option>Personal</option><option>Career</option><option>Business</option><option>Financial</option>
+                <option>Education</option><option>Relationships</option><option>Health</option><option>Travel</option><option>Lifestyle</option>
+              </select>
+              <input name="targetDate" type="date" value="2027-12-31" class="input-soft" />
+              <button type="submit" class="btn-primary justify-center">Add Goal</button>
+            </form>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${state.goals.map((g, i) => `
+              <div class="planner-card p-5">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-lightPink text-roseAccent">${g.category}</span>
+                    <h4 class="text-sm font-semibold text-textMain mt-2">${g.title}</h4>
+                    <p class="text-xs text-textSec mt-1">Target: ${g.targetDate}</p>
+                  </div>
+                  <button onclick="state.goals.splice(${i},1); saveState(); renderView();" class="text-textSec hover:text-roseAccent"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                </div>
+                <div class="mt-4">
+                  <div class="flex justify-between text-xs mb-1"><span>Progress</span><span class="font-semibold">${g.progress}%</span></div>
+                  <input type="range" min="0" max="100" value="${g.progress}" class="w-full accent-[#D99BAD]"
+                    oninput="state.goals[${i}].progress=Number(this.value); saveState(); this.previousElementSibling.lastElementChild.textContent=this.value+'%';" />
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div>
+            <h3 class="font-serif italic text-2xl font-semibold text-textMain mb-3">Visual Vision Board</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              ${state.visionBoard.map((v) => `
+                <div class="planner-card overflow-hidden">
+                  <div class="h-36 bg-gradient-to-br from-lightPink via-softBlush to-primaryPink/50 flex items-center justify-center p-4 text-center relative">
+                    ${v.image ? `<img src="${v.image}" class="absolute inset-0 w-full h-full object-cover" />` : `<span class="font-playfair italic text-sm text-textMain">“${v.quote}”</span>`}
+                  </div>
+                  <div class="p-4 flex items-center justify-between">
+                    <div>
+                      <div class="text-[10px] uppercase tracking-wider text-roseAccent font-semibold">${v.category}</div>
+                      <div class="text-xs font-semibold text-textMain">${v.title}</div>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    function addGoal(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.goals.push({ id: uid('g'), title: fd.get('title'), category: fd.get('category'), targetDate: fd.get('targetDate'), progress: 0, desc: '', done: false });
+      saveState(); renderView(); showToast('Goal added to your 2027 plan');
+    }
+
+    /*************************************************************************
+     * 12. HABIT TRACKER
+     *************************************************************************/
+    function renderHabits(el) {
+      el.innerHTML = `
+        <div class="space-y-6 fade-in">
+          <div>
+            <h2 class="font-serif italic text-3xl font-semibold text-textMain">Habit Tracker</h2>
+            <p class="text-xs text-textSec">Small rituals done softly create extraordinary years.</p>
+          </div>
+
+          <div class="planner-card p-5">
+            <form onsubmit="addHabit(event)" class="flex flex-wrap gap-3">
+              <input name="name" required placeholder="New habit (e.g., Stretch 10 mins)..." class="input-soft flex-1 min-w-[200px]" />
+              <select name="category" class="input-soft w-36"><option>Health</option><option>Mindset</option><option>Growth</option><option>Routine</option><option>Finance</option></select>
+              <button type="submit" class="btn-primary"><i data-lucide="plus" class="w-4 h-4"></i> Add Habit</button>
+            </form>
+          </div>
+
+          <div class="planner-card p-5 overflow-x-auto">
+            <table class="w-full text-left text-xs min-w-[600px]">
+              <thead>
+                <tr class="border-b border-borderPink text-softMauve uppercase tracking-wider text-[10px]">
+                  <th class="py-2 pr-3">Habit</th>
+                  <th class="py-2 px-2">Today</th>
+                  <th class="py-2 px-2">Streak</th>
+                  ${['M','T','W','T','F','S','S'].map(d => `<th class="py-2 px-2 text-center">${d}</th>`).join('')}
+                  <th class="py-2 pl-2 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${state.habits.map((h, i) => `
+                  <tr class="border-b border-borderPink/50 hover:bg-bgCanvas/60">
+                    <td class="py-3 pr-3"><div class="font-semibold text-textMain">${h.name}</div><div class="text-[10px] text-textSec">${h.category}</div></td>
+                    <td class="py-3 px-2"><input type="checkbox" class="checkbox-pink" ${h.completedToday ? 'checked' : ''} onchange="toggleHabitToday(${i})" /></td>
+                    <td class="py-3 px-2 font-semibold text-roseAccent">${h.streak} 🔥</td>
+                    ${h.week.map((val, wi) => `
+                      <td class="py-3 px-2 text-center">
+                        <button onclick="state.habits[${i}].week[${wi}]=!state.habits[${i}].week[${wi}]; saveState(); renderView();"
+                          class="w-6 h-6 rounded-lg border transition ${val ? 'bg-dustyRose border-dustyRose text-white' : 'bg-white border-borderPink'} text-[10px]">${val ? '✓' : ''}</button>
+                      </td>
+                    `).join('')}
+                    <td class="py-3 pl-2 text-right"><button onclick="state.habits.splice(${i},1); saveState(); renderView();" class="text-textSec hover:text-roseAccent"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="planner-card p-5">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-softMauve mb-3">Weekly Habit Consistency</h3>
+            <div class="h-56"><canvas id="habitChart"></canvas></div>
+          </div>
+        </div>
+      `;
+
+      const ctx = document.getElementById('habitChart');
+      if (ctx) {
+        chartInstances.push(new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: state.habits.map(h => h.name.slice(0, 14)),
+            datasets: [{
+              label: 'Days completed this week',
+              data: state.habits.map(h => h.week.filter(Boolean).length),
+              backgroundColor: '#F4C6D5',
+              borderColor: '#D99BAD',
+              borderWidth: 1,
+              borderRadius: 8
+            }]
+          },
+          options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 7 } }, plugins: { legend: { display: false } } }
+        }));
+      }
+    }
+    function addHabit(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.habits.push({ id: uid('h'), name: fd.get('name'), category: fd.get('category'), streak: 0, completedToday: false, week: [false,false,false,false,false,false,false] });
+      saveState(); renderView(); showToast('Habit created');
+    }
+    function toggleHabitToday(i) {
+      const h = state.habits[i];
+      h.completedToday = !h.completedToday;
+      h.streak = h.completedToday ? h.streak + 1 : Math.max(0, h.streak - 1);
+      saveState(); renderView();
+    }
+
+    /*************************************************************************
+     * 13. TASK MANAGER (LIST & KANBAN)
+     *************************************************************************/
+    function renderTasks(el) {
+      const cols = ['To Do', 'In Progress', 'Done'];
+      el.innerHTML = `
+        <div class="space-y-6 fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="font-serif italic text-3xl font-semibold text-textMain">Task Manager</h2>
+              <p class="text-xs text-textSec">Switch between clean List and Kanban board views.</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="taskViewMode='list'; renderView();" class="${taskViewMode === 'list' ? 'btn-primary' : 'btn-soft'} text-xs">List View</button>
+              <button onclick="taskViewMode='kanban'; renderView();" class="${taskViewMode === 'kanban' ? 'btn-primary' : 'btn-soft'} text-xs">Kanban</button>
+            </div>
+          </div>
+
+          <div class="planner-card p-5">
+            <form onsubmit="addTask(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              <input name="title" required placeholder="Task title..." class="input-soft lg:col-span-2" />
+              <select name="priority" class="input-soft"><option>High</option><option selected>Medium</option><option>Low</option></select>
+              <input name="due" type="date" value="2027-01-15" class="input-soft" />
+              <button type="submit" class="btn-primary justify-center">Add Task</button>
+            </form>
+          </div>
+
+          ${taskViewMode === 'list' ? `
+            <div class="planner-card p-5 space-y-2.5">
+              ${state.tasks.map((t, i) => `
+                <div class="flex flex-wrap items-center gap-3 p-3 rounded-xl bg-bgCanvas border border-borderPink">
+                  <input type="checkbox" class="checkbox-pink" ${t.status === 'Done' ? 'checked' : ''} onchange="state.tasks[${i}].status=this.checked?'Done':'To Do'; saveState(); renderView();" />
+                  <span class="flex-1 text-sm ${t.status === 'Done' ? 'line-through text-textSec' : 'text-textMain'}">${t.title}</span>
+                  <span class="text-[10px] px-2 py-0.5 rounded-full bg-lightPink text-roseAccent">${t.priority}</span>
+                  <span class="text-xs text-textSec">${t.due}</span>
+                  <button onclick="state.tasks.splice(${i},1); saveState(); renderView();" class="text-textSec hover:text-roseAccent"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                </div>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              ${cols.map(col => `
+                <div class="planner-card p-4 bg-bgCanvas/60">
+                  <h3 class="text-xs font-semibold uppercase tracking-wider text-roseAccent mb-3">${col}</h3>
+                  <div class="space-y-2.5">
+                    ${state.tasks.filter(t => t.status === col).map(t => {
+                      const idx = state.tasks.indexOf(t);
+                      return `
+                        <div class="bg-white p-3 rounded-xl border border-borderPink shadow-card">
+                          <div class="text-xs font-semibold text-textMain">${t.title}</div>
+                          <div class="flex items-center justify-between mt-2 text-[10px] text-textSec">
+                            <span>${t.priority} · ${t.due}</span>
+                            <select onchange="state.tasks[${idx}].status=this.value; saveState(); renderView();" class="bg-lightPink rounded px-1 py-0.5 text-roseAccent outline-none">
+                              ${cols.map(c => `<option ${c === t.status ? 'selected' : ''}>${c}</option>`).join('')}
+                            </select>
+                          </div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+    function addTask(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.tasks.push({ id: uid('tk'), title: fd.get('title'), category: 'Personal', priority: fd.get('priority'), due: fd.get('due'), status: 'To Do' });
+      saveState(); renderView(); showToast('Task added');
+    }
+
+    /*************************************************************************
+     * 14. PROJECT PLANNER
+     *************************************************************************/
+    function renderProjects(el) {
+      el.innerHTML = `
+        <div class="space-y-6 fade-in">
+          <h2 class="font-serif italic text-3xl font-semibold text-textMain">Project Planner</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            ${state.projects.map((p, i) => `
+              <div class="planner-card p-5">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-lightPink text-roseAccent">${p.status}</span>
+                    <h3 class="text-base font-semibold text-textMain mt-2">${p.name}</h3>
+                    <p class="text-xs text-textSec mt-1">${p.desc}</p>
+                    <p class="text-[11px] text-softMauve mt-2">${p.start} → ${p.end}</p>
+                  </div>
+                </div>
+                <div class="mt-4">
+                  <div class="flex justify-between text-xs mb-1"><span>Completion</span><span class="font-semibold">${p.progress}%</span></div>
+                  <input type="range" min="0" max="100" value="${p.progress}" class="w-full accent-[#D99BAD]"
+                    oninput="state.projects[${i}].progress=Number(this.value); saveState(); this.previousElementSibling.lastElementChild.textContent=this.value+'%';" />
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * 15. FINANCIAL PLANNER
+     *************************************************************************/
+    function renderFinance(el) {
+      const tx = state.finance.transactions;
+      const income = tx.filter(t => t.type === 'income').reduce((s, t) => s + Number(t.amount), 0);
+      const expense = tx.filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount), 0);
+      const savings = income - expense;
+
+      el.innerHTML = `
+        <div class="space-y-6 fade-in">
+          <h2 class="font-serif italic text-3xl font-semibold text-textMain">Financial Planner</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="planner-card p-5"><div class="text-xs text-textSec uppercase tracking-wider">Total Income</div><div class="text-2xl font-bold text-textMain mt-1">${formatCurrency(income)}</div></div>
+            <div class="planner-card p-5"><div class="text-xs text-textSec uppercase tracking-wider">Total Expenses</div><div class="text-2xl font-bold text-roseAccent mt-1">${formatCurrency(expense)}</div></div>
+            <div class="planner-card p-5"><div class="text-xs text-textSec uppercase tracking-wider">Net Savings</div><div class="text-2xl font-bold text-successSage mt-1">${formatCurrency(savings)}</div></div>
+          </div>
+
+          <div class="planner-card p-5">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-softMauve mb-3">Add Transaction</h3>
+            <form onsubmit="addTransaction(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              <select name="type" class="input-soft"><option value="expense">Expense</option><option value="income">Income</option></select>
+              <input name="category" required placeholder="Category (e.g., Dining)" class="input-soft" />
+              <input name="desc" required placeholder="Description" class="input-soft" />
+              <input name="amount" type="number" step="0.01" required placeholder="Amount" class="input-soft" />
+              <button type="submit" class="btn-primary justify-center">Add</button>
+            </form>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="planner-card p-5">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-softMauve mb-3">Income vs Expenses</h3>
+              <div class="h-56"><canvas id="financeChart"></canvas></div>
+            </div>
+            <div class="planner-card p-5">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-softMauve mb-3">Recent Transactions</h3>
+              <div class="space-y-2 max-h-56 overflow-y-auto pr-1">
+                ${tx.map((t, i) => `
+                  <div class="flex items-center justify-between text-xs p-2.5 rounded-xl bg-bgCanvas border border-borderPink">
+                    <div><div class="font-semibold text-textMain">${t.desc}</div><div class="text-[10px] text-textSec">${t.date} · ${t.category}</div></div>
+                    <div class="flex items-center gap-3">
+                      <span class="font-semibold ${t.type === 'income' ? 'text-successSage' : 'text-roseAccent'}">${t.type === 'income' ? '+' : '-'}${formatCurrency(t.amount)}</span>
+                      <button onclick="state.finance.transactions.splice(${i},1); saveState(); renderView();" class="text-textSec hover:text-roseAccent"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const ctx = document.getElementById('financeChart');
+      if (ctx) {
+        chartInstances.push(new Chart(ctx, {
+          type: 'doughnut',
+          data: {
+            labels: ['Income', 'Expenses', 'Net Savings'],
+            datasets: [{ data: [income, expense, Math.max(0, savings)], backgroundColor: ['#A8C9B5', '#D99BAD', '#F4C6D5'], borderWidth: 0 }]
+          },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+        }));
+      }
+    }
+    function addTransaction(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.finance.transactions.unshift({ id: uid('f'), date: state.selectedDate, type: fd.get('type'), category: fd.get('category'), desc: fd.get('desc'), amount: Number(fd.get('amount')) });
+      saveState(); renderView(); showToast('Transaction recorded');
+    }
+
+    /*************************************************************************
+     * 16. HEALTH & WELLNESS
+     *************************************************************************/
+    function renderWellness(el) {
+      const w = state.wellness;
+      el.innerHTML = `
+        <div class="space-y-6 fade-in">
+          <h2 class="font-serif italic text-3xl font-semibold text-textMain">Health & Wellness</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="planner-card p-5">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-roseAccent mb-2">Sleep Tracker</h3>
+              <div class="text-2xl font-bold text-textMain">${w.sleepHours} hrs</div>
+              <input type="range" min="4" max="11" step="0.5" value="${w.sleepHours}" class="w-full mt-3 accent-[#D99BAD]"
+                oninput="state.wellness.sleepHours=Number(this.value); saveState(); renderView();" />
+            </div>
+            <div class="planner-card p-5">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-roseAccent mb-2">Water Intake</h3>
+              <div class="text-2xl font-bold text-textMain">${w.waterGlasses} / 8 glasses</div>
+              <div class="flex gap-1.5 mt-3">
+                ${Array.from({length:8}).map((_,i) => `<button onclick="state.wellness.waterGlasses=${i+1}; saveState(); renderView();" class="flex-1 h-7 rounded-lg border ${i < w.waterGlasses ? 'bg-dustyRose border-dustyRose text-white' : 'bg-bgCanvas border-borderPink'} text-[10px]">💧</button>`).join('')}
+              </div>
+            </div>
+            <div class="planner-card p-5">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-roseAccent mb-2">Movement Today</h3>
+              <input class="input-soft" value="${w.exercise}" onchange="state.wellness.exercise=this.value; saveState();" />
+            </div>
+          </div>
+
+          <div class="planner-card p-5">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-softMauve mb-3">Self-Care Checklist</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${w.selfCare.map((sc, i) => `
+                <label class="flex items-center gap-3 p-3 rounded-xl bg-bgCanvas border border-borderPink cursor-pointer">
+                  <input type="checkbox" class="checkbox-pink" ${sc.done ? 'checked' : ''} onchange="state.wellness.selfCare[${i}].done=!state.wellness.selfCare[${i}].done; saveState();" />
+                  <span class="text-xs text-textMain">${sc.text}</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * 17. LEARNING & GROWTH
+     *************************************************************************/
+    function renderLearning(el) {
+      el.innerHTML = `
+        <div class="space-y-6 fade-in">
+          <h2 class="font-serif italic text-3xl font-semibold text-textMain">Learning & Growth</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            ${state.learning.map((l, i) => `
+              <div class="planner-card p-5">
+                <span class="text-[10px] font-semibold uppercase tracking-wider text-roseAccent">${l.type} · ${l.hours} hrs logged</span>
+                <h3 class="text-base font-semibold text-textMain mt-1">${l.title}</h3>
+                <p class="text-xs text-textSec mt-1">${l.notes}</p>
+                <div class="mt-4">
+                  <div class="flex justify-between text-xs mb-1"><span>Progress</span><span>${l.progress}%</span></div>
+                  <input type="range" min="0" max="100" value="${l.progress}" class="w-full accent-[#D99BAD]"
+                    oninput="state.learning[${i}].progress=Number(this.value); saveState(); this.previousElementSibling.lastElementChild.textContent=this.value+'%';" />
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * 18. JOURNAL & MEMORIES
+     *************************************************************************/
+    function renderJournal(el) {
+      el.innerHTML = `
+        <div class="space-y-6 fade-in">
+          <h2 class="font-serif italic text-3xl font-semibold text-textMain">Journal & Memories</h2>
+
+          <div class="planner-card p-6 bg-gradient-to-br from-white via-lightPink/50 to-softBlush/30">
+            <h3 class="font-serif italic text-xl font-semibold text-roseAccent mb-2">Dear Future Me — December 31, 2027</h3>
+            <textarea rows="5" class="input-soft font-playfair italic text-sm bg-white/90"
+              onchange="state.futureLetter=this.value; saveState(); showToast('Letter saved');">${state.futureLetter}</textarea>
+          </div>
+
+          <div class="planner-card p-5">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-softMauve mb-3">New Journal Entry</h3>
+            <form onsubmit="addJournalEntry(event)" class="space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input name="title" required placeholder="Entry title..." class="input-soft" />
+                <select name="mood" class="input-soft"><option>Inspired</option><option>Peaceful</option><option>Grateful</option><option>Reflective</option></select>
+              </div>
+              <textarea name="content" rows="3" required placeholder="Pour your heart out..." class="input-soft"></textarea>
+              <button type="submit" class="btn-primary">Save Entry</button>
+            </form>
+          </div>
+
+          <div class="space-y-4">
+            ${state.journal.map(j => `
+              <div class="planner-card p-5">
+                <div class="flex justify-between text-xs text-textSec mb-1"><span>${j.date}</span><span class="text-roseAccent font-medium">${j.mood}</span></div>
+                <h4 class="font-serif italic text-xl font-semibold text-textMain">${j.title}</h4>
+                <p class="text-sm text-textMain/90 mt-2 leading-relaxed">${j.content}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+    function addJournalEntry(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.journal.unshift({ id: uid('j'), date: state.selectedDate, title: fd.get('title'), mood: fd.get('mood'), content: fd.get('content') });
+      saveState(); renderView(); showToast('Journal entry saved');
+    }
+
+    /*************************************************************************
+     * 19. BOOKS & READING
+     *************************************************************************/
+    function renderBooks(el) {
+      const list = bookFilter === 'All' ? state.books : state.books.filter(b => b.status === bookFilter);
+      el.innerHTML = `
+        <div class="space-y-6 fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <h2 class="font-serif italic text-3xl font-semibold text-textMain">Books & Reading Tracker</h2>
+            <div class="flex gap-1.5 flex-wrap">
+              ${['All','Currently Reading','Want to Read','Completed'].map(s => `
+                <button onclick="bookFilter='${s}'; renderView();" class="${bookFilter === s ? 'btn-primary' : 'btn-soft'} text-xs py-1.5">${s}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            ${list.map(b => `
+              <div class="planner-card p-5 flex flex-col justify-between">
+                <div>
+                  <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-lightPink text-roseAccent">${b.status}</span>
+                  <h3 class="font-serif italic text-xl font-semibold text-textMain mt-2">${b.title}</h3>
+                  <p class="text-xs text-textSec">${b.author}</p>
+                  <p class="text-xs text-textMain/80 mt-3 italic">${b.review || 'No review yet.'}</p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-borderPink flex items-center justify-between text-xs">
+                  <span>${b.progress}% read</span>
+                  <span class="text-roseAccent">${'★'.repeat(b.rating || 0)}</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * 20. TRAVEL PLANNER
+     *************************************************************************/
+    function renderTravel(el) {
+      el.innerHTML = `
+        <div class="space-y-6 fade-in">
+          <h2 class="font-serif italic text-3xl font-semibold text-textMain">Travel Planner</h2>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            ${state.travel.map(tr => `
+              <div class="planner-card p-6 space-y-3">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h3 class="font-serif italic text-2xl font-semibold text-textMain">${tr.destination}</h3>
+                    <p class="text-xs text-roseAccent font-medium">${tr.dates}</p>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-lightPink text-roseAccent text-xs font-semibold">${formatCurrency(tr.budget)}</span>
+                </div>
+                <div class="text-xs"><span class="font-semibold text-softMauve">Stay:</span> ${tr.accommodation}</div>
+                <div class="text-xs"><span class="font-semibold text-softMauve">Itinerary:</span> ${tr.itinerary}</div>
+                <div class="text-xs"><span class="font-semibold text-softMauve">Packing:</span> ${tr.packing}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * 21. WISHLIST & BUCKET LIST
+     *************************************************************************/
+    function renderWishlist(el) {
+      el.innerHTML = `
+        <div class="space-y-6 fade-in">
+          <h2 class="font-serif italic text-3xl font-semibold text-textMain">Wishlist & Bucket List</h2>
+          <div class="planner-card p-5">
+            <form onsubmit="addWishlist(event)" class="flex flex-wrap gap-3">
+              <input name="title" required placeholder="Something lovely I want..." class="input-soft flex-1 min-w-[200px]" />
+              <select name="category" class="input-soft w-36"><option>Buy</option><option>Visit</option><option>Experience</option><option>Skill</option><option>Achievement</option></select>
+              <button type="submit" class="btn-primary">Add</button>
+            </form>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${state.wishlist.map((w, i) => `
+              <div class="planner-card p-4 flex items-center gap-3">
+                <input type="checkbox" class="checkbox-pink" ${w.done ? 'checked' : ''} onchange="state.wishlist[${i}].done=!state.wishlist[${i}].done; saveState(); renderView();" />
+                <div class="flex-1">
+                  <div class="text-xs font-semibold ${w.done ? 'line-through text-textSec' : 'text-textMain'}">${w.title}</div>
+                  <div class="text-[10px] text-roseAccent">${w.category}</div>
+                </div>
+                <button onclick="state.wishlist.splice(${i},1); saveState(); renderView();" class="text-textSec hover:text-roseAccent"><i data-lucide="x" class="w-4 h-4"></i></button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+    function addWishlist(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.wishlist.push({ id: uid('w'), title: fd.get('title'), category: fd.get('category'), priority: 'Medium', done: false });
+      saveState(); renderView(); showToast('Added to wishlist');
+    }
+
+    /*************************************************************************
+     * 22. SETTINGS & BACKUP
+     *************************************************************************/
+    function renderSettings(el) {
+      el.innerHTML = `
+        <div class="space-y-6 fade-in max-w-2xl">
+          <h2 class="font-serif italic text-3xl font-semibold text-textMain">Settings & Personalization</h2>
+
+          <div class="planner-card p-6 space-y-4">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-roseAccent">Personal Profile</h3>
+            <div>
+              <label class="text-xs text-textSec block mb-1">Your Name</label>
+              <input class="input-soft" value="${state.profile.name}" onchange="state.profile.name=this.value; saveState(); renderSidebar(); showToast('Name updated');" />
+            </div>
+            <div>
+              <label class="text-xs text-textSec block mb-1">Motivational Quote</label>
+              <input class="input-soft" value="${state.profile.quote}" onchange="state.profile.quote=this.value; saveState(); showToast('Quote updated');" />
+            </div>
+            <div>
+              <label class="text-xs text-textSec block mb-1">Profile Picture</label>
+              <input type="file" accept="image/*" onchange="handleAvatarUpload(event)" class="text-xs text-textSec" />
+            </div>
+          </div>
+
+          <div class="planner-card p-6 space-y-4">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-roseAccent">Financial Preferences</h3>
+            <div>
+              <label for="preferredCurrency" class="text-xs text-textSec block mb-1">Preferred Currency</label>
+              <select id="preferredCurrency" class="input-soft"
+                onchange="state.finance.currency=this.value; saveState(); renderView(); showToast('Currency preference updated');">
+                ${CURRENCIES.map(c => `
+                  <option value="${c.code}" ${getSelectedCurrency() === c.code ? 'selected' : ''}>
+                    ${c.code} — ${c.name} (${c.symbol})
+                  </option>
+                `).join('')}
+              </select>
+              <p class="text-[10px] text-textSec mt-2">This changes how amounts are displayed. It does not convert existing balances or transaction values.</p>
+            </div>
+          </div>
+
+          <div class="planner-card p-6 space-y-4">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-roseAccent">Account & Security</h3>
+            <p class="text-xs text-textSec">Currently signed in as <span class="font-semibold text-textMain">${currentSession?.displayName || state.profile.name}</span> (${currentSession?.method || 'Local Session'}).</p>
+            <button onclick="logoutUser()" class="btn-soft"><i data-lucide="log-out" class="w-4 h-4"></i> Sign Out</button>
+          </div>
+
+          <div class="planner-card p-6 space-y-4">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-roseAccent">Data Backup & Reset</h3>
+            <p class="text-xs text-textSec">All your 2027 planner data is saved automatically for your account.</p>
+            <div class="flex flex-wrap gap-3">
+              <button onclick="exportData()" class="btn-soft"><i data-lucide="download" class="w-4 h-4"></i> Export Backup (JSON)</button>
+              <button onclick="confirmReset()" class="btn-soft text-roseAccent border-roseAccent/40 hover:bg-red-50"><i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reset Planner</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleAvatarUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.profile.avatar = reader.result;
+        saveState(); renderSidebar(); showToast('Profile picture updated');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = '2027-digital-life-planner-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup exported');
+    }
+
+    function confirmReset() {
+      openConfirmModal('Reset 2027 Planner?', 'This will restore the default sample data and clear your custom edits.', () => {
+        state = structuredClone(DEFAULT_STATE);
+        saveState();
+        renderSidebar();
+        renderView();
+        showToast('Planner reset to default');
+      });
+    }
+
+    /*************************************************************************
+     * 23. MOBILE DRAWER & BOOTSTRAP
+     *************************************************************************/
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebarBackdrop').classList.remove('hidden');
+    });
+    const closeMobileMenu = () => {
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebarBackdrop').classList.add('hidden');
+    };
+    document.getElementById('closeSidebarBtn').addEventListener('click', closeMobileMenu);
+    document.getElementById('sidebarBackdrop').addEventListener('click', closeMobileMenu);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('topBarDate').textContent = formatDisplayDate(state.selectedDate);
+      if (window.lucide) lucide.createIcons();
+
+      // Check for existing login session
+      try {
+        const savedSession = localStorage.getItem(AUTH_SESSION_KEY);
+        if (savedSession) {
+          completeLogin(JSON.parse(savedSession));
+          return;
+        }
+      } catch {}
+
+      // Show login screen if not signed in
+      document.getElementById('authOverlay').classList.remove('hidden');
+      document.getElementById('plannerShell').classList.add('hidden');
+    });
+  </script>
+</body>
+</html>
